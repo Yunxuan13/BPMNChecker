@@ -1,0 +1,6 @@
+graph LR
+    0:startevent:((s))
+    1:task:(A)
+    2:endevent:(((e)))
+    0 --> 1
+    1 --> 2

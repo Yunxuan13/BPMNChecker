@@ -1,0 +1,23 @@
+graph LR
+    0:startevent:((startevent))
+    1:exclusivegateway:{x}
+    2:task:(A)
+    3:exclusivegateway:{x}
+    4:exclusivegateway:{x}
+    5:task:(B)
+    6:exclusivegateway:{x}
+    7:endevent:(((endevent)))
+
+    0:startevent:((startevent)) --> 1:exclusivegateway:{x}
+
+    1:exclusivegateway:{x} -->|p1| 2:task:(A)
+    1:exclusivegateway:{x} -->|p2| 3:exclusivegateway:{x}
+
+    2:task:(A) --> 4:exclusivegateway:{x}
+    3:exclusivegateway:{x} -->|q1| 4:exclusivegateway:{x}
+    3:exclusivegateway:{x} -->|q2| 5:task:(B)
+
+    4:exclusivegateway:{x} --> 6:exclusivegateway:{x}
+    5:task:(B) --> 6:exclusivegateway:{x}
+
+    6:exclusivegateway:{x} --> 7:endevent:(((endevent)))

@@ -1,0 +1,46 @@
+graph LR
+    0:startevent:((Startevent))
+    1:task:(A)
+    2:parallelgateway:{AND}
+    3:task:(B)
+    4:task:(C)
+    5:parallelgateway:{AND}
+    6:inclusivegateway:{OR}
+    7:task:(D)
+    8:task:(E)
+    9:inclusivegateway:{OR}
+    10:exclusivegateway:{x}
+    11:task:(F)
+    12:task:(G)
+    13:exclusivegateway:{x}
+    14:endevent:(((Endevent)))
+    18:subprocess:(I)
+
+    subgraph SP [Subprocess]
+        direction LR
+        15:startevent:((Sub-start))
+        16:task:(H)
+        17:endevent:(((Sub-end)))
+        15:startevent:((Sub-start)) --> 16:task:(H)
+        16:task:(H) --> 17:endevent:(((Sub-end)))
+    end
+
+    0:startevent:((Startevent)) --> 1:task:(A)
+    1:task:(A) --> 2:parallelgateway:{AND}
+    2:parallelgateway:{AND} --> 3:task:(B)
+    2:parallelgateway:{AND} --> 4:task:(C)
+    3:task:(B) --> 5:parallelgateway:{AND}
+    4:task:(C) --> 5:parallelgateway:{AND}
+    5:parallelgateway:{AND} --> 6:inclusivegateway:{OR}
+    6:inclusivegateway:{OR} -->|o1| 7:task:(D)
+    6:inclusivegateway:{OR} -->|o2| 8:task:(E)
+    7:task:(D) --> 9:inclusivegateway:{OR}
+    8:task:(E) --> 9:inclusivegateway:{OR}
+    9:inclusivegateway:{OR} --> SP
+    SP --> 10:exclusivegateway:{x}
+    10:exclusivegateway:{x} -->|a| 11:task:(F)
+    10:exclusivegateway:{x} -->|b| 12:task:(G)
+    11:task:(F) --> 13:exclusivegateway:{x}
+    12:task:(G) --> 13:exclusivegateway:{x}
+    13:exclusivegateway:{x} --> 18:subprocess:(I)
+    18:subprocess:(I) --> 14:endevent:(((Endevent)))

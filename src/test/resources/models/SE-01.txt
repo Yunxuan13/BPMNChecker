@@ -1,0 +1,6 @@
+graph LR
+	1:task:(A)
+  	3:endevent:(((endevent)))
+	
+  	1:task:(A) --> 3:endevent:(((endevent)))
+    

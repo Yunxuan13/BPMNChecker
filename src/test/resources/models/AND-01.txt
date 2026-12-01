@@ -1,0 +1,14 @@
+graph LR
+    0:startevent:((startevent))
+    1:exclusivegateway:{x}
+    2:task:(A)
+    3:task:(B)
+    4:parallelgateway:{AND}
+    5:endevent:(((endevent)))
+
+    0:startevent:((startevent)) --> 1:exclusivegateway:{x}
+    1:exclusivegateway:{x} -->|a| 2:task:(A)
+    1:exclusivegateway:{x} -->|b| 3:task:(B)
+    2:task:(A) --> 4:parallelgateway:{AND}
+    3:task:(B) --> 4:parallelgateway:{AND}
+    4:parallelgateway:{AND} --> 5:endevent:(((endevent)))

@@ -88,7 +88,7 @@ public class Main {
             File csvFile = new File(output, "result.csv");
             FileWriter csv = new FileWriter(csvFile);
 
-            csv.write("dataset,file,errorId,severity,scope,nodes,message,human\n");
+            csv.write("dataset,file,errorId,severity,scope,nodes,message\n");
 
             for (String dataset : DATASETS) {
                 File[] files = new File(inputFolder, dataset).listFiles();

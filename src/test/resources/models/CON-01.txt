@@ -1,0 +1,10 @@
+graph LR
+  	0:startevent:((startevent))
+	1:task:(A)
+  	2:task:(B)
+  	3:endevent:(((endevent)))
+	
+  	0:startevent:((startevent)) --> 1:task:(A)
+  	2:task:(B)
+  	1:task:(A) --> 3:endevent:(((endevent)))
+    

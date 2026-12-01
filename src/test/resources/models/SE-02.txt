@@ -1,0 +1,6 @@
+graph LR
+  	0:startevent:((startevent))
+	1:task:(A)
+	
+  	0:startevent:((startevent)) --> 1:task:(A)
+    

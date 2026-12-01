@@ -1,0 +1,22 @@
+graph LR
+    0:startevent:((startevent))
+    1:exclusivegateway:{x}
+    2:task:(A)
+    3:endevent:(((endevent)))
+
+    subgraph SP [Subprocess]
+        direction LR
+        4:startevent:((sub start))
+        5:task:(B)
+        6:exclusivegateway:{x}
+        7:endevent:(((sub end)))
+    end
+
+    0:startevent:((startevent)) --> 1:exclusivegateway:{x}
+    1:exclusivegateway:{x} -->|main| 2:task:(A)
+    1:exclusivegateway:{x} -->|cross| 6:exclusivegateway:{x}
+    2:task:(A) --> SP
+    SP --> 3:endevent:(((endevent)))
+    4:startevent:((sub start)) --> 5:task:(B)
+    5:task:(B) --> 6:exclusivegateway:{x}
+    6:exclusivegateway:{x} --> 7:endevent:(((sub end)))

@@ -1,0 +1,3 @@
+graph LR
+    a1:startevent:((s)) --> a2:task:(A)
+    a2:task:(A) --> a3:endevent:(((e)))

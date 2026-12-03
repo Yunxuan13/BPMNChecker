@@ -12,6 +12,7 @@ import org.example.reporter.JsonReporter;
 
 import java.io.File;
 import java.io.FileWriter;
+import java.util.Arrays;
 import java.util.List;
 
 
@@ -66,6 +67,7 @@ public class Main {
         }
     }
 
+
     private static void runBatch(String input, String output) {
         File inputFolder = new File(input);
         File outputFolder = new File(output);
@@ -90,8 +92,23 @@ public class Main {
 
             csv.write("dataset,file,errorId,severity,scope,nodes,message\n");
 
-            for (String dataset : DATASETS) {
-                File[] files = new File(inputFolder, dataset).listFiles();
+            File[] folders = inputFolder.listFiles();
+
+            if (folders == null) {
+                System.err.println("Can't read the directory: " + input);
+                System.exit(1);
+                return;
+            }
+
+            for (File folder : folders) {
+
+                if (!folder.isDirectory()) {
+                    continue;
+                }
+
+                String dataset = folder.getName();
+
+                File[] files = folder.listFiles();
                 if (files == null) {
                     System.err.println("Dataset '" + dataset + "' not found!");
                     continue;

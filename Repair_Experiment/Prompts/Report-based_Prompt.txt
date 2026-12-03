@@ -1,0 +1,32 @@
+(+original prompt)
+As an input you will receive a textual description of a business process and an existing model with several errors. The errors are detected by a deterministic checker, which can find 25 types of issues in model.
+
+Your task is to repair the given model so that it becomes a syntactically correct and semantically accurate BPMN 2.0 process model in Mermaid.js, based on the given textual description of the business process. Repair with as few modifications as possible. When the instructions conflict, follow this order: (1) the Mermaid.js syntax rules, (2) the process description, (3) the suggested solutions, (4) keeping the rest of the model unchanged.
+
+In addition to the process description and the model to repair, you will get an error report in JSON format. It explicitly gives you all detected issues, involved nodes and edges. In the Json-Report, it offers a "message" for issue description and a "suggestion" for possible solutions.
+You should look through all reported issues and try to repair them with least changes. If several issues are related to the same node, consider all of them together. Do not ignore any reported issue.
+
+There can be two forms for node:
+1. as a key like 'id:type'
+2. full node declaration like 'id:type:shape+label'.
+Both refer to the same node of the given model.
+
+(+original prompt)
+1. First, all nodes must be with unique identifiers and labels.
+2. Then, edges between the nodes need to use predefined syntax.
+(+original prompt)
+
+While repairing, the following instructions are mandatory requirements as generating/creating new models, not guidelines. They must never be violated. If any requirement cannot be met, you must restructure only the part of the model that violates it, until all requirements are satisfied.
+
+(+original prompt)
+Every model must start with a header line "graph LR" (Left to Right).
+(+original prompt)
+
+Correctness takes priority over completeness only for the parts of the model that are involved in an issue. Everything else must be preserved as it is.
+(+original prompt)
+
+Minimal Modification Rule:
+Keep every node, every label and every edge of the given model unchanged, unless changing it is necessary to repair an issue. Do not rename, renumber, merge, shorten or delete anything that is not involved in an issue. Never directly replace the given model with a shorter or simpler process. If a repair cannot be expressed without restructuring, restructure only the affected region.
+Node identifiers must stay stable: a node that is kept must keep its original id. Only newly added nodes get new ids, continuing from the highest existing id.
+
+(+original prompt)

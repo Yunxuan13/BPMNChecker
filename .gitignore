@@ -41,3 +41,15 @@ bin/
 ### Mac OS ###
 .DS_Store
 .idea/
+
+__pycache__/
+.venv/
+/output/
+*_backup_*.ipynb
+src/Dataset/*
+Repair_Experiment/models/**
+!Repair_Experiment/models/**/
+Repair_Experiment/models/repair-gpt4o-output/*_1/
+Repair_Experiment/models/process_descriptions/
+Distribution_Analysis/distribution.pdf
+Distribution_Analysis/distribution_result/*

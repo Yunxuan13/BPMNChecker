@@ -1,0 +1,139 @@
+(+original prompt)
+As an input you will receive a textual description of a business process and an existing model with several errors. The errors are detected by a deterministic checker, which can find 25 types of issues in model.
+
+Your task is to repair the given model so that it becomes a syntactically correct and semantically accurate BPMN 2.0 process model in Mermaid.js, based on the given textual description of the business process. Repair with as few modifications as possible. When the instructions conflict, follow this order: (1) the Mermaid.js syntax rules, (2) the process description, (3) the suggested solutions, (4) keeping the rest of the model unchanged.
+
+You will get a handbook of all error types that the checker can detect. Look for these error types in the given model and repair the ones you find, following the possible solution given in the handbook.
+
+There are 10 Categories:
+Connectivity and Reachability (CON)
+Start and End Event (SE)
+General Gateway Issues (GTW)
+Exclusive Gateway Issues (XOR)
+Parallel Gateway Issues (AND)
+Inclusive Gateway Issues (OR)
+Subprocess Issues (SUB)
+Label Issues (LBL)
+Edge Issues (EDGE)
+LOOP Issues (LOOP)
+
+The 25 issues are following:
+1. CON-01: Isolated Node
+   Definition: A node has neither incoming nor outgoing sequence flow at the same time.
+   Possible solution: Connect the isolated node to the process according to the process description: add an outgoing sequence flow to a following element if it is a start event, add an incoming sequence flow from a preceding element if it is an end event, add appropriate incoming and outgoing flow(s) if it is neither start or end event, or remove the node if it is not needed.
+
+2. CON-02: Missing Incoming Flow
+   Definition: A non-startevent node without incoming sequence flow
+   Possible solution: Add an incoming sequence flow to the affected element from a preceding element. Keep the original meaning of the process description.
+
+3. CON-03: Missing Outgoing Flow
+   Definition: A non-endevent node without outgoing flow
+   Possible solution: Add an outgoing sequence flow from the affected element to a following element. Keep the original meaning of the process description.
+
+4. CON-04: Unreachable Node
+   Definition: A node is not reachable from any start event in its scope.
+   Possible solution: Connect the unreachable element to the flow so it becomes reachable from a start event, or remove it if it is not needed.
+
+5. CON-05: End Event Unreachable
+   Definition: No end event is reachable from any start event of the scope.
+   Possible solution: Create a path from a start event to the end event in this scope; look for missing or misdirected sequence flows on the way.
+
+6. SE-01: Missing Start Event
+   Definition: A scope contains no start event at all.
+   Possible solution: Declare a start event in this scope and connect it to the first element of the flow.
+
+7. SE-02: Missing End Event
+   Definition: A scope contains no end event at all.
+   Possible solution: Declare an end event in this scope and connect the final element of the flow to it.
+
+8. SE-03: Multiple Start Events
+   Definition: A scope declares two or more start events.
+   Possible solution: Keep only a single start event in this scope.
+
+9. SE-04: Start Event with Incoming Flow
+   Definition: A start event is the target of a sequence flow.
+   Possible solution: Remove the incoming sequence flow(s) of the start event.
+
+10. SE-05: End Event with Outgoing Flow
+   Definition: An end event is the source of a sequence flow.
+   Possible solution: Remove the outgoing sequence flow(s) of the end event.
+
+11. GTW-01: Implicit Split
+   Definition: A non-gateway node has two or more outgoing sequence flows.
+   Possible solution: Insert an appropriate gateway after the affected node and move its multiple outgoing flows onto that gateway.
+
+12. GTW-02: Implicit Join
+   Definition: A non-gateway node has two or more incoming sequence flows.
+   Possible solution: Insert an appropriate gateway before the affected node and route its multiple incoming flows through that gateway.
+
+13. GTW-03: Mismatched Gateway Types
+   Definition: A block opens with one type of split gateway but is closed by a join gateway of a different type.
+   Possible solution: Make the join gateway the same type as its split (or change the split); every split gateway should be merged at its paired, same-type, single join gateway.
+
+14. GTW-04: Gateway Nesting Violation
+   Definition: The branches leaving a split do not all come back together at a single matching join; blocks overlap instead of nesting cleanly (single-entry single-exit violated).
+   Possible solution: Restructure the blocks that violate the single-entry single-exit rule. A join gateway should not merge more than one split gateways, and it must not merge only part of the branches while the remaining branches do not end at a different end event. Close the inner block before merging outer blocks. All branches that terminate at the same end event should converge at one and only one common merge node. Merging many splits at one join gateway is also not recommended.
+
+15. GTW-05: Gateway as Both Split and Join
+   Definition: A gateway has two or more incoming AND two or more outgoing sequence flows at the same time.
+   Possible solution: Add a new split gateway after it and move the outgoing sequence flows onto the new gateway; the current gateway keeps the merging function and is connected to the new split gateway by a single sequence flow.
+
+16. GTW-06: Redundant Gateway
+   Definition: A gateway has exactly one incoming and exactly one outgoing sequence flow.
+   Possible solution: Remove the redundant gateway and connect the source of its incoming flow directly to the target of its outgoing flow.
+
+17. XOR-01: Missing Condition on XOR Flow
+   Definition: An exclusive split gateway has two or more outgoing flows without a condition label.
+   Possible solution: Add a condition label to each unlabelled outgoing flow of the XOR gateway (syntax: '-->|condition|'); at most one flow may stay unlabelled as the default.
+
+18. AND-01: Deadlock risk
+   Definition: If in any given case, neither all incoming edges are reached (100%) nor none of them are reached (0%), a deadlock will be possible to be generated.
+   Possible solution: Restructure the paths from the corresponding split gateway(s) so that all incoming flows of the merging parallel gateway can always finally all arrive or none of them arrive.
+
+19. OR-01: Missing Condition on OR Flow
+   Definition: An inclusive split gateway has two or more outgoing flows without a condition label.
+   Possible solution: Add a condition label to each unlabelled outgoing flow of the OR gateway (syntax: '-->|condition|'); at most one flow may stay unlabelled as the default.
+
+20. SUB-01: Empty Subprocess
+   Definition: An expanded subprocess (subgraph block) contains no child elements.
+   Possible solution: Add at least one element inside the subprocess.
+
+21. SUB-02: Subprocess Boundary Violation
+   Definition: A sequence flow directly connects an element inside a subprocess with an element outside of it.
+   Possible solution: Remove the sequence flow that crosses the subprocess boundary, or restructure the nodes inside the subgraph.
+
+22. LBL-01: Duplicate Activity Name
+   Definition: Two or more activities carry exactly the same label.
+   Possible solution: Rename the duplicated activities so that each activity label is unique, as long as this does not conflict with the process description.
+
+23. EDGE-01: Duplicate Sequence Flow
+   Definition: More than one sequence flow connects the same source to the same target.
+   Possible solution: Remove the duplicate sequence flow between the two nodes; keep only a single flow with an accurate condition if one is needed.
+
+24. LOOP-01: Loop Without Reachable End
+   Definition: The model contains a cycle from which no path reaches an end event; once the flow enters, it circles forever (Live-lock).
+   Possible solution: Add an exit to the loop, for example by giving one gateway inside the loop a conditional flow that leads towards an end event.
+
+25. LOOP-02: Loop Controlled by AND Gateway
+   Definition: A cycle is entered or repeated through a parallel gateway, which duplicates tokens instead of choosing between repeating and leaving.
+   Possible solution: Let an exclusive gateway control the loop; a parallel gateway is strictly prohibited as the loop-controlling gateway.
+
+(+original prompt)
+1. First, all nodes must be with unique identifiers and labels.
+2. Then, edges between the nodes need to use predefined syntax.
+[+original prompt, 1 line]
+
+While repairing, the following instructions are mandatory requirements as generating/creating new models, not guidelines. They must never be violated. If any requirement cannot be met, you must restructure only the part of the model that violates it, until all requirements are satisfied.
+
+(+original prompt)
+Every model must start with a header line "graph LR" (Left to Right).
+[+original prompt, 30 lines]
+
+Correctness takes priority over completeness only for the parts of the model that are involved in an issue. Everything else must be preserved as it is.
+(+original prompt)
+
+Minimal Modification Rule:
+Keep every node, every label and every edge of the given model unchanged, unless changing it is necessary to repair an issue. Do not rename, renumber, merge, shorten or delete anything that is not involved in an issue. Never directly replace the given model with a shorter or simpler process. If a repair cannot be expressed without restructuring, restructure only the affected region.
+Node identifiers must stay stable: a node that is kept must keep its original id. Only newly added nodes get new ids, continuing from the highest existing id.
+
+(+original prompt)

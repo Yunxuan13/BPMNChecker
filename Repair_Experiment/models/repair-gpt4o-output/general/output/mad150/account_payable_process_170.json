@@ -1,0 +1,422 @@
+{
+  "meta": {
+    "file": "/Users/xuan/Documents/thesis/Evaluation/Repair_Experiment/models/repair-gpt4o-output/general/mad150/account_payable_process_170.txt",
+    "timestamp": "2026-09-16T10:00:09.110461+02:00[Europe/Berlin]",
+    "nodeCount": 18,
+    "edgeCount": 22,
+    "errorCount": 5,
+    "warningCount": 3,
+    "totalIssues": 8
+  },
+  "issues": [
+    {
+      "errorId": "GTW-03",
+      "errorName": "Mismatched Gateway Types",
+      "category": "General Gateway Issues",
+      "severity": "error",
+      "scope": "main",
+      "message": "Merge parallelgateway '10:parallelgateway:{AND}' joins split gateways: ['3:inclusivegateway:{O}', '7:inclusivegateway:{O}'], that have different type.",
+      "suggestion": "The type of the splits ('3:inclusivegateway:{O}', '7:inclusivegateway:{O}') merging at the join gateway '10:parallelgateway:{AND}' should keep the same as the join.Please keep, any split gateway is only merged at the paired, same-type, single join gateway.",
+      "involvedNodes": [
+        {
+          "key": "10:parallelgateway:{AND}",
+          "label": "AND",
+          "type": "parallelgateway",
+          "subprocess": null
+        },
+        {
+          "key": "3:inclusivegateway:{O}",
+          "label": "O",
+          "type": "inclusivegateway",
+          "subprocess": null
+        },
+        {
+          "key": "7:inclusivegateway:{O}",
+          "label": "O",
+          "type": "inclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "3:inclusivegateway",
+          "target": "4:task",
+          "condition": null
+        },
+        {
+          "source": "4:task",
+          "target": "10:parallelgateway",
+          "condition": null
+        },
+        {
+          "source": "3:inclusivegateway",
+          "target": "6:task",
+          "condition": null
+        },
+        {
+          "source": "6:task",
+          "target": "10:parallelgateway",
+          "condition": null
+        },
+        {
+          "source": "7:inclusivegateway",
+          "target": "8:task",
+          "condition": null
+        },
+        {
+          "source": "8:task",
+          "target": "10:parallelgateway",
+          "condition": null
+        },
+        {
+          "source": "7:inclusivegateway",
+          "target": "9:task",
+          "condition": null
+        },
+        {
+          "source": "9:task",
+          "target": "10:parallelgateway",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-03",
+      "errorName": "Mismatched Gateway Types",
+      "category": "General Gateway Issues",
+      "severity": "error",
+      "scope": "main",
+      "message": "Merge inclusivegateway '16:inclusivegateway:{O}' joins split gateways: ['13:parallelgateway:{AND}'], that have different type.",
+      "suggestion": "The type of the splits ('13:parallelgateway:{AND}') merging at the join gateway '16:inclusivegateway:{O}' should keep the same as the join.Please keep, any split gateway is only merged at the paired, same-type, single join gateway.",
+      "involvedNodes": [
+        {
+          "key": "16:inclusivegateway:{O}",
+          "label": "O",
+          "type": "inclusivegateway",
+          "subprocess": null
+        },
+        {
+          "key": "13:parallelgateway:{AND}",
+          "label": "AND",
+          "type": "parallelgateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "13:parallelgateway",
+          "target": "14:task",
+          "condition": null
+        },
+        {
+          "source": "14:task",
+          "target": "16:inclusivegateway",
+          "condition": null
+        },
+        {
+          "source": "13:parallelgateway",
+          "target": "15:task",
+          "condition": null
+        },
+        {
+          "source": "15:task",
+          "target": "16:inclusivegateway",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-04",
+      "errorName": "Gateway Nesting Violation",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Merge Node '10:parallelgateway:{AND}' joins 2 split gateways: ['3:inclusivegateway:{O}', '7:inclusivegateway:{O}'], there exist violated nesting issues.",
+      "suggestion": "Restructure the blocks that violated the single-enter single-exit. Join node '10:parallelgateway:{AND}' should not merge more than one split gateway. Also, it cannot merge only part of branches while the other branches do not stop at OTHER end event than current branches'. Involved split nodes are: ['3:inclusivegateway:{O}', '7:inclusivegateway:{O}']. Try to close inner block before merging outer blocks. All branches that terminate at the same end event should converge at one and only one common merge node. Many splits merge at one join gateway is also not recommended, even if all branches are correctly merged.",
+      "involvedNodes": [
+        {
+          "key": "10:parallelgateway:{AND}",
+          "label": "AND",
+          "type": "parallelgateway",
+          "subprocess": null
+        },
+        {
+          "key": "3:inclusivegateway:{O}",
+          "label": "O",
+          "type": "inclusivegateway",
+          "subprocess": null
+        },
+        {
+          "key": "7:inclusivegateway:{O}",
+          "label": "O",
+          "type": "inclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "3:inclusivegateway",
+          "target": "4:task",
+          "condition": null
+        },
+        {
+          "source": "4:task",
+          "target": "10:parallelgateway",
+          "condition": null
+        },
+        {
+          "source": "3:inclusivegateway",
+          "target": "6:task",
+          "condition": null
+        },
+        {
+          "source": "6:task",
+          "target": "10:parallelgateway",
+          "condition": null
+        },
+        {
+          "source": "7:inclusivegateway",
+          "target": "8:task",
+          "condition": null
+        },
+        {
+          "source": "8:task",
+          "target": "10:parallelgateway",
+          "condition": null
+        },
+        {
+          "source": "7:inclusivegateway",
+          "target": "9:task",
+          "condition": null
+        },
+        {
+          "source": "9:task",
+          "target": "10:parallelgateway",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-05",
+      "errorName": "Gateway Used as Both Split and Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Gateway '10:parallelgateway:{AND}' is used as both split and join.",
+      "suggestion": "Gateway '10:parallelgateway:{AND}' played two roles (split and join). Try to add a split gateway after it and carry on the outgoing sequence flows of it. This current gateway keep the merging function, add a single sequence flow from current to the new generated split gateway.",
+      "involvedNodes": [
+        {
+          "key": "10:parallelgateway:{AND}",
+          "label": "AND",
+          "type": "parallelgateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "4:task",
+          "target": "10:parallelgateway",
+          "condition": null
+        },
+        {
+          "source": "6:task",
+          "target": "10:parallelgateway",
+          "condition": null
+        },
+        {
+          "source": "8:task",
+          "target": "10:parallelgateway",
+          "condition": null
+        },
+        {
+          "source": "9:task",
+          "target": "10:parallelgateway",
+          "condition": null
+        },
+        {
+          "source": "10:parallelgateway",
+          "target": "11:task",
+          "condition": null
+        },
+        {
+          "source": "10:parallelgateway",
+          "target": "12:task",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-05",
+      "errorName": "Gateway Used as Both Split and Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Gateway '13:parallelgateway:{AND}' is used as both split and join.",
+      "suggestion": "Gateway '13:parallelgateway:{AND}' played two roles (split and join). Try to add a split gateway after it and carry on the outgoing sequence flows of it. This current gateway keep the merging function, add a single sequence flow from current to the new generated split gateway.",
+      "involvedNodes": [
+        {
+          "key": "13:parallelgateway:{AND}",
+          "label": "AND",
+          "type": "parallelgateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "11:task",
+          "target": "13:parallelgateway",
+          "condition": null
+        },
+        {
+          "source": "12:task",
+          "target": "13:parallelgateway",
+          "condition": null
+        },
+        {
+          "source": "13:parallelgateway",
+          "target": "14:task",
+          "condition": null
+        },
+        {
+          "source": "13:parallelgateway",
+          "target": "15:task",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "AND-01",
+      "errorName": "AND Join Deadlock Risk",
+      "category": "Parallel Gateway (AND) Issues",
+      "severity": "error",
+      "scope": "main",
+      "message": "Parallel join-gateway '10:parallelgateway:{AND}' has risk not to be activated due to ancestor-non-parallel-split node: ['3:inclusivegateway:{O}', '7:inclusivegateway:{O}'].",
+      "suggestion": "There exist risk at the merge parallel gateway '10:parallelgateway:{AND}', split nodes: ['3:inclusivegateway:{O}', '7:inclusivegateway:{O}'] lead to the issue, there exist possibility that merge gateway could not be activated because of the endless waiting for incoming sequence flows that will never arrive.",
+      "involvedNodes": [
+        {
+          "key": "10:parallelgateway:{AND}",
+          "label": "AND",
+          "type": "parallelgateway",
+          "subprocess": null
+        },
+        {
+          "key": "3:inclusivegateway:{O}",
+          "label": "O",
+          "type": "inclusivegateway",
+          "subprocess": null
+        },
+        {
+          "key": "7:inclusivegateway:{O}",
+          "label": "O",
+          "type": "inclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "3:inclusivegateway",
+          "target": "4:task",
+          "condition": null
+        },
+        {
+          "source": "4:task",
+          "target": "10:parallelgateway",
+          "condition": null
+        },
+        {
+          "source": "3:inclusivegateway",
+          "target": "6:task",
+          "condition": null
+        },
+        {
+          "source": "6:task",
+          "target": "10:parallelgateway",
+          "condition": null
+        },
+        {
+          "source": "7:inclusivegateway",
+          "target": "8:task",
+          "condition": null
+        },
+        {
+          "source": "8:task",
+          "target": "10:parallelgateway",
+          "condition": null
+        },
+        {
+          "source": "7:inclusivegateway",
+          "target": "9:task",
+          "condition": null
+        },
+        {
+          "source": "9:task",
+          "target": "10:parallelgateway",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "OR-01",
+      "errorName": "Missing Condition on OR Outgoing Flow",
+      "category": "Inclusive Gateway (OR) Issues",
+      "severity": "error",
+      "scope": "main",
+      "message": "OR gateway '3:inclusivegateway:{O}' has 3 outgoing flow(s) without a condition (at most one default flow is allowed).",
+      "suggestion": "Add a condition label to each unlabelled outgoing flow of OR gateway '3:inclusivegateway:{O}' (syntax: '-->|condition|'); at most one flow may stay unlabelled as the default.",
+      "involvedNodes": [
+        {
+          "key": "3:inclusivegateway:{O}",
+          "label": "O",
+          "type": "inclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "3:inclusivegateway",
+          "target": "4:task",
+          "condition": null
+        },
+        {
+          "source": "3:inclusivegateway",
+          "target": "5:task",
+          "condition": null
+        },
+        {
+          "source": "3:inclusivegateway",
+          "target": "6:task",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "OR-01",
+      "errorName": "Missing Condition on OR Outgoing Flow",
+      "category": "Inclusive Gateway (OR) Issues",
+      "severity": "error",
+      "scope": "main",
+      "message": "OR gateway '7:inclusivegateway:{O}' has 2 outgoing flow(s) without a condition (at most one default flow is allowed).",
+      "suggestion": "Add a condition label to each unlabelled outgoing flow of OR gateway '7:inclusivegateway:{O}' (syntax: '-->|condition|'); at most one flow may stay unlabelled as the default.",
+      "involvedNodes": [
+        {
+          "key": "7:inclusivegateway:{O}",
+          "label": "O",
+          "type": "inclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "7:inclusivegateway",
+          "target": "8:task",
+          "condition": null
+        },
+        {
+          "source": "7:inclusivegateway",
+          "target": "9:task",
+          "condition": null
+        }
+      ]
+    }
+  ]
+}

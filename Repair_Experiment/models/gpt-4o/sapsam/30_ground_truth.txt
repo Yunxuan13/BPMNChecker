@@ -1,0 +1,40 @@
+graph LR
+  0:startevent:((Start))
+  1:task:(Client Initiates Service)
+  2:task:(Enter Store and Look for Service)
+  3:exclusivegateway:{x}
+  4:endevent:(((End)))
+  5:task:(Take Ticket)
+  6:exclusivegateway:{x}
+  7:task:(Wait and Check Criteria)
+  8:task:(Wait for Turn)
+  9:task:(Ask for Request)
+  10:task:(Communicate Request to Assistant)
+  11:parallelgateway:{AND}
+  12:task:(Register Request)
+  13:exclusivegateway:{x}
+  14:task:(Send Order Request)
+  15:task:(Prepare Order)
+  16:task:(Deliver Order)
+  17:endevent:(((End)))
+
+  0:startevent:((Start)) --> 1:task:(Client Initiates Service)
+  1:task:(Client Initiates Service) --> 2:task:(Enter Store and Look for Service)
+  2:task:(Enter Store and Look for Service) --> 3:exclusivegateway:{x}
+  3:exclusivegateway:{x} --> |Service Not Found| 4:endevent:(((End)))
+  3:exclusivegateway:{x} --> |Service Found| 5:task:(Take Ticket)
+  5:task:(Take Ticket) --> 6:exclusivegateway:{x}
+  6:exclusivegateway:{x} --> |Ticket in App| 7:task:(Wait and Check Criteria)
+  6:exclusivegateway:{x} --> |Physical Ticket| 8:task:(Wait for Turn)
+  7:task:(Wait and Check Criteria) --> 9:task:(Ask for Request)
+  8:task:(Wait for Turn) --> 9:task:(Ask for Request)
+  9:task:(Ask for Request) --> 10:task:(Communicate Request to Assistant)
+  10:task:(Communicate Request to Assistant) --> 11:parallelgateway:{AND}
+  11:parallelgateway:{AND} --> 12:task:(Register Request)
+  11:parallelgateway:{AND} --> 13:exclusivegateway:{x}
+  12:task:(Register Request) --> 13:exclusivegateway:{x}
+  13:exclusivegateway:{x} --> |Not Enough Requests| 12:task:(Register Request)
+  13:exclusivegateway:{x} --> |Enough Requests| 14:task:(Send Order Request)
+  14:task:(Send Order Request) --> 15:task:(Prepare Order)
+  15:task:(Prepare Order) --> 16:task:(Deliver Order)
+  16:task:(Deliver Order) --> 17:endevent:(((End)))

@@ -1,0 +1,138 @@
+{
+  "meta": {
+    "file": "/Users/xuan/Documents/thesis/Evaluation/Repair_Experiment/models/repair-gpt4o-output/report/mad150/content_promotion_process_109.txt",
+    "timestamp": "2026-09-15T21:41:41.285010+02:00[Europe/Berlin]",
+    "nodeCount": 16,
+    "edgeCount": 19,
+    "errorCount": 0,
+    "warningCount": 2,
+    "totalIssues": 2
+  },
+  "issues": [
+    {
+      "errorId": "GTW-04",
+      "errorName": "Gateway Nesting Violation",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Merge Node '14:parallelgateway:{AND}' joins 2 split gateways: ['5:parallelgateway:{AND}', '2:parallelgateway:{AND}'], there exist violated nesting issues.",
+      "suggestion": "Restructure the blocks that violated the single-enter single-exit. Join node '14:parallelgateway:{AND}' should not merge more than one split gateway. Also, it cannot merge only part of branches while the other branches do not stop at OTHER end event than current branches'. Involved split nodes are: ['5:parallelgateway:{AND}', '2:parallelgateway:{AND}']. Try to close inner block before merging outer blocks. All branches that terminate at the same end event should converge at one and only one common merge node. Many splits merge at one join gateway is also not recommended, even if all branches are correctly merged.",
+      "involvedNodes": [
+        {
+          "key": "14:parallelgateway:{AND}",
+          "label": "AND",
+          "type": "parallelgateway",
+          "subprocess": null
+        },
+        {
+          "key": "5:parallelgateway:{AND}",
+          "label": "AND",
+          "type": "parallelgateway",
+          "subprocess": null
+        },
+        {
+          "key": "2:parallelgateway:{AND}",
+          "label": "AND",
+          "type": "parallelgateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "5:parallelgateway",
+          "target": "7:task",
+          "condition": null
+        },
+        {
+          "source": "7:task",
+          "target": "9:parallelgateway",
+          "condition": null
+        },
+        {
+          "source": "9:parallelgateway",
+          "target": "11:task",
+          "condition": null
+        },
+        {
+          "source": "11:task",
+          "target": "10:parallelgateway",
+          "condition": null
+        },
+        {
+          "source": "9:parallelgateway",
+          "target": "12:task",
+          "condition": null
+        },
+        {
+          "source": "12:task",
+          "target": "10:parallelgateway",
+          "condition": null
+        },
+        {
+          "source": "9:parallelgateway",
+          "target": "13:task",
+          "condition": null
+        },
+        {
+          "source": "13:task",
+          "target": "10:parallelgateway",
+          "condition": null
+        },
+        {
+          "source": "10:parallelgateway",
+          "target": "14:parallelgateway",
+          "condition": null
+        },
+        {
+          "source": "2:parallelgateway",
+          "target": "4:task",
+          "condition": null
+        },
+        {
+          "source": "4:task",
+          "target": "14:parallelgateway",
+          "condition": null
+        },
+        {
+          "source": "5:parallelgateway",
+          "target": "8:task",
+          "condition": null
+        },
+        {
+          "source": "8:task",
+          "target": "14:parallelgateway",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-06",
+      "errorName": "Redundant Gateway",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Gateway '16:parallelgateway:{AND}' has exactly one incoming and one outgoing flow and has no routing effect.",
+      "suggestion": "Remove gateway '16:parallelgateway:{AND}' and connect its incoming flow's source directly to its outgoing flow's target.",
+      "involvedNodes": [
+        {
+          "key": "16:parallelgateway:{AND}",
+          "label": "AND",
+          "type": "parallelgateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "14:parallelgateway",
+          "target": "16:parallelgateway",
+          "condition": null
+        },
+        {
+          "source": "16:parallelgateway",
+          "target": "15:endevent",
+          "condition": null
+        }
+      ]
+    }
+  ]
+}

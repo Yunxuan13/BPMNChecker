@@ -1,0 +1,180 @@
+{
+  "meta": {
+    "file": "/Users/xuan/Documents/thesis/Evaluation/Repair_Experiment/models/repair-gpt4o-output/report/sapsam/71_ground_truth.txt",
+    "timestamp": "2026-09-15T21:41:41.329428+02:00[Europe/Berlin]",
+    "nodeCount": 18,
+    "edgeCount": 19,
+    "errorCount": 0,
+    "warningCount": 5,
+    "totalIssues": 5
+  },
+  "issues": [
+    {
+      "errorId": "GTW-02",
+      "errorName": "Implicit Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Non-gateway node '6:task:(Book Payment)' has 2 incoming flows (implicit join).",
+      "suggestion": "Any non-gateway node shouldn't have more than one incoming sequence flows. Insert an appropriate gateway before '6:task:(Book Payment)' and move its multiple incoming flows through that gateway.",
+      "involvedNodes": [
+        {
+          "key": "6:task:(Book Payment)",
+          "label": "Book Payment",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "16:exclusivegateway",
+          "target": "6:task",
+          "condition": null
+        },
+        {
+          "source": "17:exclusivegateway",
+          "target": "6:task",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-02",
+      "errorName": "Implicit Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Non-gateway node '11:task:(Review Reminder Notice)' has 2 incoming flows (implicit join).",
+      "suggestion": "Any non-gateway node shouldn't have more than one incoming sequence flows. Insert an appropriate gateway before '11:task:(Review Reminder Notice)' and move its multiple incoming flows through that gateway.",
+      "involvedNodes": [
+        {
+          "key": "11:task:(Review Reminder Notice)",
+          "label": "Review Reminder Notice",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "10:task",
+          "target": "11:task",
+          "condition": null
+        },
+        {
+          "source": "15:task",
+          "target": "11:task",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-04",
+      "errorName": "Gateway Nesting Violation",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Merge Node '6:task:(Book Payment)' joins 2 split gateways: ['5:exclusivegateway:{x}', '9:exclusivegateway:{x}'], there exist violated nesting issues.",
+      "suggestion": "Restructure the blocks that violated the single-enter single-exit. Join node '6:task:(Book Payment)' should not merge more than one split gateway. Also, it cannot merge only part of branches while the other branches do not stop at OTHER end event than current branches'. Involved split nodes are: ['5:exclusivegateway:{x}', '9:exclusivegateway:{x}']. Try to close inner block before merging outer blocks. All branches that terminate at the same end event should converge at one and only one common merge node. Many splits merge at one join gateway is also not recommended, even if all branches are correctly merged.",
+      "involvedNodes": [
+        {
+          "key": "6:task:(Book Payment)",
+          "label": "Book Payment",
+          "type": "task",
+          "subprocess": null
+        },
+        {
+          "key": "5:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        },
+        {
+          "key": "9:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "5:exclusivegateway",
+          "target": "16:exclusivegateway",
+          "condition": "Payment Made"
+        },
+        {
+          "source": "16:exclusivegateway",
+          "target": "6:task",
+          "condition": null
+        },
+        {
+          "source": "9:exclusivegateway",
+          "target": "17:exclusivegateway",
+          "condition": "Payment Made After Reminder"
+        },
+        {
+          "source": "17:exclusivegateway",
+          "target": "6:task",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-06",
+      "errorName": "Redundant Gateway",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Gateway '16:exclusivegateway:{x}' has exactly one incoming and one outgoing flow and has no routing effect.",
+      "suggestion": "Remove gateway '16:exclusivegateway:{x}' and connect its incoming flow's source directly to its outgoing flow's target.",
+      "involvedNodes": [
+        {
+          "key": "16:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "5:exclusivegateway",
+          "target": "16:exclusivegateway",
+          "condition": "Payment Made"
+        },
+        {
+          "source": "16:exclusivegateway",
+          "target": "6:task",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-06",
+      "errorName": "Redundant Gateway",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Gateway '17:exclusivegateway:{x}' has exactly one incoming and one outgoing flow and has no routing effect.",
+      "suggestion": "Remove gateway '17:exclusivegateway:{x}' and connect its incoming flow's source directly to its outgoing flow's target.",
+      "involvedNodes": [
+        {
+          "key": "17:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "9:exclusivegateway",
+          "target": "17:exclusivegateway",
+          "condition": "Payment Made After Reminder"
+        },
+        {
+          "source": "17:exclusivegateway",
+          "target": "6:task",
+          "condition": null
+        }
+      ]
+    }
+  ]
+}

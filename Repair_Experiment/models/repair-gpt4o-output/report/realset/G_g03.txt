@@ -1,0 +1,50 @@
+graph LR
+  0:startevent:((startevent))
+  1:parallelgateway:{AND}
+  2:task:(Set Up Account)
+  3:task:(Come Up with Character Names)
+  4:exclusivegateway:{x}
+  5:task:(Check Battle.net Account)
+  6:exclusivegateway:{x}
+  7:task:(Enter Account Information)
+  8:task:(Confirm Email Link)
+  9:task:(Check WoW Subscription)
+  10:exclusivegateway:{x}
+  11:task:(Select Payment Method)
+  12:exclusivegateway:{x}
+  13:task:(Enter Credit Card Information)
+  14:task:(Enter IBAN and BIC)
+  15:parallelgateway:{AND}
+  16:task:(Log into Game)
+  17:task:(Select Realm, Race, and Class)
+  18:exclusivegateway:{x}
+  19:task:(Enter Character Names)
+  20:task:(Confirm Name and Receive Selfies)
+  21:task:(Receive Expansion Release Message)
+  22:endevent:(((endevent)))
+
+  0:startevent:((startevent)) --> 1:parallelgateway:{AND}
+  1:parallelgateway:{AND} --> 2:task:(Set Up Account)
+  1:parallelgateway:{AND} --> 3:task:(Come Up with Character Names)
+  2:task:(Set Up Account) --> 4:exclusivegateway:{x}
+  4:exclusivegateway:{x} -->|Has Battle.net Account| 5:task:(Check Battle.net Account)
+  4:exclusivegateway:{x} -->|No Battle.net Account| 7:task:(Enter Account Information)
+  5:task:(Check Battle.net Account) --> 9:task:(Check WoW Subscription)
+  7:task:(Enter Account Information) --> 8:task:(Confirm Email Link)
+  8:task:(Confirm Email Link) --> 9:task:(Check WoW Subscription)
+  9:task:(Check WoW Subscription) --> 10:exclusivegateway:{x}
+  10:exclusivegateway:{x} -->|Has Subscription| 15:parallelgateway:{AND}
+  10:exclusivegateway:{x} -->|No Subscription| 11:task:(Select Payment Method)
+  11:task:(Select Payment Method) --> 12:exclusivegateway:{x}
+  12:exclusivegateway:{x} -->|Credit Card| 13:task:(Enter Credit Card Information)
+  12:exclusivegateway:{x} -->|Bank Account| 14:task:(Enter IBAN and BIC)
+  13:task:(Enter Credit Card Information) --> 15:parallelgateway:{AND}
+  14:task:(Enter IBAN and BIC) --> 15:parallelgateway:{AND}
+  15:parallelgateway:{AND} --> 16:task:(Log into Game)
+  16:task:(Log into Game) --> 17:task:(Select Realm, Race, and Class)
+  3:task:(Come Up with Character Names) --> 18:exclusivegateway:{x}
+  17:task:(Select Realm, Race, and Class) --> 18:exclusivegateway:{x}
+  18:exclusivegateway:{x} --> 19:task:(Enter Character Names)
+  19:task:(Enter Character Names) --> 20:task:(Confirm Name and Receive Selfies)
+  20:task:(Confirm Name and Receive Selfies) --> 21:task:(Receive Expansion Release Message)
+  21:task:(Receive Expansion Release Message) --> 22:endevent:(((endevent)))

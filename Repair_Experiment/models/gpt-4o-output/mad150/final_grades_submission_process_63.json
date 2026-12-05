@@ -1,0 +1,150 @@
+{
+  "meta": {
+    "file": "/Users/xuan/Documents/thesis/llm-generated-mermaid-models/gpt-4o/mad150/final_grades_submission_process_63.txt",
+    "timestamp": "2026-09-14T09:13:50.703347+02:00[Europe/Berlin]",
+    "nodeCount": 18,
+    "edgeCount": 17,
+    "errorCount": 6,
+    "warningCount": 1,
+    "totalIssues": 7
+  },
+  "issues": [
+    {
+      "errorId": "CON-03",
+      "errorName": "Missing Outgoing Sequence Flow",
+      "category": "Connectivity and Reachability",
+      "severity": "error",
+      "scope": "main",
+      "message": "Node '3:task:(Prepare Grades for SSO)' which is not an end event has no outgoing sequence flow.",
+      "suggestion": "Try to add an outgoing sequence flow from '3:task:(Prepare Grades for SSO)' to a following element. Keep the original meaning in process description.",
+      "involvedNodes": [
+        {
+          "key": "3:task:(Prepare Grades for SSO)",
+          "label": "Prepare Grades for SSO",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": []
+    },
+    {
+      "errorId": "CON-03",
+      "errorName": "Missing Outgoing Sequence Flow",
+      "category": "Connectivity and Reachability",
+      "severity": "error",
+      "scope": "main",
+      "message": "Node '4:task:(Select Exam Assignment)' which is not an end event has no outgoing sequence flow.",
+      "suggestion": "Try to add an outgoing sequence flow from '4:task:(Select Exam Assignment)' to a following element. Keep the original meaning in process description.",
+      "involvedNodes": [
+        {
+          "key": "4:task:(Select Exam Assignment)",
+          "label": "Select Exam Assignment",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": []
+    },
+    {
+      "errorId": "CON-03",
+      "errorName": "Missing Outgoing Sequence Flow",
+      "category": "Connectivity and Reachability",
+      "severity": "error",
+      "scope": "main",
+      "message": "Node '7:task:(Calculate Grades)' which is not an end event has no outgoing sequence flow.",
+      "suggestion": "Try to add an outgoing sequence flow from '7:task:(Calculate Grades)' to a following element. Keep the original meaning in process description.",
+      "involvedNodes": [
+        {
+          "key": "7:task:(Calculate Grades)",
+          "label": "Calculate Grades",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": []
+    },
+    {
+      "errorId": "CON-03",
+      "errorName": "Missing Outgoing Sequence Flow",
+      "category": "Connectivity and Reachability",
+      "severity": "error",
+      "scope": "main",
+      "message": "Node '8:task:(Import Gradebook)' which is not an end event has no outgoing sequence flow.",
+      "suggestion": "Try to add an outgoing sequence flow from '8:task:(Import Gradebook)' to a following element. Keep the original meaning in process description.",
+      "involvedNodes": [
+        {
+          "key": "8:task:(Import Gradebook)",
+          "label": "Import Gradebook",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": []
+    },
+    {
+      "errorId": "CON-03",
+      "errorName": "Missing Outgoing Sequence Flow",
+      "category": "Connectivity and Reachability",
+      "severity": "error",
+      "scope": "main",
+      "message": "Node '11:task:(Review Grades Summary)' which is not an end event has no outgoing sequence flow.",
+      "suggestion": "Try to add an outgoing sequence flow from '11:task:(Review Grades Summary)' to a following element. Keep the original meaning in process description.",
+      "involvedNodes": [
+        {
+          "key": "11:task:(Review Grades Summary)",
+          "label": "Review Grades Summary",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": []
+    },
+    {
+      "errorId": "CON-03",
+      "errorName": "Missing Outgoing Sequence Flow",
+      "category": "Connectivity and Reachability",
+      "severity": "error",
+      "scope": "main",
+      "message": "Node '12:task:(Review Course Summary)' which is not an end event has no outgoing sequence flow.",
+      "suggestion": "Try to add an outgoing sequence flow from '12:task:(Review Course Summary)' to a following element. Keep the original meaning in process description.",
+      "involvedNodes": [
+        {
+          "key": "12:task:(Review Course Summary)",
+          "label": "Review Course Summary",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": []
+    },
+    {
+      "errorId": "GTW-06",
+      "errorName": "Redundant Gateway",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Gateway '14:parallelgateway:{AND}' has exactly one incoming and one outgoing flow and has no routing effect.",
+      "suggestion": "Remove gateway '14:parallelgateway:{AND}' and connect its incoming flow's source directly to its outgoing flow's target.",
+      "involvedNodes": [
+        {
+          "key": "14:parallelgateway:{AND}",
+          "label": "AND",
+          "type": "parallelgateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "13:task",
+          "target": "14:parallelgateway",
+          "condition": null
+        },
+        {
+          "source": "14:parallelgateway",
+          "target": "15:task",
+          "condition": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "meta": {
+    "file": "/Users/xuan/Documents/thesis/llm-generated-mermaid-models/gpt-4o/realset/E_j01.txt",
+    "timestamp": "2026-09-14T09:13:50.831918+02:00[Europe/Berlin]",
+    "nodeCount": 15,
+    "edgeCount": 17,
+    "errorCount": 0,
+    "warningCount": 2,
+    "totalIssues": 2
+  },
+  "issues": [
+    {
+      "errorId": "GTW-02",
+      "errorName": "Implicit Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Non-gateway node '2:task:(Receive Job Offers)' has 3 incoming flows (implicit join).",
+      "suggestion": "Any non-gateway node shouldn't have more than one incoming sequence flows. Insert an appropriate gateway before '2:task:(Receive Job Offers)' and move its multiple incoming flows through that gateway.",
+      "involvedNodes": [
+        {
+          "key": "2:task:(Receive Job Offers)",
+          "label": "Receive Job Offers",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "1:task",
+          "target": "2:task",
+          "condition": null
+        },
+        {
+          "source": "5:exclusivegateway",
+          "target": "2:task",
+          "condition": "No Interview"
+        },
+        {
+          "source": "7:exclusivegateway",
+          "target": "2:task",
+          "condition": "No Offer"
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-02",
+      "errorName": "Implicit Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Non-gateway node '14:endevent:(((endevent)))' has 2 incoming flows (implicit join).",
+      "suggestion": "Any non-gateway node shouldn't have more than one incoming sequence flows. Insert an appropriate gateway before '14:endevent:(((endevent)))' and move its multiple incoming flows through that gateway.",
+      "involvedNodes": [
+        {
+          "key": "14:endevent:(((endevent)))",
+          "label": "endevent",
+          "type": "endevent",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "12:task",
+          "target": "14:endevent",
+          "condition": null
+        },
+        {
+          "source": "13:task",
+          "target": "14:endevent",
+          "condition": null
+        }
+      ]
+    }
+  ]
+}

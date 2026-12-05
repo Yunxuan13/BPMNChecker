@@ -1,0 +1,37 @@
+graph LR
+  0:startevent:((startevent))
+  1:task:(Prepare Content Summary)
+  2:parallelgateway:{AND}
+  3:task:(Email Subscribers)
+  4:task:(Post on Forums and Groups)
+  5:parallelgateway:{AND}
+  7:task:(Comment on Blog Posts)
+  8:task:(Deep-link from Older Posts)
+  9:parallelgateway:{AND}
+  10:parallelgateway:{AND}
+  11:task:(Post on Q&A Sites)
+  12:task:(Submit to Link Roundups)
+  13:task:(Reverse Engineer Competition)
+  14:parallelgateway:{AND}
+  16:parallelgateway:{AND}
+  15:endevent:(((endevent)))
+
+  0:startevent:((startevent)) --> 1:task:(Prepare Content Summary)
+  1:task:(Prepare Content Summary) --> 2:parallelgateway:{AND}
+  2:parallelgateway:{AND} --> 3:task:(Email Subscribers)
+  2:parallelgateway:{AND} --> 4:task:(Post on Forums and Groups)
+  3:task:(Email Subscribers) --> 5:parallelgateway:{AND}
+  5:parallelgateway:{AND} --> 7:task:(Comment on Blog Posts)
+  5:parallelgateway:{AND} --> 8:task:(Deep-link from Older Posts)
+  7:task:(Comment on Blog Posts) --> 9:parallelgateway:{AND}
+  9:parallelgateway:{AND} --> 11:task:(Post on Q&A Sites)
+  9:parallelgateway:{AND} --> 12:task:(Submit to Link Roundups)
+  9:parallelgateway:{AND} --> 13:task:(Reverse Engineer Competition)
+  11:task:(Post on Q&A Sites) --> 10:parallelgateway:{AND}
+  12:task:(Submit to Link Roundups) --> 10:parallelgateway:{AND}
+  13:task:(Reverse Engineer Competition) --> 10:parallelgateway:{AND}
+  10:parallelgateway:{AND} --> 14:parallelgateway:{AND}
+  4:task:(Post on Forums and Groups) --> 14:parallelgateway:{AND}
+  8:task:(Deep-link from Older Posts) --> 14:parallelgateway:{AND}
+  14:parallelgateway:{AND} --> 16:parallelgateway:{AND}
+  16:parallelgateway:{AND} --> 15:endevent:(((endevent)))

@@ -1,0 +1,36 @@
+graph LR
+  0:startevent:((Start))
+  1:task:(Receive Order)
+  2:exclusivegateway:{x}
+  3:task:(Reject Order)
+  4:task:(Inform Storehouse and Engineering)
+  5:parallelgateway:{AND}
+  6:task:(Process Part List)
+  7:task:(Prepare for Assembling)
+  8:exclusivegateway:{x}
+  9:task:(Reserve Part)
+  10:task:(Back-order Part)
+  11:parallelgateway:{AND}
+  12:task:(Assemble Bicycle)
+  13:task:(Ship Bicycle)
+  14:endevent:(((End)))
+  15:exclusivegateway:{x}
+
+  0:startevent:((Start)) --> 1:task:(Receive Order)
+  1:task:(Receive Order) --> 2:exclusivegateway:{x}
+  2:exclusivegateway:{x} -->|Reject| 3:task:(Reject Order)
+  2:exclusivegateway:{x} -->|Accept| 4:task:(Inform Storehouse and Engineering)
+  3:task:(Reject Order) --> 14:endevent:(((End)))
+  4:task:(Inform Storehouse and Engineering) --> 5:parallelgateway:{AND}
+  5:parallelgateway:{AND} --> 6:task:(Process Part List)
+  5:parallelgateway:{AND} --> 7:task:(Prepare for Assembling)
+  6:task:(Process Part List) --> 8:exclusivegateway:{x}
+  8:exclusivegateway:{x} -->|Available| 9:task:(Reserve Part)
+  8:exclusivegateway:{x} -->|Not Available| 10:task:(Back-order Part)
+  9:task:(Reserve Part) --> 15:exclusivegateway:{x}
+  10:task:(Back-order Part) --> 15:exclusivegateway:{x}
+  7:task:(Prepare for Assembling) --> 15:exclusivegateway:{x}
+  15:exclusivegateway:{x} --> 11:parallelgateway:{AND}
+  11:parallelgateway:{AND} --> 12:task:(Assemble Bicycle)
+  12:task:(Assemble Bicycle) --> 13:task:(Ship Bicycle)
+  13:task:(Ship Bicycle) --> 14:endevent:(((End)))

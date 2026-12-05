@@ -1,0 +1,347 @@
+{
+  "meta": {
+    "file": "/Users/xuan/Documents/thesis/llm-generated-mermaid-models/gpt-4o/pet/2_1.txt",
+    "timestamp": "2026-09-14T09:13:50.806677+02:00[Europe/Berlin]",
+    "nodeCount": 39,
+    "edgeCount": 42,
+    "errorCount": 2,
+    "warningCount": 9,
+    "totalIssues": 11
+  },
+  "issues": [
+    {
+      "errorId": "CON-03",
+      "errorName": "Missing Outgoing Sequence Flow",
+      "category": "Connectivity and Reachability",
+      "severity": "error",
+      "scope": "main",
+      "message": "Node '8:task:(Link to Extra Problem Fix Process)' which is not an end event has no outgoing sequence flow.",
+      "suggestion": "Try to add an outgoing sequence flow from '8:task:(Link to Extra Problem Fix Process)' to a following element. Keep the original meaning in process description.",
+      "involvedNodes": [
+        {
+          "key": "8:task:(Link to Extra Problem Fix Process)",
+          "label": "Link to Extra Problem Fix Process",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": []
+    },
+    {
+      "errorId": "CON-03",
+      "errorName": "Missing Outgoing Sequence Flow",
+      "category": "Connectivity and Reachability",
+      "severity": "error",
+      "scope": "main",
+      "message": "Node '16:task:(Create Trouble Report)' which is not an end event has no outgoing sequence flow.",
+      "suggestion": "Try to add an outgoing sequence flow from '16:task:(Create Trouble Report)' to a following element. Keep the original meaning in process description.",
+      "involvedNodes": [
+        {
+          "key": "16:task:(Create Trouble Report)",
+          "label": "Create Trouble Report",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": []
+    },
+    {
+      "errorId": "GTW-02",
+      "errorName": "Implicit Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Non-gateway node '10:task:(Create Detailed Problem Report)' has 2 incoming flows (implicit join).",
+      "suggestion": "Any non-gateway node shouldn't have more than one incoming sequence flows. Insert an appropriate gateway before '10:task:(Create Detailed Problem Report)' and move its multiple incoming flows through that gateway.",
+      "involvedNodes": [
+        {
+          "key": "10:task:(Create Detailed Problem Report)",
+          "label": "Create Detailed Problem Report",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "7:exclusivegateway",
+          "target": "10:task",
+          "condition": "Continue"
+        },
+        {
+          "source": "9:task",
+          "target": "10:task",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-02",
+      "errorName": "Implicit Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Non-gateway node '22:task:(Send Status Report to Service Management)' has 2 incoming flows (implicit join).",
+      "suggestion": "Any non-gateway node shouldn't have more than one incoming sequence flows. Insert an appropriate gateway before '22:task:(Send Status Report to Service Management)' and move its multiple incoming flows through that gateway.",
+      "involvedNodes": [
+        {
+          "key": "22:task:(Send Status Report to Service Management)",
+          "label": "Send Status Report to Service Management",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "19:task",
+          "target": "22:task",
+          "condition": null
+        },
+        {
+          "source": "21:task",
+          "target": "22:task",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-02",
+      "errorName": "Implicit Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Non-gateway node '27:task:(Create Problem Resolution Report)' has 2 incoming flows (implicit join).",
+      "suggestion": "Any non-gateway node shouldn't have more than one incoming sequence flows. Insert an appropriate gateway before '27:task:(Create Problem Resolution Report)' and move its multiple incoming flows through that gateway.",
+      "involvedNodes": [
+        {
+          "key": "27:task:(Create Problem Resolution Report)",
+          "label": "Create Problem Resolution Report",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "26:task",
+          "target": "27:task",
+          "condition": null
+        },
+        {
+          "source": "34:task",
+          "target": "27:task",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-02",
+      "errorName": "Implicit Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Non-gateway node '35:task:(Create Customer Report)' has 2 incoming flows (implicit join).",
+      "suggestion": "Any non-gateway node shouldn't have more than one incoming sequence flows. Insert an appropriate gateway before '35:task:(Create Customer Report)' and move its multiple incoming flows through that gateway.",
+      "involvedNodes": [
+        {
+          "key": "35:task:(Create Customer Report)",
+          "label": "Create Customer Report",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "25:task",
+          "target": "35:task",
+          "condition": null
+        },
+        {
+          "source": "28:task",
+          "target": "35:task",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-04",
+      "errorName": "Gateway Nesting Violation",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Merge Node '10:task:(Create Detailed Problem Report)' joins only 2 branch(es) of split gateway '7:exclusivegateway:{x}', while the other branches could be merged with them afterward. There exist violated nesting issues.",
+      "suggestion": "Restructure the blocks that violated the single-enter single-exit. Join node '10:task:(Create Detailed Problem Report)' should not merge more than one split gateway. Also, it cannot merge only part of branches while the other branches do not stop at OTHER end event than current branches'. Involved split nodes are: ['7:exclusivegateway:{x}']. Try to close inner block before merging outer blocks. All branches that terminate at the same end event should converge at one and only one common merge node. Many splits merge at one join gateway is also not recommended, even if all branches are correctly merged.",
+      "involvedNodes": [
+        {
+          "key": "10:task:(Create Detailed Problem Report)",
+          "label": "Create Detailed Problem Report",
+          "type": "task",
+          "subprocess": null
+        },
+        {
+          "key": "7:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "7:exclusivegateway",
+          "target": "10:task",
+          "condition": "Continue"
+        },
+        {
+          "source": "7:exclusivegateway",
+          "target": "9:task",
+          "condition": "Significant Customer"
+        },
+        {
+          "source": "9:task",
+          "target": "10:task",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-04",
+      "errorName": "Gateway Nesting Violation",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Merge Node '27:task:(Create Problem Resolution Report)' joins only 2 branch(es) of split gateway '24:exclusivegateway:{x}', while the other branches could be merged with them afterward. There exist violated nesting issues.",
+      "suggestion": "Restructure the blocks that violated the single-enter single-exit. Join node '27:task:(Create Problem Resolution Report)' should not merge more than one split gateway. Also, it cannot merge only part of branches while the other branches do not stop at OTHER end event than current branches'. Involved split nodes are: ['24:exclusivegateway:{x}']. Try to close inner block before merging outer blocks. All branches that terminate at the same end event should converge at one and only one common merge node. Many splits merge at one join gateway is also not recommended, even if all branches are correctly merged.",
+      "involvedNodes": [
+        {
+          "key": "27:task:(Create Problem Resolution Report)",
+          "label": "Create Problem Resolution Report",
+          "type": "task",
+          "subprocess": null
+        },
+        {
+          "key": "24:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "24:exclusivegateway",
+          "target": "26:task",
+          "condition": "Minor Corrective Actions"
+        },
+        {
+          "source": "26:task",
+          "target": "27:task",
+          "condition": null
+        },
+        {
+          "source": "24:exclusivegateway",
+          "target": "29:task",
+          "condition": "Automatic Resource Restoration"
+        },
+        {
+          "source": "29:task",
+          "target": "30:task",
+          "condition": null
+        },
+        {
+          "source": "30:task",
+          "target": "31:task",
+          "condition": null
+        },
+        {
+          "source": "31:task",
+          "target": "32:task",
+          "condition": null
+        },
+        {
+          "source": "32:task",
+          "target": "33:task",
+          "condition": null
+        },
+        {
+          "source": "33:task",
+          "target": "34:task",
+          "condition": null
+        },
+        {
+          "source": "34:task",
+          "target": "27:task",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "LBL-01",
+      "errorName": "Duplicate Activity Name",
+      "category": "Label Issues",
+      "severity": "warning",
+      "scope": "global",
+      "message": "Task label 'Send Report to Service Management' is repeatedly used by tasks: ['11:task:(Send Report to Service Management)', '34:task:(Send Report to Service Management)'].",
+      "suggestion": "Rename the duplicated activities so that each activity label is unique if it is not in conflict with the process description.",
+      "involvedNodes": [
+        {
+          "key": "11:task:(Send Report to Service Management)",
+          "label": "Send Report to Service Management",
+          "type": "task",
+          "subprocess": null
+        },
+        {
+          "key": "34:task:(Send Report to Service Management)",
+          "label": "Send Report to Service Management",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": []
+    },
+    {
+      "errorId": "LBL-01",
+      "errorName": "Duplicate Activity Name",
+      "category": "Label Issues",
+      "severity": "warning",
+      "scope": "global",
+      "message": "Task label 'Create Trouble Report' is repeatedly used by tasks: ['16:task:(Create Trouble Report)', '21:task:(Create Trouble Report)'].",
+      "suggestion": "Rename the duplicated activities so that each activity label is unique if it is not in conflict with the process description.",
+      "involvedNodes": [
+        {
+          "key": "16:task:(Create Trouble Report)",
+          "label": "Create Trouble Report",
+          "type": "task",
+          "subprocess": null
+        },
+        {
+          "key": "21:task:(Create Trouble Report)",
+          "label": "Create Trouble Report",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": []
+    },
+    {
+      "errorId": "LBL-01",
+      "errorName": "Duplicate Activity Name",
+      "category": "Label Issues",
+      "severity": "warning",
+      "scope": "global",
+      "message": "Task label 'Undertake Corrective Actions' is repeatedly used by tasks: ['26:task:(Undertake Corrective Actions)', '32:task:(Undertake Corrective Actions)'].",
+      "suggestion": "Rename the duplicated activities so that each activity label is unique if it is not in conflict with the process description.",
+      "involvedNodes": [
+        {
+          "key": "26:task:(Undertake Corrective Actions)",
+          "label": "Undertake Corrective Actions",
+          "type": "task",
+          "subprocess": null
+        },
+        {
+          "key": "32:task:(Undertake Corrective Actions)",
+          "label": "Undertake Corrective Actions",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": []
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+graph LR
+  0:startevent:((startevent))
+  1:task:(Receive Application)
+  2:task:(Send Receipt Confirmation)
+  3:task:(Review Application)
+  4:exclusivegateway:{x}
+  5:task:(Reject Applicant)
+  6:task:(Send Rejection Notice)
+  7:task:(Evaluate by IT)
+  8:exclusivegateway:{x}
+  9:task:(Invite Applicant)
+  10:task:(Prepare and Conduct Interview)
+  11:exclusivegateway:{x}
+  12:task:(Escalate Process)
+  13:task:(Archive Documents)
+  14:task:(Put on List and Select)
+  15:task:(Obtain Board Approval)
+  16:exclusivegateway:{x}
+  17:task:(Confirm Applicant)
+  18:task:(Prepare Contract)
+  19:task:(Sign Contract)
+  20:task:(Place in Position)
+  21:task:(Occupy Position in System)
+  22:endevent:(((endevent)))
+  23:exclusivegateway:{x}
+  24:exclusivegateway:{x}
+  25:exclusivegateway:{x}
+
+  0:startevent:((startevent)) --> 1:task:(Receive Application)
+  1:task:(Receive Application) --> 2:task:(Send Receipt Confirmation)
+  2:task:(Send Receipt Confirmation) --> 3:task:(Review Application)
+  3:task:(Review Application) --> 4:exclusivegateway:{x}
+  4:exclusivegateway:{x} -->|Not in Order| 5:task:(Reject Applicant)
+  4:exclusivegateway:{x} -->|In Order| 7:task:(Evaluate by IT)
+  7:task:(Evaluate by IT) --> 8:exclusivegateway:{x}
+  8:exclusivegateway:{x} -->|Not Suitable| 23:exclusivegateway:{x}
+  8:exclusivegateway:{x} -->|Suitable| 9:task:(Invite Applicant)
+  9:task:(Invite Applicant) --> 10:task:(Prepare and Conduct Interview)
+  10:task:(Prepare and Conduct Interview) --> 11:exclusivegateway:{x}
+  11:exclusivegateway:{x} -->|Declines Invitation| 12:task:(Escalate Process)
+  11:exclusivegateway:{x} -->|Good Applicant| 14:task:(Put on List and Select)
+  11:exclusivegateway:{x} -->|Not Good Applicant| 23:exclusivegateway:{x}
+  12:task:(Escalate Process) --> 24:exclusivegateway:{x}
+  14:task:(Put on List and Select) --> 15:task:(Obtain Board Approval)
+  15:task:(Obtain Board Approval) --> 16:exclusivegateway:{x}
+  16:exclusivegateway:{x} -->|Approval Granted| 17:task:(Confirm Applicant)
+  16:exclusivegateway:{x} -->|Approval Not Granted| 23:exclusivegateway:{x}
+  17:task:(Confirm Applicant) --> 18:task:(Prepare Contract)
+  18:task:(Prepare Contract) --> 19:task:(Sign Contract)
+  19:task:(Sign Contract) --> 20:task:(Place in Position)
+  20:task:(Place in Position) --> 21:task:(Occupy Position in System)
+  21:task:(Occupy Position in System) --> 25:exclusivegateway:{x}
+  23:exclusivegateway:{x} --> 5:task:(Reject Applicant)
+  5:task:(Reject Applicant) --> 6:task:(Send Rejection Notice)
+  6:task:(Send Rejection Notice) --> 24:exclusivegateway:{x}
+  24:exclusivegateway:{x} --> 13:task:(Archive Documents)
+  13:task:(Archive Documents) --> 25:exclusivegateway:{x}
+  25:exclusivegateway:{x} --> 22:endevent:(((endevent)))

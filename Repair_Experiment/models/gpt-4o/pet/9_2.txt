@@ -1,0 +1,28 @@
+graph LR
+  0:startevent:((Start))
+  1:task:(Send Mortgage Offer)
+  2:exclusivegateway:{x}
+  3:task:(Receive Customer Reply)
+  4:exclusivegateway:{x}
+  5:task:(Update Case Details)
+  6:task:(Archive and Cancel)
+  7:task:(Move to Administration)
+  8:task:(Request Outstanding Documents)
+  9:task:(Wait for 2 Weeks)
+  10:exclusivegateway:{x}
+  11:endevent:(((End)))
+
+  0:startevent:((Start)) --> 1:task:(Send Mortgage Offer)
+  1:task:(Send Mortgage Offer) --> 2:exclusivegateway:{x}
+  2:exclusivegateway:{x} --> |Customer Declines| 5:task:(Update Case Details)
+  2:exclusivegateway:{x} --> |Customer Accepts| 3:task:(Receive Customer Reply)
+  3:task:(Receive Customer Reply) --> 4:exclusivegateway:{x}
+  4:exclusivegateway:{x} --> |All Documents Provided| 7:task:(Move to Administration)
+  4:exclusivegateway:{x} --> |Documents Missing| 8:task:(Request Outstanding Documents)
+  8:task:(Request Outstanding Documents) --> 9:task:(Wait for 2 Weeks)
+  9:task:(Wait for 2 Weeks) --> 10:exclusivegateway:{x}
+  10:exclusivegateway:{x} --> |No Response| 5:task:(Update Case Details)
+  10:exclusivegateway:{x} --> |Response Received| 3:task:(Receive Customer Reply)
+  5:task:(Update Case Details) --> 6:task:(Archive and Cancel)
+  6:task:(Archive and Cancel) --> 11:endevent:(((End)))
+  7:task:(Move to Administration) --> 11:endevent:(((End)))

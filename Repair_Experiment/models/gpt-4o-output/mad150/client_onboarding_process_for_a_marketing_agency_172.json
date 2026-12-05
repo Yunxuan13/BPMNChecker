@@ -1,0 +1,78 @@
+{
+  "meta": {
+    "file": "/Users/xuan/Documents/thesis/llm-generated-mermaid-models/gpt-4o/mad150/client_onboarding_process_for_a_marketing_agency_172.txt",
+    "timestamp": "2026-09-14T09:13:50.760676+02:00[Europe/Berlin]",
+    "nodeCount": 21,
+    "edgeCount": 24,
+    "errorCount": 3,
+    "warningCount": 0,
+    "totalIssues": 3
+  },
+  "issues": [
+    {
+      "errorId": "CON-01",
+      "errorName": "Isolated Node",
+      "category": "Connectivity and Reachability",
+      "severity": "error",
+      "scope": "main",
+      "message": "Node '13:parallelgateway:{AND}' is an isolated node, which has no incoming and no outgoing sequence flows.",
+      "suggestion": "Connect '13:parallelgateway:{AND}' to the process, either according to the process description, add an incoming sequence flow to a end-event, from a preceding element add an outgoing flow to a following one for a start-event, add appropriate incoming and outgoing edge(s) to the node if it is neither start nor end, or remove the node if it is not needed.",
+      "involvedNodes": [
+        {
+          "key": "13:parallelgateway:{AND}",
+          "label": "AND",
+          "type": "parallelgateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": []
+    },
+    {
+      "errorId": "CON-04",
+      "errorName": "Unreachable Node",
+      "category": "Connectivity and Reachability",
+      "severity": "error",
+      "scope": "main",
+      "message": "Node '13:parallelgateway:{AND}' is not reachable from any start event in its scope.",
+      "suggestion": "Try connect '13:parallelgateway:{AND}' to the flow so it becomes reachable from start, or remove it if it is not needed.",
+      "involvedNodes": [
+        {
+          "key": "13:parallelgateway:{AND}",
+          "label": "AND",
+          "type": "parallelgateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": []
+    },
+    {
+      "errorId": "OR-01",
+      "errorName": "Missing Condition on OR Outgoing Flow",
+      "category": "Inclusive Gateway (OR) Issues",
+      "severity": "error",
+      "scope": "main",
+      "message": "OR gateway '7:inclusivegateway:{O}' has 2 outgoing flow(s) without a condition (at most one default flow is allowed).",
+      "suggestion": "Add a condition label to each unlabelled outgoing flow of OR gateway '7:inclusivegateway:{O}' (syntax: '-->|condition|'); at most one flow may stay unlabelled as the default.",
+      "involvedNodes": [
+        {
+          "key": "7:inclusivegateway:{O}",
+          "label": "O",
+          "type": "inclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "7:inclusivegateway",
+          "target": "8:task",
+          "condition": null
+        },
+        {
+          "source": "7:inclusivegateway",
+          "target": "9:task",
+          "condition": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,339 @@
+{
+  "meta": {
+    "file": "/Users/xuan/Documents/thesis/llm-generated-mermaid-models/gpt-4o/sapsam/26_ground_truth.txt",
+    "timestamp": "2026-09-14T09:13:50.882675+02:00[Europe/Berlin]",
+    "nodeCount": 22,
+    "edgeCount": 23,
+    "errorCount": 4,
+    "warningCount": 7,
+    "totalIssues": 11
+  },
+  "issues": [
+    {
+      "errorId": "CON-01",
+      "errorName": "Isolated Node",
+      "category": "Connectivity and Reachability",
+      "severity": "error",
+      "scope": "main",
+      "message": "Node '17:task:(Check Payment Made)' is an isolated node, which has no incoming and no outgoing sequence flows.",
+      "suggestion": "Connect '17:task:(Check Payment Made)' to the process, either according to the process description, add an incoming sequence flow to a end-event, from a preceding element add an outgoing flow to a following one for a start-event, add appropriate incoming and outgoing edge(s) to the node if it is neither start nor end, or remove the node if it is not needed.",
+      "involvedNodes": [
+        {
+          "key": "17:task:(Check Payment Made)",
+          "label": "Check Payment Made",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": []
+    },
+    {
+      "errorId": "CON-01",
+      "errorName": "Isolated Node",
+      "category": "Connectivity and Reachability",
+      "severity": "error",
+      "scope": "main",
+      "message": "Node '18:exclusivegateway:{x}' is an isolated node, which has no incoming and no outgoing sequence flows.",
+      "suggestion": "Connect '18:exclusivegateway:{x}' to the process, either according to the process description, add an incoming sequence flow to a end-event, from a preceding element add an outgoing flow to a following one for a start-event, add appropriate incoming and outgoing edge(s) to the node if it is neither start nor end, or remove the node if it is not needed.",
+      "involvedNodes": [
+        {
+          "key": "18:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": []
+    },
+    {
+      "errorId": "CON-04",
+      "errorName": "Unreachable Node",
+      "category": "Connectivity and Reachability",
+      "severity": "error",
+      "scope": "main",
+      "message": "Node '17:task:(Check Payment Made)' is not reachable from any start event in its scope.",
+      "suggestion": "Try connect '17:task:(Check Payment Made)' to the flow so it becomes reachable from start, or remove it if it is not needed.",
+      "involvedNodes": [
+        {
+          "key": "17:task:(Check Payment Made)",
+          "label": "Check Payment Made",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": []
+    },
+    {
+      "errorId": "CON-04",
+      "errorName": "Unreachable Node",
+      "category": "Connectivity and Reachability",
+      "severity": "error",
+      "scope": "main",
+      "message": "Node '18:exclusivegateway:{x}' is not reachable from any start event in its scope.",
+      "suggestion": "Try connect '18:exclusivegateway:{x}' to the flow so it becomes reachable from start, or remove it if it is not needed.",
+      "involvedNodes": [
+        {
+          "key": "18:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": []
+    },
+    {
+      "errorId": "GTW-02",
+      "errorName": "Implicit Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Non-gateway node '10:task:(Post Payment)' has 2 incoming flows (implicit join).",
+      "suggestion": "Any non-gateway node shouldn't have more than one incoming sequence flows. Insert an appropriate gateway before '10:task:(Post Payment)' and move its multiple incoming flows through that gateway.",
+      "involvedNodes": [
+        {
+          "key": "10:task:(Post Payment)",
+          "label": "Post Payment",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "9:task",
+          "target": "10:task",
+          "condition": null
+        },
+        {
+          "source": "16:exclusivegateway",
+          "target": "10:task",
+          "condition": "Payment Made"
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-02",
+      "errorName": "Implicit Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Non-gateway node '11:task:(Notify Lawyer)' has 2 incoming flows (implicit join).",
+      "suggestion": "Any non-gateway node shouldn't have more than one incoming sequence flows. Insert an appropriate gateway before '11:task:(Notify Lawyer)' and move its multiple incoming flows through that gateway.",
+      "involvedNodes": [
+        {
+          "key": "11:task:(Notify Lawyer)",
+          "label": "Notify Lawyer",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "8:exclusivegateway",
+          "target": "11:task",
+          "condition": "No Response"
+        },
+        {
+          "source": "20:task",
+          "target": "11:task",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-02",
+      "errorName": "Implicit Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Non-gateway node '14:task:(Create Reminder)' has 2 incoming flows (implicit join).",
+      "suggestion": "Any non-gateway node shouldn't have more than one incoming sequence flows. Insert an appropriate gateway before '14:task:(Create Reminder)' and move its multiple incoming flows through that gateway.",
+      "involvedNodes": [
+        {
+          "key": "14:task:(Create Reminder)",
+          "label": "Create Reminder",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "3:exclusivegateway",
+          "target": "14:task",
+          "condition": "No Reminder Sent"
+        },
+        {
+          "source": "5:exclusivegateway",
+          "target": "14:task",
+          "condition": "No"
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-02",
+      "errorName": "Implicit Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Non-gateway node '21:endevent:(((End)))' has 2 incoming flows (implicit join).",
+      "suggestion": "Any non-gateway node shouldn't have more than one incoming sequence flows. Insert an appropriate gateway before '21:endevent:(((End)))' and move its multiple incoming flows through that gateway.",
+      "involvedNodes": [
+        {
+          "key": "21:endevent:(((End)))",
+          "label": "End",
+          "type": "endevent",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "10:task",
+          "target": "21:endevent",
+          "condition": null
+        },
+        {
+          "source": "13:subprocess",
+          "target": "21:endevent",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-04",
+      "errorName": "Gateway Nesting Violation",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Merge Node '10:task:(Post Payment)' joins 2 split gateways: ['8:exclusivegateway:{x}', '16:exclusivegateway:{x}'], there exist violated nesting issues.",
+      "suggestion": "Restructure the blocks that violated the single-enter single-exit. Join node '10:task:(Post Payment)' should not merge more than one split gateway. Also, it cannot merge only part of branches while the other branches do not stop at OTHER end event than current branches'. Involved split nodes are: ['8:exclusivegateway:{x}', '16:exclusivegateway:{x}']. Try to close inner block before merging outer blocks. All branches that terminate at the same end event should converge at one and only one common merge node. Many splits merge at one join gateway is also not recommended, even if all branches are correctly merged.",
+      "involvedNodes": [
+        {
+          "key": "10:task:(Post Payment)",
+          "label": "Post Payment",
+          "type": "task",
+          "subprocess": null
+        },
+        {
+          "key": "8:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        },
+        {
+          "key": "16:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "8:exclusivegateway",
+          "target": "9:task",
+          "condition": "Response Received"
+        },
+        {
+          "source": "9:task",
+          "target": "10:task",
+          "condition": null
+        },
+        {
+          "source": "16:exclusivegateway",
+          "target": "10:task",
+          "condition": "Payment Made"
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-04",
+      "errorName": "Gateway Nesting Violation",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Merge Node '11:task:(Notify Lawyer)' joins 2 split gateways: ['8:exclusivegateway:{x}', '16:exclusivegateway:{x}'], there exist violated nesting issues.",
+      "suggestion": "Restructure the blocks that violated the single-enter single-exit. Join node '11:task:(Notify Lawyer)' should not merge more than one split gateway. Also, it cannot merge only part of branches while the other branches do not stop at OTHER end event than current branches'. Involved split nodes are: ['8:exclusivegateway:{x}', '16:exclusivegateway:{x}']. Try to close inner block before merging outer blocks. All branches that terminate at the same end event should converge at one and only one common merge node. Many splits merge at one join gateway is also not recommended, even if all branches are correctly merged.",
+      "involvedNodes": [
+        {
+          "key": "11:task:(Notify Lawyer)",
+          "label": "Notify Lawyer",
+          "type": "task",
+          "subprocess": null
+        },
+        {
+          "key": "8:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        },
+        {
+          "key": "16:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "8:exclusivegateway",
+          "target": "11:task",
+          "condition": "No Response"
+        },
+        {
+          "source": "16:exclusivegateway",
+          "target": "19:task",
+          "condition": "No Payment"
+        },
+        {
+          "source": "19:task",
+          "target": "20:task",
+          "condition": null
+        },
+        {
+          "source": "20:task",
+          "target": "11:task",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-04",
+      "errorName": "Gateway Nesting Violation",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Merge Node '14:task:(Create Reminder)' joins 2 split gateways: ['3:exclusivegateway:{x}', '5:exclusivegateway:{x}'], there exist violated nesting issues.",
+      "suggestion": "Restructure the blocks that violated the single-enter single-exit. Join node '14:task:(Create Reminder)' should not merge more than one split gateway. Also, it cannot merge only part of branches while the other branches do not stop at OTHER end event than current branches'. Involved split nodes are: ['3:exclusivegateway:{x}', '5:exclusivegateway:{x}']. Try to close inner block before merging outer blocks. All branches that terminate at the same end event should converge at one and only one common merge node. Many splits merge at one join gateway is also not recommended, even if all branches are correctly merged.",
+      "involvedNodes": [
+        {
+          "key": "14:task:(Create Reminder)",
+          "label": "Create Reminder",
+          "type": "task",
+          "subprocess": null
+        },
+        {
+          "key": "3:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        },
+        {
+          "key": "5:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "3:exclusivegateway",
+          "target": "14:task",
+          "condition": "No Reminder Sent"
+        },
+        {
+          "source": "5:exclusivegateway",
+          "target": "14:task",
+          "condition": "No"
+        }
+      ]
+    }
+  ]
+}

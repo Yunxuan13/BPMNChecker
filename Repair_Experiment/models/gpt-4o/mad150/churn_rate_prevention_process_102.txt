@@ -1,0 +1,45 @@
+graph LR
+  0:startevent:((Start))
+  1:task:(Record Basic Details)
+  2:task:(Quantify Impact of Cancellation)
+  3:parallelgateway:{AND}
+  4:task:(Send Email)
+  5:task:(Confirm Call Date and Time)
+  6:task:(Give Call)
+  7:parallelgateway:{AND}
+  8:task:(Record Email Response)
+  9:task:(Record Willingness to Talk)
+  10:task:(Summarize Reasons for Leaving)
+  11:parallelgateway:{AND}
+  12:task:(Describe Ideas to Increase Value)
+  13:task:(Inform Key Metrics Demonstrating Value)
+  14:parallelgateway:{AND}
+  15:task:(Thank for Time and Feedback)
+  16:task:(Record Customer Decision)
+  17:parallelgateway:{AND}
+  18:task:(Ask for Other Concerns)
+  19:task:(Note Important Learnings)
+  20:endevent:(((End)))
+
+  0:startevent:((Start)) --> 1:task:(Record Basic Details)
+  1:task:(Record Basic Details) --> 2:task:(Quantify Impact of Cancellation)
+  2:task:(Quantify Impact of Cancellation) --> 3:parallelgateway:{AND}
+  3:parallelgateway:{AND} --> 4:task:(Send Email)
+  3:parallelgateway:{AND} --> 5:task:(Confirm Call Date and Time)
+  3:parallelgateway:{AND} --> 6:task:(Give Call)
+  4:task:(Send Email) --> 8:task:(Record Email Response)
+  6:task:(Give Call) --> 9:task:(Record Willingness to Talk)
+  8:task:(Record Email Response) --> 10:task:(Summarize Reasons for Leaving)
+  9:task:(Record Willingness to Talk) --> 10:task:(Summarize Reasons for Leaving)
+  10:task:(Summarize Reasons for Leaving) --> 11:parallelgateway:{AND}
+  11:parallelgateway:{AND} --> 12:task:(Describe Ideas to Increase Value)
+  11:parallelgateway:{AND} --> 13:task:(Inform Key Metrics Demonstrating Value)
+  12:task:(Describe Ideas to Increase Value) --> 14:parallelgateway:{AND}
+  13:task:(Inform Key Metrics Demonstrating Value) --> 14:parallelgateway:{AND}
+  14:parallelgateway:{AND} --> 15:task:(Thank for Time and Feedback)
+  14:parallelgateway:{AND} --> 16:task:(Record Customer Decision)
+  15:task:(Thank for Time and Feedback) --> 17:parallelgateway:{AND}
+  16:task:(Record Customer Decision) --> 17:parallelgateway:{AND}
+  17:parallelgateway:{AND} --> 18:task:(Ask for Other Concerns)
+  18:task:(Ask for Other Concerns) --> 19:task:(Note Important Learnings)
+  19:task:(Note Important Learnings) --> 20:endevent:(((End)))

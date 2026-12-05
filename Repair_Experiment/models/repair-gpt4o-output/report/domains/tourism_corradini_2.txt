@@ -1,0 +1,38 @@
+graph LR
+  0:startevent:((startevent))
+  1:task:(Search for a customer)
+  2:task:(Make customer an offer)
+  3:exclusivegateway:{x}
+  4:task:(Receive additional request)
+  5:task:(Provide details)
+  6:exclusivegateway:{x}
+  15:exclusivegateway:{x}
+  7:task:(Receive booking request)
+  8:task:(Send the bill)
+  9:task:(Receive payment)
+  10:exclusivegateway:{x}
+  11:task:(Contact customer)
+  12:task:(Book travel)
+  13:task:(Send booking confirmation)
+  16:exclusivegateway:{x}
+  14:endevent:(((endevent)))
+
+  0:startevent:((startevent)) --> 1:task:(Search for a customer)
+  1:task:(Search for a customer) --> 2:task:(Make customer an offer)
+  2:task:(Make customer an offer) --> 3:exclusivegateway:{x}
+  3:exclusivegateway:{x} --> |Additional Request| 4:task:(Receive additional request)
+  3:exclusivegateway:{x} --> |No Additional Request| 6:exclusivegateway:{x}
+  4:task:(Receive additional request) --> 5:task:(Provide details)
+  5:task:(Provide details) --> 6:exclusivegateway:{x}
+  6:exclusivegateway:{x} --> 15:exclusivegateway:{x}
+  15:exclusivegateway:{x} --> |Booking Request| 7:task:(Receive booking request)
+  15:exclusivegateway:{x} --> |No Booking Request| 16:exclusivegateway:{x}
+  7:task:(Receive booking request) --> 8:task:(Send the bill)
+  8:task:(Send the bill) --> 9:task:(Receive payment)
+  9:task:(Receive payment) --> 10:exclusivegateway:{x}
+  10:exclusivegateway:{x} --> |Contact Customer| 11:task:(Contact customer)
+  10:exclusivegateway:{x} --> |Book Travel| 12:task:(Book travel)
+  11:task:(Contact customer) --> 16:exclusivegateway:{x}
+  12:task:(Book travel) --> 13:task:(Send booking confirmation)
+  13:task:(Send booking confirmation) --> 16:exclusivegateway:{x}
+  16:exclusivegateway:{x} --> 14:endevent:(((endevent)))

@@ -1,0 +1,88 @@
+{
+  "meta": {
+    "file": "/Users/xuan/Documents/thesis/Evaluation/Repair_Experiment/models/gpt-4o/mad150/accounts_receivable_process_60.txt",
+    "timestamp": "2026-09-16T10:01:39.853069+02:00[Europe/Berlin]",
+    "nodeCount": 16,
+    "edgeCount": 16,
+    "errorCount": 2,
+    "warningCount": 1,
+    "totalIssues": 3
+  },
+  "issues": [
+    {
+      "errorId": "CON-01",
+      "errorName": "Isolated Node",
+      "category": "Connectivity and Reachability",
+      "severity": "error",
+      "scope": "main",
+      "message": "Node '5:parallelgateway:{AND}' is an isolated node, which has no incoming and no outgoing sequence flows.",
+      "suggestion": "Connect '5:parallelgateway:{AND}' to the process, either according to the process description, add an incoming sequence flow to a end-event, from a preceding element add an outgoing flow to a following one for a start-event, add appropriate incoming and outgoing edge(s) to the node if it is neither start nor end, or remove the node if it is not needed.",
+      "involvedNodes": [
+        {
+          "key": "5:parallelgateway:{AND}",
+          "label": "AND",
+          "type": "parallelgateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": []
+    },
+    {
+      "errorId": "CON-04",
+      "errorName": "Unreachable Node",
+      "category": "Connectivity and Reachability",
+      "severity": "error",
+      "scope": "main",
+      "message": "Node '5:parallelgateway:{AND}' is not reachable from any start event in its scope.",
+      "suggestion": "Try connect '5:parallelgateway:{AND}' to the flow so it becomes reachable from start, or remove it if it is not needed.",
+      "involvedNodes": [
+        {
+          "key": "5:parallelgateway:{AND}",
+          "label": "AND",
+          "type": "parallelgateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": []
+    },
+    {
+      "errorId": "GTW-05",
+      "errorName": "Gateway Used as Both Split and Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Gateway '8:parallelgateway:{AND}' is used as both split and join.",
+      "suggestion": "Gateway '8:parallelgateway:{AND}' played two roles (split and join). Try to add a split gateway after it and carry on the outgoing sequence flows of it. This current gateway keep the merging function, add a single sequence flow from current to the new generated split gateway.",
+      "involvedNodes": [
+        {
+          "key": "8:parallelgateway:{AND}",
+          "label": "AND",
+          "type": "parallelgateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "6:task",
+          "target": "8:parallelgateway",
+          "condition": null
+        },
+        {
+          "source": "7:task",
+          "target": "8:parallelgateway",
+          "condition": null
+        },
+        {
+          "source": "8:parallelgateway",
+          "target": "9:task",
+          "condition": null
+        },
+        {
+          "source": "8:parallelgateway",
+          "target": "10:task",
+          "condition": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "meta": {
+    "file": "/Users/xuan/Documents/thesis/Evaluation/Repair_Experiment/models/repair-gpt4o-output/report/domains/logistics_cimino_3.txt",
+    "timestamp": "2026-09-15T21:41:41.251590+02:00[Europe/Berlin]",
+    "nodeCount": 19,
+    "edgeCount": 21,
+    "errorCount": 0,
+    "warningCount": 0,
+    "totalIssues": 0
+  },
+  "issues": []
+}

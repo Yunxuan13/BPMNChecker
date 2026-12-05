@@ -1,0 +1,66 @@
+{
+  "meta": {
+    "file": "/Users/xuan/Documents/thesis/llm-generated-mermaid-models/gpt-4o/sapsam/0_ground_truth.txt",
+    "timestamp": "2026-09-14T09:13:50.841867+02:00[Europe/Berlin]",
+    "nodeCount": 15,
+    "edgeCount": 15,
+    "errorCount": 0,
+    "warningCount": 2,
+    "totalIssues": 2
+  },
+  "issues": [
+    {
+      "errorId": "GTW-02",
+      "errorName": "Implicit Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Non-gateway node '6:endevent:(((Applicant Rejected)))' has 2 incoming flows (implicit join).",
+      "suggestion": "Any non-gateway node shouldn't have more than one incoming sequence flows. Insert an appropriate gateway before '6:endevent:(((Applicant Rejected)))' and move its multiple incoming flows through that gateway.",
+      "involvedNodes": [
+        {
+          "key": "6:endevent:(((Applicant Rejected)))",
+          "label": "Applicant Rejected",
+          "type": "endevent",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "5:task",
+          "target": "6:endevent",
+          "condition": null
+        },
+        {
+          "source": "11:task",
+          "target": "6:endevent",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "LBL-01",
+      "errorName": "Duplicate Activity Name",
+      "category": "Label Issues",
+      "severity": "warning",
+      "scope": "global",
+      "message": "Task label 'Send Rejection Notice' is repeatedly used by tasks: ['5:task:(Send Rejection Notice)', '11:task:(Send Rejection Notice)'].",
+      "suggestion": "Rename the duplicated activities so that each activity label is unique if it is not in conflict with the process description.",
+      "involvedNodes": [
+        {
+          "key": "5:task:(Send Rejection Notice)",
+          "label": "Send Rejection Notice",
+          "type": "task",
+          "subprocess": null
+        },
+        {
+          "key": "11:task:(Send Rejection Notice)",
+          "label": "Send Rejection Notice",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": []
+    }
+  ]
+}

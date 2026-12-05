@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "file": "/Users/xuan/Documents/thesis/llm-generated-mermaid-models/gpt-4o/sapsam/50_ground_truth.txt",
+    "timestamp": "2026-09-14T09:13:50.840346+02:00[Europe/Berlin]",
+    "nodeCount": 17,
+    "edgeCount": 18,
+    "errorCount": 0,
+    "warningCount": 1,
+    "totalIssues": 1
+  },
+  "issues": [
+    {
+      "errorId": "GTW-02",
+      "errorName": "Implicit Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Non-gateway node '6:task:(Create Drafts)' has 3 incoming flows (implicit join).",
+      "suggestion": "Any non-gateway node shouldn't have more than one incoming sequence flows. Insert an appropriate gateway before '6:task:(Create Drafts)' and move its multiple incoming flows through that gateway.",
+      "involvedNodes": [
+        {
+          "key": "6:task:(Create Drafts)",
+          "label": "Create Drafts",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "5:task",
+          "target": "6:task",
+          "condition": null
+        },
+        {
+          "source": "8:exclusivegateway",
+          "target": "6:task",
+          "condition": "Negative Vote"
+        },
+        {
+          "source": "11:exclusivegateway",
+          "target": "6:task",
+          "condition": "Negative Evaluation"
+        }
+      ]
+    }
+  ]
+}

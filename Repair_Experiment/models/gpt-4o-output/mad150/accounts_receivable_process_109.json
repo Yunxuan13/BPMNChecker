@@ -1,0 +1,120 @@
+{
+  "meta": {
+    "file": "/Users/xuan/Documents/thesis/llm-generated-mermaid-models/gpt-4o/mad150/accounts_receivable_process_109.txt",
+    "timestamp": "2026-09-14T09:13:50.734121+02:00[Europe/Berlin]",
+    "nodeCount": 17,
+    "edgeCount": 20,
+    "errorCount": 1,
+    "warningCount": 2,
+    "totalIssues": 3
+  },
+  "issues": [
+    {
+      "errorId": "GTW-05",
+      "errorName": "Gateway Used as Both Split and Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Gateway '5:parallelgateway:{AND}' is used as both split and join.",
+      "suggestion": "Gateway '5:parallelgateway:{AND}' played two roles (split and join). Try to add a split gateway after it and carry on the outgoing sequence flows of it. This current gateway keep the merging function, add a single sequence flow from current to the new generated split gateway.",
+      "involvedNodes": [
+        {
+          "key": "5:parallelgateway:{AND}",
+          "label": "AND",
+          "type": "parallelgateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "3:task",
+          "target": "5:parallelgateway",
+          "condition": null
+        },
+        {
+          "source": "4:task",
+          "target": "5:parallelgateway",
+          "condition": null
+        },
+        {
+          "source": "5:parallelgateway",
+          "target": "6:task",
+          "condition": null
+        },
+        {
+          "source": "5:parallelgateway",
+          "target": "7:task",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-05",
+      "errorName": "Gateway Used as Both Split and Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Gateway '8:parallelgateway:{AND}' is used as both split and join.",
+      "suggestion": "Gateway '8:parallelgateway:{AND}' played two roles (split and join). Try to add a split gateway after it and carry on the outgoing sequence flows of it. This current gateway keep the merging function, add a single sequence flow from current to the new generated split gateway.",
+      "involvedNodes": [
+        {
+          "key": "8:parallelgateway:{AND}",
+          "label": "AND",
+          "type": "parallelgateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "6:task",
+          "target": "8:parallelgateway",
+          "condition": null
+        },
+        {
+          "source": "7:task",
+          "target": "8:parallelgateway",
+          "condition": null
+        },
+        {
+          "source": "8:parallelgateway",
+          "target": "9:task",
+          "condition": null
+        },
+        {
+          "source": "8:parallelgateway",
+          "target": "10:task",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "OR-01",
+      "errorName": "Missing Condition on OR Outgoing Flow",
+      "category": "Inclusive Gateway (OR) Issues",
+      "severity": "error",
+      "scope": "main",
+      "message": "OR gateway '12:inclusivegateway:{O}' has 2 outgoing flow(s) without a condition (at most one default flow is allowed).",
+      "suggestion": "Add a condition label to each unlabelled outgoing flow of OR gateway '12:inclusivegateway:{O}' (syntax: '-->|condition|'); at most one flow may stay unlabelled as the default.",
+      "involvedNodes": [
+        {
+          "key": "12:inclusivegateway:{O}",
+          "label": "O",
+          "type": "inclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "12:inclusivegateway",
+          "target": "13:task",
+          "condition": null
+        },
+        {
+          "source": "12:inclusivegateway",
+          "target": "14:task",
+          "condition": null
+        }
+      ]
+    }
+  ]
+}

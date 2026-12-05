@@ -1,0 +1,244 @@
+{
+  "meta": {
+    "file": "/Users/xuan/Documents/thesis/Evaluation/Repair_Experiment/models/repair-gpt4o-output/general/pet/9_5.txt",
+    "timestamp": "2026-09-16T10:00:09.135748+02:00[Europe/Berlin]",
+    "nodeCount": 18,
+    "edgeCount": 24,
+    "errorCount": 0,
+    "warningCount": 6,
+    "totalIssues": 6
+  },
+  "issues": [
+    {
+      "errorId": "GTW-01",
+      "errorName": "Implicit Split",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Non-gateway node '6:task:(Review Report)' has 2 outgoing flows (implicit split).",
+      "suggestion": "Any non-gateway node shouldn't have more than one outgoing sequence flows. Insert an appropriate gateway after '6:task:(Review Report)' and move its multiple outgoing flows onto that gateway.",
+      "involvedNodes": [
+        {
+          "key": "6:task:(Review Report)",
+          "label": "Review Report",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "6:task",
+          "target": "7:exclusivegateway",
+          "condition": null
+        },
+        {
+          "source": "6:task",
+          "target": "16:exclusivegateway",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-02",
+      "errorName": "Implicit Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Non-gateway node '6:task:(Review Report)' has 3 incoming flows (implicit join).",
+      "suggestion": "Any non-gateway node shouldn't have more than one incoming sequence flows. Insert an appropriate gateway before '6:task:(Review Report)' and move its multiple incoming flows through that gateway.",
+      "involvedNodes": [
+        {
+          "key": "6:task:(Review Report)",
+          "label": "Review Report",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "2:exclusivegateway",
+          "target": "6:task",
+          "condition": "Has Account"
+        },
+        {
+          "source": "4:exclusivegateway",
+          "target": "6:task",
+          "condition": "Account Exists"
+        },
+        {
+          "source": "5:task",
+          "target": "6:task",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-02",
+      "errorName": "Implicit Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Non-gateway node '15:endevent:(((End)))' has 4 incoming flows (implicit join).",
+      "suggestion": "Any non-gateway node shouldn't have more than one incoming sequence flows. Insert an appropriate gateway before '15:endevent:(((End)))' and move its multiple incoming flows through that gateway.",
+      "involvedNodes": [
+        {
+          "key": "15:endevent:(((End)))",
+          "label": "End",
+          "type": "endevent",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "11:task",
+          "target": "15:endevent",
+          "condition": null
+        },
+        {
+          "source": "12:task",
+          "target": "15:endevent",
+          "condition": null
+        },
+        {
+          "source": "17:exclusivegateway",
+          "target": "15:endevent",
+          "condition": "Within 30 Days"
+        },
+        {
+          "source": "14:task",
+          "target": "15:endevent",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-04",
+      "errorName": "Gateway Nesting Violation",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Merge Node '6:task:(Review Report)' joins 2 split gateways: ['2:exclusivegateway:{x}', '4:exclusivegateway:{x}'], there exist violated nesting issues.",
+      "suggestion": "Restructure the blocks that violated the single-enter single-exit. Join node '6:task:(Review Report)' should not merge more than one split gateway. Also, it cannot merge only part of branches while the other branches do not stop at OTHER end event than current branches'. Involved split nodes are: ['2:exclusivegateway:{x}', '4:exclusivegateway:{x}']. Try to close inner block before merging outer blocks. All branches that terminate at the same end event should converge at one and only one common merge node. Many splits merge at one join gateway is also not recommended, even if all branches are correctly merged.",
+      "involvedNodes": [
+        {
+          "key": "6:task:(Review Report)",
+          "label": "Review Report",
+          "type": "task",
+          "subprocess": null
+        },
+        {
+          "key": "2:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        },
+        {
+          "key": "4:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "2:exclusivegateway",
+          "target": "6:task",
+          "condition": "Has Account"
+        },
+        {
+          "source": "4:exclusivegateway",
+          "target": "6:task",
+          "condition": "Account Exists"
+        },
+        {
+          "source": "4:exclusivegateway",
+          "target": "5:task",
+          "condition": "Create Account"
+        },
+        {
+          "source": "5:task",
+          "target": "6:task",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-05",
+      "errorName": "Gateway Used as Both Split and Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Gateway '10:exclusivegateway:{x}' is used as both split and join.",
+      "suggestion": "Gateway '10:exclusivegateway:{x}' played two roles (split and join). Try to add a split gateway after it and carry on the outgoing sequence flows of it. This current gateway keep the merging function, add a single sequence flow from current to the new generated split gateway.",
+      "involvedNodes": [
+        {
+          "key": "10:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "8:task",
+          "target": "10:exclusivegateway",
+          "condition": null
+        },
+        {
+          "source": "9:task",
+          "target": "10:exclusivegateway",
+          "condition": null
+        },
+        {
+          "source": "10:exclusivegateway",
+          "target": "11:task",
+          "condition": "Rejected"
+        },
+        {
+          "source": "10:exclusivegateway",
+          "target": "12:task",
+          "condition": "Approved"
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-05",
+      "errorName": "Gateway Used as Both Split and Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Gateway '17:exclusivegateway:{x}' is used as both split and join.",
+      "suggestion": "Gateway '17:exclusivegateway:{x}' played two roles (split and join). Try to add a split gateway after it and carry on the outgoing sequence flows of it. This current gateway keep the merging function, add a single sequence flow from current to the new generated split gateway.",
+      "involvedNodes": [
+        {
+          "key": "17:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "16:exclusivegateway",
+          "target": "17:exclusivegateway",
+          "condition": "Within 7 Days"
+        },
+        {
+          "source": "13:task",
+          "target": "17:exclusivegateway",
+          "condition": null
+        },
+        {
+          "source": "17:exclusivegateway",
+          "target": "14:task",
+          "condition": "30 Days Passed"
+        },
+        {
+          "source": "17:exclusivegateway",
+          "target": "15:endevent",
+          "condition": "Within 30 Days"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,158 @@
+{
+  "meta": {
+    "file": "/Users/xuan/Documents/thesis/llm-generated-mermaid-models/gpt-4o/domains/healthcare_klessascheck_1.txt",
+    "timestamp": "2026-09-14T09:13:50.623917+02:00[Europe/Berlin]",
+    "nodeCount": 14,
+    "edgeCount": 16,
+    "errorCount": 3,
+    "warningCount": 2,
+    "totalIssues": 5
+  },
+  "issues": [
+    {
+      "errorId": "GTW-02",
+      "errorName": "Implicit Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Non-gateway node '13:endevent:(((endevent)))' has 2 incoming flows (implicit join).",
+      "suggestion": "Any non-gateway node shouldn't have more than one incoming sequence flows. Insert an appropriate gateway before '13:endevent:(((endevent)))' and move its multiple incoming flows through that gateway.",
+      "involvedNodes": [
+        {
+          "key": "13:endevent:(((endevent)))",
+          "label": "endevent",
+          "type": "endevent",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "6:exclusivegateway",
+          "target": "13:endevent",
+          "condition": null
+        },
+        {
+          "source": "12:exclusivegateway",
+          "target": "13:endevent",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-06",
+      "errorName": "Redundant Gateway",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Gateway '10:exclusivegateway:{x}' has exactly one incoming and one outgoing flow and has no routing effect.",
+      "suggestion": "Remove gateway '10:exclusivegateway:{x}' and connect its incoming flow's source directly to its outgoing flow's target.",
+      "involvedNodes": [
+        {
+          "key": "10:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "9:task",
+          "target": "10:exclusivegateway",
+          "condition": null
+        },
+        {
+          "source": "10:exclusivegateway",
+          "target": "11:task",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "XOR-01",
+      "errorName": "Missing Condition on XOR Outgoing Flow",
+      "category": "Exclusive Gateway (XOR) Issues",
+      "severity": "error",
+      "scope": "main",
+      "message": "XOR gateway '2:exclusivegateway:{x}' has 2 outgoing flow(s) without a condition (at most one default flow is allowed).",
+      "suggestion": "Add a condition label to each unlabelled outgoing flow of XOR gateway '2:exclusivegateway:{x}' (syntax: '-->|condition|'); at most one flow may stay unlabelled as the default.",
+      "involvedNodes": [
+        {
+          "key": "2:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "2:exclusivegateway",
+          "target": "3:task",
+          "condition": null
+        },
+        {
+          "source": "2:exclusivegateway",
+          "target": "7:task",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "XOR-01",
+      "errorName": "Missing Condition on XOR Outgoing Flow",
+      "category": "Exclusive Gateway (XOR) Issues",
+      "severity": "error",
+      "scope": "main",
+      "message": "XOR gateway '4:exclusivegateway:{x}' has 2 outgoing flow(s) without a condition (at most one default flow is allowed).",
+      "suggestion": "Add a condition label to each unlabelled outgoing flow of XOR gateway '4:exclusivegateway:{x}' (syntax: '-->|condition|'); at most one flow may stay unlabelled as the default.",
+      "involvedNodes": [
+        {
+          "key": "4:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "4:exclusivegateway",
+          "target": "5:task",
+          "condition": null
+        },
+        {
+          "source": "4:exclusivegateway",
+          "target": "6:exclusivegateway",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "XOR-01",
+      "errorName": "Missing Condition on XOR Outgoing Flow",
+      "category": "Exclusive Gateway (XOR) Issues",
+      "severity": "error",
+      "scope": "main",
+      "message": "XOR gateway '8:exclusivegateway:{x}' has 2 outgoing flow(s) without a condition (at most one default flow is allowed).",
+      "suggestion": "Add a condition label to each unlabelled outgoing flow of XOR gateway '8:exclusivegateway:{x}' (syntax: '-->|condition|'); at most one flow may stay unlabelled as the default.",
+      "involvedNodes": [
+        {
+          "key": "8:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "8:exclusivegateway",
+          "target": "9:task",
+          "condition": null
+        },
+        {
+          "source": "8:exclusivegateway",
+          "target": "12:exclusivegateway",
+          "condition": null
+        }
+      ]
+    }
+  ]
+}

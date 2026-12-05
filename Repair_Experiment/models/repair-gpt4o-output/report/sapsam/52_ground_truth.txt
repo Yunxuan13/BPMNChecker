@@ -1,0 +1,25 @@
+graph LR
+  0:startevent:((Start))
+  1:task:(Retrieve Requirement Profile)
+  2:task:(Retrieve Job Posting)
+  3:task:(Create and Forward Co-signature Note)
+  4:task:(Review by Section Manager)
+  5:exclusivegateway:{x}
+  6:task:(Create New Co-signature Note)
+  7:task:(Forward to Department Head)
+  8:task:(Review by Department Head)
+  9:exclusivegateway:{x}
+  10:endevent:(((End)))
+
+  0:startevent:((Start)) --> 1:task:(Retrieve Requirement Profile)
+  1:task:(Retrieve Requirement Profile) --> 2:task:(Retrieve Job Posting)
+  2:task:(Retrieve Job Posting) --> 3:task:(Create and Forward Co-signature Note)
+  3:task:(Create and Forward Co-signature Note) --> 4:task:(Review by Section Manager)
+  4:task:(Review by Section Manager) --> 5:exclusivegateway:{x}
+  5:exclusivegateway:{x} -->|Comments| 6:task:(Create New Co-signature Note)
+  5:exclusivegateway:{x} -->|No Comments| 7:task:(Forward to Department Head)
+  6:task:(Create New Co-signature Note) --> 3:task:(Create and Forward Co-signature Note)
+  7:task:(Forward to Department Head) --> 8:task:(Review by Department Head)
+  8:task:(Review by Department Head) --> 9:exclusivegateway:{x}
+  9:exclusivegateway:{x} -->|Comments| 6:task:(Create New Co-signature Note)
+  9:exclusivegateway:{x} -->|No Comments| 10:endevent:(((End)))

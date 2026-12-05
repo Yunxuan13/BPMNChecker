@@ -1,0 +1,34 @@
+graph LR
+  0:startevent:((Start))
+  1:task:(Record Buyer's Details)
+  2:inclusivegateway:{O}
+  3:task:(Send Terms of Sale)
+  4:task:(Send Credit Application Form)
+  5:inclusivegateway:{O}
+  6:task:(Approval for Post-Credit Check Review)
+  7:task:(Run Credit Check)
+  8:inclusivegateway:{O}
+  9:task:(Check Customer Payment Terms)
+  10:task:(Generate Invoice)
+  11:inclusivegateway:{O}
+  12:task:(Send Invoice in Accounting Software)
+  13:task:(Make Second Physical Copy)
+  14:task:(Record Sales on Credit of Services)
+  15:endevent:(((End)))
+
+  0:startevent:((Start)) --> 1:task:(Record Buyer's Details)
+  1:task:(Record Buyer's Details) --> 2:inclusivegateway:{O}
+  2:inclusivegateway:{O} --> 3:task:(Send Terms of Sale)
+  2:inclusivegateway:{O} --> 4:task:(Send Credit Application Form)
+  3:task:(Send Terms of Sale) --> 6:task:(Approval for Post-Credit Check Review)
+  4:task:(Send Credit Application Form) --> 7:task:(Run Credit Check)
+  6:task:(Approval for Post-Credit Check Review) --> 5:inclusivegateway:{O}
+  7:task:(Run Credit Check) --> 5:inclusivegateway:{O}
+  5:inclusivegateway:{O} --> 9:task:(Check Customer Payment Terms)
+  5:inclusivegateway:{O} --> 10:task:(Generate Invoice)
+  9:task:(Check Customer Payment Terms) --> 12:task:(Send Invoice in Accounting Software)
+  12:task:(Send Invoice in Accounting Software) --> 13:task:(Make Second Physical Copy)
+  13:task:(Make Second Physical Copy) --> 14:task:(Record Sales on Credit of Services)
+  10:task:(Generate Invoice) --> 11:inclusivegateway:{O}
+  14:task:(Record Sales on Credit of Services) --> 11:inclusivegateway:{O}
+  11:inclusivegateway:{O} --> 15:endevent:(((End)))

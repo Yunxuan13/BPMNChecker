@@ -1,0 +1,42 @@
+{
+  "meta": {
+    "file": "/Users/xuan/Documents/thesis/llm-generated-mermaid-models/gpt-4o/sapsam/41_ground_truth.txt",
+    "timestamp": "2026-09-14T09:13:50.845172+02:00[Europe/Berlin]",
+    "nodeCount": 12,
+    "edgeCount": 12,
+    "errorCount": 0,
+    "warningCount": 1,
+    "totalIssues": 1
+  },
+  "issues": [
+    {
+      "errorId": "GTW-02",
+      "errorName": "Implicit Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Non-gateway node '2:task:(Check Resource Availability)' has 2 incoming flows (implicit join).",
+      "suggestion": "Any non-gateway node shouldn't have more than one incoming sequence flows. Insert an appropriate gateway before '2:task:(Check Resource Availability)' and move its multiple incoming flows through that gateway.",
+      "involvedNodes": [
+        {
+          "key": "2:task:(Check Resource Availability)",
+          "label": "Check Resource Availability",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "1:task",
+          "target": "2:task",
+          "condition": null
+        },
+        {
+          "source": "4:exclusivegateway",
+          "target": "2:task",
+          "condition": "Not Reachable"
+        }
+      ]
+    }
+  ]
+}

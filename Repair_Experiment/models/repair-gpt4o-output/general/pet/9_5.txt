@@ -1,0 +1,44 @@
+graph LR
+  0:startevent:((Start))
+  1:task:(Receive Expense Report)
+  2:exclusivegateway:{x}
+  3:task:(Check Account)
+  4:exclusivegateway:{x}
+  5:task:(Create Account)
+  6:task:(Review Report)
+  7:exclusivegateway:{x}
+  8:task:(Automatic Approval)
+  9:task:(Supervisor Approval)
+  10:exclusivegateway:{x}
+  11:task:(Send Rejection Notice)
+  12:task:(Process Reimbursement)
+  13:task:(Send Approval in Progress Email)
+  14:task:(Send Cancellation Notice)
+  15:endevent:(((End)))
+  16:exclusivegateway:{x}
+  17:exclusivegateway:{x}
+
+  0:startevent:((Start)) --> 1:task:(Receive Expense Report)
+  1:task:(Receive Expense Report) --> 2:exclusivegateway:{x}
+  2:exclusivegateway:{x} --> |No Account| 3:task:(Check Account)
+  2:exclusivegateway:{x} --> |Has Account| 6:task:(Review Report)
+  3:task:(Check Account) --> 4:exclusivegateway:{x}
+  4:exclusivegateway:{x} --> |Create Account| 5:task:(Create Account)
+  4:exclusivegateway:{x} --> |Account Exists| 6:task:(Review Report)
+  5:task:(Create Account) --> 6:task:(Review Report)
+  6:task:(Review Report) --> 7:exclusivegateway:{x}
+  7:exclusivegateway:{x} --> |Amount < $200| 8:task:(Automatic Approval)
+  7:exclusivegateway:{x} --> |Amount >= $200| 9:task:(Supervisor Approval)
+  8:task:(Automatic Approval) --> 10:exclusivegateway:{x}
+  9:task:(Supervisor Approval) --> 10:exclusivegateway:{x}
+  10:exclusivegateway:{x} --> |Rejected| 11:task:(Send Rejection Notice)
+  10:exclusivegateway:{x} --> |Approved| 12:task:(Process Reimbursement)
+  11:task:(Send Rejection Notice) --> 15:endevent:(((End)))
+  12:task:(Process Reimbursement) --> 15:endevent:(((End)))
+  6:task:(Review Report) --> 16:exclusivegateway:{x}
+  16:exclusivegateway:{x} --> |7 Days Passed| 13:task:(Send Approval in Progress Email)
+  16:exclusivegateway:{x} --> |Within 7 Days| 17:exclusivegateway:{x}
+  13:task:(Send Approval in Progress Email) --> 17:exclusivegateway:{x}
+  17:exclusivegateway:{x} --> |30 Days Passed| 14:task:(Send Cancellation Notice)
+  17:exclusivegateway:{x} --> |Within 30 Days| 15:endevent:(((End)))
+  14:task:(Send Cancellation Notice) --> 15:endevent:(((End)))

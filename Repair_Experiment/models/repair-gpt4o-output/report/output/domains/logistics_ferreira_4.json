@@ -1,0 +1,149 @@
+{
+  "meta": {
+    "file": "/Users/xuan/Documents/thesis/Evaluation/Repair_Experiment/models/repair-gpt4o-output/report/domains/logistics_ferreira_4.txt",
+    "timestamp": "2026-09-15T21:41:41.200795+02:00[Europe/Berlin]",
+    "nodeCount": 28,
+    "edgeCount": 35,
+    "errorCount": 0,
+    "warningCount": 3,
+    "totalIssues": 3
+  },
+  "issues": [
+    {
+      "errorId": "GTW-02",
+      "errorName": "Implicit Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Non-gateway node '26:task:(Send generated messages)' has 2 incoming flows (implicit join).",
+      "suggestion": "Any non-gateway node shouldn't have more than one incoming sequence flows. Insert an appropriate gateway before '26:task:(Send generated messages)' and move its multiple incoming flows through that gateway.",
+      "involvedNodes": [
+        {
+          "key": "26:task:(Send generated messages)",
+          "label": "Send generated messages",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "3:task",
+          "target": "26:task",
+          "condition": null
+        },
+        {
+          "source": "25:parallelgateway",
+          "target": "26:task",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-04",
+      "errorName": "Gateway Nesting Violation",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Merge Node '16:exclusivegateway:{x}' joins 2 split gateways: ['14:exclusivegateway:{x}', '12:exclusivegateway:{x}'], there exist violated nesting issues.",
+      "suggestion": "Restructure the blocks that violated the single-enter single-exit. Join node '16:exclusivegateway:{x}' should not merge more than one split gateway. Also, it cannot merge only part of branches while the other branches do not stop at OTHER end event than current branches'. Involved split nodes are: ['14:exclusivegateway:{x}', '12:exclusivegateway:{x}']. Try to close inner block before merging outer blocks. All branches that terminate at the same end event should converge at one and only one common merge node. Many splits merge at one join gateway is also not recommended, even if all branches are correctly merged.",
+      "involvedNodes": [
+        {
+          "key": "16:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        },
+        {
+          "key": "14:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        },
+        {
+          "key": "12:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "14:exclusivegateway",
+          "target": "16:exclusivegateway",
+          "condition": "Branch 1"
+        },
+        {
+          "source": "14:exclusivegateway",
+          "target": "15:task",
+          "condition": "Branch 2"
+        },
+        {
+          "source": "15:task",
+          "target": "16:exclusivegateway",
+          "condition": null
+        },
+        {
+          "source": "12:exclusivegateway",
+          "target": "16:exclusivegateway",
+          "condition": "Branch 2"
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-04",
+      "errorName": "Gateway Nesting Violation",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Merge Node '24:exclusivegateway:{x}' joins 2 split gateways: ['21:exclusivegateway:{x}', '19:exclusivegateway:{x}'], there exist violated nesting issues.",
+      "suggestion": "Restructure the blocks that violated the single-enter single-exit. Join node '24:exclusivegateway:{x}' should not merge more than one split gateway. Also, it cannot merge only part of branches while the other branches do not stop at OTHER end event than current branches'. Involved split nodes are: ['21:exclusivegateway:{x}', '19:exclusivegateway:{x}']. Try to close inner block before merging outer blocks. All branches that terminate at the same end event should converge at one and only one common merge node. Many splits merge at one join gateway is also not recommended, even if all branches are correctly merged.",
+      "involvedNodes": [
+        {
+          "key": "24:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        },
+        {
+          "key": "21:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        },
+        {
+          "key": "19:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "21:exclusivegateway",
+          "target": "22:task",
+          "condition": "Branch 1"
+        },
+        {
+          "source": "22:task",
+          "target": "24:exclusivegateway",
+          "condition": null
+        },
+        {
+          "source": "21:exclusivegateway",
+          "target": "23:task",
+          "condition": "Branch 2"
+        },
+        {
+          "source": "23:task",
+          "target": "24:exclusivegateway",
+          "condition": null
+        },
+        {
+          "source": "19:exclusivegateway",
+          "target": "24:exclusivegateway",
+          "condition": "Branch 2"
+        }
+      ]
+    }
+  ]
+}

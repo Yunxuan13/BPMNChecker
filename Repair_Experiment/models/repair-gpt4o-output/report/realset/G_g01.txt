@@ -1,0 +1,37 @@
+graph LR
+  0:startevent:((Start))
+  1:task:(Send Invitations)
+  2:task:(Collect Game Preferences)
+  3:task:(Appoint Date)
+  4:exclusivegateway:{x}
+  5:task:(Check Date Availability)
+  6:exclusivegateway:{x}
+  7:task:(Check Game Collection)
+  8:task:(Download Missing Games)
+  9:task:(Estimate Beer Requirement)
+  10:task:(Buy Missing Beer)
+  11:task:(Enjoy LAN Party)
+  12:endevent:(((End)))
+  13:exclusivegateway:{x}
+  14:parallelgateway:{AND}
+  15:parallelgateway:{AND}
+
+  0:startevent:((Start)) --> 1:task:(Send Invitations)
+  1:task:(Send Invitations) --> 2:task:(Collect Game Preferences)
+  2:task:(Collect Game Preferences) --> 13:exclusivegateway:{x}
+  13:exclusivegateway:{x} --> 3:task:(Appoint Date)
+  13:exclusivegateway:{x} --> |Less than 8 agree| 3:task:(Appoint Date)
+  3:task:(Appoint Date) --> 4:exclusivegateway:{x}
+  4:exclusivegateway:{x} --> |8 or more agree| 5:task:(Check Date Availability)
+  4:exclusivegateway:{x} --> |Less than 8 agree| 3:task:(Appoint Date)
+  5:task:(Check Date Availability) --> 14:parallelgateway:{AND}
+  14:parallelgateway:{AND} --> 6:exclusivegateway:{x}
+  14:parallelgateway:{AND} --> 7:task:(Check Game Collection)
+  6:exclusivegateway:{x} --> |Games available| 9:task:(Estimate Beer Requirement)
+  6:exclusivegateway:{x} --> |Games missing| 8:task:(Download Missing Games)
+  7:task:(Check Game Collection) --> 8:task:(Download Missing Games)
+  8:task:(Download Missing Games) --> 15:parallelgateway:{AND}
+  9:task:(Estimate Beer Requirement) --> 15:parallelgateway:{AND}
+  15:parallelgateway:{AND} --> 10:task:(Buy Missing Beer)
+  10:task:(Buy Missing Beer) --> 11:task:(Enjoy LAN Party)
+  11:task:(Enjoy LAN Party) --> 12:endevent:(((End)))

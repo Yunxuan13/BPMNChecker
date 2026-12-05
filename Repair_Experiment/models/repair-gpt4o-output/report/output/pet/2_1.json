@@ -1,0 +1,494 @@
+{
+  "meta": {
+    "file": "/Users/xuan/Documents/thesis/Evaluation/Repair_Experiment/models/repair-gpt4o-output/report/pet/2_1.txt",
+    "timestamp": "2026-09-15T21:41:41.307264+02:00[Europe/Berlin]",
+    "nodeCount": 42,
+    "edgeCount": 47,
+    "errorCount": 3,
+    "warningCount": 6,
+    "totalIssues": 9
+  },
+  "issues": [
+    {
+      "errorId": "CON-03",
+      "errorName": "Missing Outgoing Sequence Flow",
+      "category": "Connectivity and Reachability",
+      "severity": "error",
+      "scope": "main",
+      "message": "Node '8:task:(Link to Extra Problem Fix Process)' which is not an end event has no outgoing sequence flow.",
+      "suggestion": "Try to add an outgoing sequence flow from '8:task:(Link to Extra Problem Fix Process)' to a following element. Keep the original meaning in process description.",
+      "involvedNodes": [
+        {
+          "key": "8:task:(Link to Extra Problem Fix Process)",
+          "label": "Link to Extra Problem Fix Process",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": []
+    },
+    {
+      "errorId": "GTW-02",
+      "errorName": "Implicit Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Non-gateway node '22:task:(Send Status Report to Service Management)' has 3 incoming flows (implicit join).",
+      "suggestion": "Any non-gateway node shouldn't have more than one incoming sequence flows. Insert an appropriate gateway before '22:task:(Send Status Report to Service Management)' and move its multiple incoming flows through that gateway.",
+      "involvedNodes": [
+        {
+          "key": "22:task:(Send Status Report to Service Management)",
+          "label": "Send Status Report to Service Management",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "16:task",
+          "target": "22:task",
+          "condition": null
+        },
+        {
+          "source": "19:task",
+          "target": "22:task",
+          "condition": null
+        },
+        {
+          "source": "21:task",
+          "target": "22:task",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-02",
+      "errorName": "Implicit Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Non-gateway node '27:task:(Create Problem Resolution Report)' has 2 incoming flows (implicit join).",
+      "suggestion": "Any non-gateway node shouldn't have more than one incoming sequence flows. Insert an appropriate gateway before '27:task:(Create Problem Resolution Report)' and move its multiple incoming flows through that gateway.",
+      "involvedNodes": [
+        {
+          "key": "27:task:(Create Problem Resolution Report)",
+          "label": "Create Problem Resolution Report",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "26:task",
+          "target": "27:task",
+          "condition": null
+        },
+        {
+          "source": "34:task",
+          "target": "27:task",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-03",
+      "errorName": "Mismatched Gateway Types",
+      "category": "General Gateway Issues",
+      "severity": "error",
+      "scope": "main",
+      "message": "Merge parallelgateway '40:parallelgateway:{AND}' joins split gateways: ['24:exclusivegateway:{x}'], that have different type.",
+      "suggestion": "The type of the splits ('24:exclusivegateway:{x}') merging at the join gateway '40:parallelgateway:{AND}' should keep the same as the join.Please keep, any split gateway is only merged at the paired, same-type, single join gateway.",
+      "involvedNodes": [
+        {
+          "key": "40:parallelgateway:{AND}",
+          "label": "AND",
+          "type": "parallelgateway",
+          "subprocess": null
+        },
+        {
+          "key": "24:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "24:exclusivegateway",
+          "target": "25:task",
+          "condition": "No Problem Detected"
+        },
+        {
+          "source": "25:task",
+          "target": "40:parallelgateway",
+          "condition": null
+        },
+        {
+          "source": "24:exclusivegateway",
+          "target": "26:task",
+          "condition": "Minor Corrective Actions"
+        },
+        {
+          "source": "26:task",
+          "target": "27:task",
+          "condition": null
+        },
+        {
+          "source": "27:task",
+          "target": "28:task",
+          "condition": null
+        },
+        {
+          "source": "28:task",
+          "target": "40:parallelgateway",
+          "condition": null
+        },
+        {
+          "source": "24:exclusivegateway",
+          "target": "29:task",
+          "condition": "Automatic Resource Restoration"
+        },
+        {
+          "source": "29:task",
+          "target": "30:task",
+          "condition": null
+        },
+        {
+          "source": "30:task",
+          "target": "31:task",
+          "condition": null
+        },
+        {
+          "source": "31:task",
+          "target": "32:task",
+          "condition": null
+        },
+        {
+          "source": "32:task",
+          "target": "33:task",
+          "condition": null
+        },
+        {
+          "source": "33:task",
+          "target": "34:task",
+          "condition": null
+        },
+        {
+          "source": "34:task",
+          "target": "27:task",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-04",
+      "errorName": "Gateway Nesting Violation",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Merge Node '22:task:(Send Status Report to Service Management)' joins 2 split gateways: ['13:exclusivegateway:{x}', '18:exclusivegateway:{x}'], there exist violated nesting issues.",
+      "suggestion": "Restructure the blocks that violated the single-enter single-exit. Join node '22:task:(Send Status Report to Service Management)' should not merge more than one split gateway. Also, it cannot merge only part of branches while the other branches do not stop at OTHER end event than current branches'. Involved split nodes are: ['13:exclusivegateway:{x}', '18:exclusivegateway:{x}']. Try to close inner block before merging outer blocks. All branches that terminate at the same end event should converge at one and only one common merge node. Many splits merge at one join gateway is also not recommended, even if all branches are correctly merged.",
+      "involvedNodes": [
+        {
+          "key": "22:task:(Send Status Report to Service Management)",
+          "label": "Send Status Report to Service Management",
+          "type": "task",
+          "subprocess": null
+        },
+        {
+          "key": "13:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        },
+        {
+          "key": "18:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "13:exclusivegateway",
+          "target": "15:task",
+          "condition": "Analyzable"
+        },
+        {
+          "source": "15:task",
+          "target": "16:task",
+          "condition": null
+        },
+        {
+          "source": "16:task",
+          "target": "22:task",
+          "condition": null
+        },
+        {
+          "source": "18:exclusivegateway",
+          "target": "19:task",
+          "condition": "No Problems"
+        },
+        {
+          "source": "19:task",
+          "target": "22:task",
+          "condition": null
+        },
+        {
+          "source": "18:exclusivegateway",
+          "target": "20:task",
+          "condition": "Problems Detected"
+        },
+        {
+          "source": "20:task",
+          "target": "21:task",
+          "condition": null
+        },
+        {
+          "source": "21:task",
+          "target": "22:task",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-04",
+      "errorName": "Gateway Nesting Violation",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Merge Node '27:task:(Create Problem Resolution Report)' joins only 2 branch(es) of split gateway '24:exclusivegateway:{x}', while the other branches could be merged with them afterward. There exist violated nesting issues.",
+      "suggestion": "Restructure the blocks that violated the single-enter single-exit. Join node '27:task:(Create Problem Resolution Report)' should not merge more than one split gateway. Also, it cannot merge only part of branches while the other branches do not stop at OTHER end event than current branches'. Involved split nodes are: ['24:exclusivegateway:{x}']. Try to close inner block before merging outer blocks. All branches that terminate at the same end event should converge at one and only one common merge node. Many splits merge at one join gateway is also not recommended, even if all branches are correctly merged.",
+      "involvedNodes": [
+        {
+          "key": "27:task:(Create Problem Resolution Report)",
+          "label": "Create Problem Resolution Report",
+          "type": "task",
+          "subprocess": null
+        },
+        {
+          "key": "24:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "24:exclusivegateway",
+          "target": "26:task",
+          "condition": "Minor Corrective Actions"
+        },
+        {
+          "source": "26:task",
+          "target": "27:task",
+          "condition": null
+        },
+        {
+          "source": "24:exclusivegateway",
+          "target": "29:task",
+          "condition": "Automatic Resource Restoration"
+        },
+        {
+          "source": "29:task",
+          "target": "30:task",
+          "condition": null
+        },
+        {
+          "source": "30:task",
+          "target": "31:task",
+          "condition": null
+        },
+        {
+          "source": "31:task",
+          "target": "32:task",
+          "condition": null
+        },
+        {
+          "source": "32:task",
+          "target": "33:task",
+          "condition": null
+        },
+        {
+          "source": "33:task",
+          "target": "34:task",
+          "condition": null
+        },
+        {
+          "source": "34:task",
+          "target": "27:task",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-04",
+      "errorName": "Gateway Nesting Violation",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Merge Node '39:exclusivegateway:{x}' joins only 2 branch(es) of split gateway '7:exclusivegateway:{x}', while the other branches could be merged with them afterward. There exist violated nesting issues.",
+      "suggestion": "Restructure the blocks that violated the single-enter single-exit. Join node '39:exclusivegateway:{x}' should not merge more than one split gateway. Also, it cannot merge only part of branches while the other branches do not stop at OTHER end event than current branches'. Involved split nodes are: ['7:exclusivegateway:{x}']. Try to close inner block before merging outer blocks. All branches that terminate at the same end event should converge at one and only one common merge node. Many splits merge at one join gateway is also not recommended, even if all branches are correctly merged.",
+      "involvedNodes": [
+        {
+          "key": "39:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        },
+        {
+          "key": "7:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "7:exclusivegateway",
+          "target": "39:exclusivegateway",
+          "condition": "Continue"
+        },
+        {
+          "source": "7:exclusivegateway",
+          "target": "9:task",
+          "condition": "Significant Customer"
+        },
+        {
+          "source": "9:task",
+          "target": "39:exclusivegateway",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-05",
+      "errorName": "Gateway Used as Both Split and Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Gateway '40:parallelgateway:{AND}' is used as both split and join.",
+      "suggestion": "Gateway '40:parallelgateway:{AND}' played two roles (split and join). Try to add a split gateway after it and carry on the outgoing sequence flows of it. This current gateway keep the merging function, add a single sequence flow from current to the new generated split gateway.",
+      "involvedNodes": [
+        {
+          "key": "40:parallelgateway:{AND}",
+          "label": "AND",
+          "type": "parallelgateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "25:task",
+          "target": "40:parallelgateway",
+          "condition": null
+        },
+        {
+          "source": "28:task",
+          "target": "40:parallelgateway",
+          "condition": null
+        },
+        {
+          "source": "40:parallelgateway",
+          "target": "35:task",
+          "condition": null
+        },
+        {
+          "source": "40:parallelgateway",
+          "target": "36:task",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "AND-01",
+      "errorName": "AND Join Deadlock Risk",
+      "category": "Parallel Gateway (AND) Issues",
+      "severity": "error",
+      "scope": "main",
+      "message": "Parallel join-gateway '40:parallelgateway:{AND}' has risk not to be activated due to ancestor-non-parallel-split node: ['24:exclusivegateway:{x}'].",
+      "suggestion": "There exist risk at the merge parallel gateway '40:parallelgateway:{AND}', split nodes: ['24:exclusivegateway:{x}'] lead to the issue, there exist possibility that merge gateway could not be activated because of the endless waiting for incoming sequence flows that will never arrive.",
+      "involvedNodes": [
+        {
+          "key": "40:parallelgateway:{AND}",
+          "label": "AND",
+          "type": "parallelgateway",
+          "subprocess": null
+        },
+        {
+          "key": "24:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "24:exclusivegateway",
+          "target": "25:task",
+          "condition": "No Problem Detected"
+        },
+        {
+          "source": "25:task",
+          "target": "40:parallelgateway",
+          "condition": null
+        },
+        {
+          "source": "24:exclusivegateway",
+          "target": "26:task",
+          "condition": "Minor Corrective Actions"
+        },
+        {
+          "source": "26:task",
+          "target": "27:task",
+          "condition": null
+        },
+        {
+          "source": "27:task",
+          "target": "28:task",
+          "condition": null
+        },
+        {
+          "source": "28:task",
+          "target": "40:parallelgateway",
+          "condition": null
+        },
+        {
+          "source": "24:exclusivegateway",
+          "target": "29:task",
+          "condition": "Automatic Resource Restoration"
+        },
+        {
+          "source": "29:task",
+          "target": "30:task",
+          "condition": null
+        },
+        {
+          "source": "30:task",
+          "target": "31:task",
+          "condition": null
+        },
+        {
+          "source": "31:task",
+          "target": "32:task",
+          "condition": null
+        },
+        {
+          "source": "32:task",
+          "target": "33:task",
+          "condition": null
+        },
+        {
+          "source": "33:task",
+          "target": "34:task",
+          "condition": null
+        },
+        {
+          "source": "34:task",
+          "target": "27:task",
+          "condition": null
+        }
+      ]
+    }
+  ]
+}

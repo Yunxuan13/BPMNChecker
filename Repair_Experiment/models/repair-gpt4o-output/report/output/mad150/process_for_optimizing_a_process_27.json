@@ -1,0 +1,222 @@
+{
+  "meta": {
+    "file": "/Users/xuan/Documents/thesis/Evaluation/Repair_Experiment/models/repair-gpt4o-output/report/mad150/process_for_optimizing_a_process_27.txt",
+    "timestamp": "2026-09-15T21:41:41.294919+02:00[Europe/Berlin]",
+    "nodeCount": 21,
+    "edgeCount": 24,
+    "errorCount": 2,
+    "warningCount": 1,
+    "totalIssues": 3
+  },
+  "issues": [
+    {
+      "errorId": "GTW-03",
+      "errorName": "Mismatched Gateway Types",
+      "category": "General Gateway Issues",
+      "severity": "error",
+      "scope": "main",
+      "message": "Merge parallelgateway '15:parallelgateway:{AND}' joins split gateways: ['12:inclusivegateway:{O}', '6:inclusivegateway:{O}'], that have different type.",
+      "suggestion": "The type of the splits ('12:inclusivegateway:{O}', '6:inclusivegateway:{O}') merging at the join gateway '15:parallelgateway:{AND}' should keep the same as the join.Please keep, any split gateway is only merged at the paired, same-type, single join gateway.",
+      "involvedNodes": [
+        {
+          "key": "15:parallelgateway:{AND}",
+          "label": "AND",
+          "type": "parallelgateway",
+          "subprocess": null
+        },
+        {
+          "key": "12:inclusivegateway:{O}",
+          "label": "O",
+          "type": "inclusivegateway",
+          "subprocess": null
+        },
+        {
+          "key": "6:inclusivegateway:{O}",
+          "label": "O",
+          "type": "inclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "12:inclusivegateway",
+          "target": "13:task",
+          "condition": "Bottlenecks"
+        },
+        {
+          "source": "13:task",
+          "target": "15:parallelgateway",
+          "condition": null
+        },
+        {
+          "source": "12:inclusivegateway",
+          "target": "14:task",
+          "condition": "Wasteful Steps"
+        },
+        {
+          "source": "14:task",
+          "target": "15:parallelgateway",
+          "condition": null
+        },
+        {
+          "source": "6:inclusivegateway",
+          "target": "7:task",
+          "condition": "Automate Steps"
+        },
+        {
+          "source": "7:task",
+          "target": "15:parallelgateway",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-04",
+      "errorName": "Gateway Nesting Violation",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Merge Node '15:parallelgateway:{AND}' joins 3 split gateways: ['9:parallelgateway:{AND}', '12:inclusivegateway:{O}', '6:inclusivegateway:{O}'], there exist violated nesting issues.",
+      "suggestion": "Restructure the blocks that violated the single-enter single-exit. Join node '15:parallelgateway:{AND}' should not merge more than one split gateway. Also, it cannot merge only part of branches while the other branches do not stop at OTHER end event than current branches'. Involved split nodes are: ['9:parallelgateway:{AND}', '12:inclusivegateway:{O}', '6:inclusivegateway:{O}']. Try to close inner block before merging outer blocks. All branches that terminate at the same end event should converge at one and only one common merge node. Many splits merge at one join gateway is also not recommended, even if all branches are correctly merged.",
+      "involvedNodes": [
+        {
+          "key": "15:parallelgateway:{AND}",
+          "label": "AND",
+          "type": "parallelgateway",
+          "subprocess": null
+        },
+        {
+          "key": "9:parallelgateway:{AND}",
+          "label": "AND",
+          "type": "parallelgateway",
+          "subprocess": null
+        },
+        {
+          "key": "12:inclusivegateway:{O}",
+          "label": "O",
+          "type": "inclusivegateway",
+          "subprocess": null
+        },
+        {
+          "key": "6:inclusivegateway:{O}",
+          "label": "O",
+          "type": "inclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "9:parallelgateway",
+          "target": "10:task",
+          "condition": null
+        },
+        {
+          "source": "10:task",
+          "target": "15:parallelgateway",
+          "condition": null
+        },
+        {
+          "source": "12:inclusivegateway",
+          "target": "13:task",
+          "condition": "Bottlenecks"
+        },
+        {
+          "source": "13:task",
+          "target": "15:parallelgateway",
+          "condition": null
+        },
+        {
+          "source": "12:inclusivegateway",
+          "target": "14:task",
+          "condition": "Wasteful Steps"
+        },
+        {
+          "source": "14:task",
+          "target": "15:parallelgateway",
+          "condition": null
+        },
+        {
+          "source": "6:inclusivegateway",
+          "target": "7:task",
+          "condition": "Automate Steps"
+        },
+        {
+          "source": "7:task",
+          "target": "15:parallelgateway",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "AND-01",
+      "errorName": "AND Join Deadlock Risk",
+      "category": "Parallel Gateway (AND) Issues",
+      "severity": "error",
+      "scope": "main",
+      "message": "Parallel join-gateway '15:parallelgateway:{AND}' has risk not to be activated due to ancestor-non-parallel-split node: ['6:inclusivegateway:{O}', '12:inclusivegateway:{O}'].",
+      "suggestion": "There exist risk at the merge parallel gateway '15:parallelgateway:{AND}', split nodes: ['6:inclusivegateway:{O}', '12:inclusivegateway:{O}'] lead to the issue, there exist possibility that merge gateway could not be activated because of the endless waiting for incoming sequence flows that will never arrive.",
+      "involvedNodes": [
+        {
+          "key": "15:parallelgateway:{AND}",
+          "label": "AND",
+          "type": "parallelgateway",
+          "subprocess": null
+        },
+        {
+          "key": "6:inclusivegateway:{O}",
+          "label": "O",
+          "type": "inclusivegateway",
+          "subprocess": null
+        },
+        {
+          "key": "12:inclusivegateway:{O}",
+          "label": "O",
+          "type": "inclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "9:parallelgateway",
+          "target": "10:task",
+          "condition": null
+        },
+        {
+          "source": "10:task",
+          "target": "15:parallelgateway",
+          "condition": null
+        },
+        {
+          "source": "12:inclusivegateway",
+          "target": "13:task",
+          "condition": "Bottlenecks"
+        },
+        {
+          "source": "13:task",
+          "target": "15:parallelgateway",
+          "condition": null
+        },
+        {
+          "source": "12:inclusivegateway",
+          "target": "14:task",
+          "condition": "Wasteful Steps"
+        },
+        {
+          "source": "14:task",
+          "target": "15:parallelgateway",
+          "condition": null
+        },
+        {
+          "source": "6:inclusivegateway",
+          "target": "7:task",
+          "condition": "Automate Steps"
+        },
+        {
+          "source": "7:task",
+          "target": "15:parallelgateway",
+          "condition": null
+        }
+      ]
+    }
+  ]
+}

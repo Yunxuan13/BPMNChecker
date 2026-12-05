@@ -1,0 +1,71 @@
+{
+  "meta": {
+    "file": "/Users/xuan/Documents/thesis/llm-generated-mermaid-models/gpt-4o/realset/M_j01.txt",
+    "timestamp": "2026-09-14T09:13:50.829966+02:00[Europe/Berlin]",
+    "nodeCount": 11,
+    "edgeCount": 12,
+    "errorCount": 0,
+    "warningCount": 2,
+    "totalIssues": 2
+  },
+  "issues": [
+    {
+      "errorId": "GTW-02",
+      "errorName": "Implicit Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Non-gateway node '7:task:(Send First Chainsaw to Customer)' has 2 incoming flows (implicit join).",
+      "suggestion": "Any non-gateway node shouldn't have more than one incoming sequence flows. Insert an appropriate gateway before '7:task:(Send First Chainsaw to Customer)' and move its multiple incoming flows through that gateway.",
+      "involvedNodes": [
+        {
+          "key": "7:task:(Send First Chainsaw to Customer)",
+          "label": "Send First Chainsaw to Customer",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "5:task",
+          "target": "7:task",
+          "condition": null
+        },
+        {
+          "source": "6:task",
+          "target": "7:task",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-02",
+      "errorName": "Implicit Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Non-gateway node '10:endevent:(((endevent)))' has 2 incoming flows (implicit join).",
+      "suggestion": "Any non-gateway node shouldn't have more than one incoming sequence flows. Insert an appropriate gateway before '10:endevent:(((endevent)))' and move its multiple incoming flows through that gateway.",
+      "involvedNodes": [
+        {
+          "key": "10:endevent:(((endevent)))",
+          "label": "endevent",
+          "type": "endevent",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "8:exclusivegateway",
+          "target": "10:endevent",
+          "condition": "Customer Does Not Like It"
+        },
+        {
+          "source": "9:task",
+          "target": "10:endevent",
+          "condition": null
+        }
+      ]
+    }
+  ]
+}

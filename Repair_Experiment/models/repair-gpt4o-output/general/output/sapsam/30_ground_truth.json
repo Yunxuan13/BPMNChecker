@@ -1,0 +1,71 @@
+{
+  "meta": {
+    "file": "/Users/xuan/Documents/thesis/Evaluation/Repair_Experiment/models/repair-gpt4o-output/general/sapsam/30_ground_truth.txt",
+    "timestamp": "2026-09-16T10:00:09.162472+02:00[Europe/Berlin]",
+    "nodeCount": 19,
+    "edgeCount": 21,
+    "errorCount": 0,
+    "warningCount": 2,
+    "totalIssues": 2
+  },
+  "issues": [
+    {
+      "errorId": "GTW-02",
+      "errorName": "Implicit Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Non-gateway node '9:task:(Ask for Request)' has 2 incoming flows (implicit join).",
+      "suggestion": "Any non-gateway node shouldn't have more than one incoming sequence flows. Insert an appropriate gateway before '9:task:(Ask for Request)' and move its multiple incoming flows through that gateway.",
+      "involvedNodes": [
+        {
+          "key": "9:task:(Ask for Request)",
+          "label": "Ask for Request",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "7:task",
+          "target": "9:task",
+          "condition": null
+        },
+        {
+          "source": "8:task",
+          "target": "9:task",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-02",
+      "errorName": "Implicit Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Non-gateway node '12:task:(Register Request)' has 2 incoming flows (implicit join).",
+      "suggestion": "Any non-gateway node shouldn't have more than one incoming sequence flows. Insert an appropriate gateway before '12:task:(Register Request)' and move its multiple incoming flows through that gateway.",
+      "involvedNodes": [
+        {
+          "key": "12:task:(Register Request)",
+          "label": "Register Request",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "11:parallelgateway",
+          "target": "12:task",
+          "condition": null
+        },
+        {
+          "source": "13:exclusivegateway",
+          "target": "12:task",
+          "condition": "Not Enough Requests"
+        }
+      ]
+    }
+  ]
+}

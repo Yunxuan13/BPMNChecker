@@ -1,0 +1,295 @@
+{
+  "meta": {
+    "file": "/Users/xuan/Documents/thesis/Evaluation/Repair_Experiment/models/repair-gpt4o-output/report/sapsam/16_ground_truth.txt",
+    "timestamp": "2026-09-15T21:41:41.337887+02:00[Europe/Berlin]",
+    "nodeCount": 14,
+    "edgeCount": 18,
+    "errorCount": 4,
+    "warningCount": 2,
+    "totalIssues": 6
+  },
+  "issues": [
+    {
+      "errorId": "GTW-02",
+      "errorName": "Implicit Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Non-gateway node '11:endevent:(((endevent)))' has 4 incoming flows (implicit join).",
+      "suggestion": "Any non-gateway node shouldn't have more than one incoming sequence flows. Insert an appropriate gateway before '11:endevent:(((endevent)))' and move its multiple incoming flows through that gateway.",
+      "involvedNodes": [
+        {
+          "key": "11:endevent:(((endevent)))",
+          "label": "endevent",
+          "type": "endevent",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "7:task",
+          "target": "11:endevent",
+          "condition": null
+        },
+        {
+          "source": "8:task",
+          "target": "11:endevent",
+          "condition": null
+        },
+        {
+          "source": "9:task",
+          "target": "11:endevent",
+          "condition": null
+        },
+        {
+          "source": "10:task",
+          "target": "11:endevent",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-03",
+      "errorName": "Mismatched Gateway Types",
+      "category": "General Gateway Issues",
+      "severity": "error",
+      "scope": "main",
+      "message": "Merge parallelgateway '6:parallelgateway:{AND}' joins split gateways: ['3:exclusivegateway:{x}'], that have different type.",
+      "suggestion": "The type of the splits ('3:exclusivegateway:{x}') merging at the join gateway '6:parallelgateway:{AND}' should keep the same as the join.Please keep, any split gateway is only merged at the paired, same-type, single join gateway.",
+      "involvedNodes": [
+        {
+          "key": "6:parallelgateway:{AND}",
+          "label": "AND",
+          "type": "parallelgateway",
+          "subprocess": null
+        },
+        {
+          "key": "3:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "3:exclusivegateway",
+          "target": "4:task",
+          "condition": "Manual"
+        },
+        {
+          "source": "4:task",
+          "target": "6:parallelgateway",
+          "condition": null
+        },
+        {
+          "source": "3:exclusivegateway",
+          "target": "5:task",
+          "condition": "Automatic"
+        },
+        {
+          "source": "5:task",
+          "target": "6:parallelgateway",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-03",
+      "errorName": "Mismatched Gateway Types",
+      "category": "General Gateway Issues",
+      "severity": "error",
+      "scope": "main",
+      "message": "Merge exclusivegateway '12:exclusivegateway:{x}' joins split gateways: ['13:parallelgateway:{AND}'], that have different type.",
+      "suggestion": "The type of the splits ('13:parallelgateway:{AND}') merging at the join gateway '12:exclusivegateway:{x}' should keep the same as the join.Please keep, any split gateway is only merged at the paired, same-type, single join gateway.",
+      "involvedNodes": [
+        {
+          "key": "12:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        },
+        {
+          "key": "13:parallelgateway:{AND}",
+          "label": "AND",
+          "type": "parallelgateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "13:parallelgateway",
+          "target": "2:task",
+          "condition": null
+        },
+        {
+          "source": "2:task",
+          "target": "3:exclusivegateway",
+          "condition": null
+        },
+        {
+          "source": "3:exclusivegateway",
+          "target": "4:task",
+          "condition": "Manual"
+        },
+        {
+          "source": "4:task",
+          "target": "6:parallelgateway",
+          "condition": null
+        },
+        {
+          "source": "3:exclusivegateway",
+          "target": "5:task",
+          "condition": "Automatic"
+        },
+        {
+          "source": "5:task",
+          "target": "6:parallelgateway",
+          "condition": null
+        },
+        {
+          "source": "6:parallelgateway",
+          "target": "12:exclusivegateway",
+          "condition": null
+        },
+        {
+          "source": "13:parallelgateway",
+          "target": "12:exclusivegateway",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-05",
+      "errorName": "Gateway Used as Both Split and Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Gateway '12:exclusivegateway:{x}' is used as both split and join.",
+      "suggestion": "Gateway '12:exclusivegateway:{x}' played two roles (split and join). Try to add a split gateway after it and carry on the outgoing sequence flows of it. This current gateway keep the merging function, add a single sequence flow from current to the new generated split gateway.",
+      "involvedNodes": [
+        {
+          "key": "12:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "6:parallelgateway",
+          "target": "12:exclusivegateway",
+          "condition": null
+        },
+        {
+          "source": "13:parallelgateway",
+          "target": "12:exclusivegateway",
+          "condition": null
+        },
+        {
+          "source": "12:exclusivegateway",
+          "target": "7:task",
+          "condition": null
+        },
+        {
+          "source": "12:exclusivegateway",
+          "target": "8:task",
+          "condition": null
+        },
+        {
+          "source": "12:exclusivegateway",
+          "target": "9:task",
+          "condition": null
+        },
+        {
+          "source": "12:exclusivegateway",
+          "target": "10:task",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "XOR-01",
+      "errorName": "Missing Condition on XOR Outgoing Flow",
+      "category": "Exclusive Gateway (XOR) Issues",
+      "severity": "error",
+      "scope": "main",
+      "message": "XOR gateway '12:exclusivegateway:{x}' has 4 outgoing flow(s) without a condition (at most one default flow is allowed).",
+      "suggestion": "Add a condition label to each unlabelled outgoing flow of XOR gateway '12:exclusivegateway:{x}' (syntax: '-->|condition|'); at most one flow may stay unlabelled as the default.",
+      "involvedNodes": [
+        {
+          "key": "12:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "12:exclusivegateway",
+          "target": "7:task",
+          "condition": null
+        },
+        {
+          "source": "12:exclusivegateway",
+          "target": "8:task",
+          "condition": null
+        },
+        {
+          "source": "12:exclusivegateway",
+          "target": "9:task",
+          "condition": null
+        },
+        {
+          "source": "12:exclusivegateway",
+          "target": "10:task",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "AND-01",
+      "errorName": "AND Join Deadlock Risk",
+      "category": "Parallel Gateway (AND) Issues",
+      "severity": "error",
+      "scope": "main",
+      "message": "Parallel join-gateway '6:parallelgateway:{AND}' has risk not to be activated due to ancestor-non-parallel-split node: ['3:exclusivegateway:{x}'].",
+      "suggestion": "There exist risk at the merge parallel gateway '6:parallelgateway:{AND}', split nodes: ['3:exclusivegateway:{x}'] lead to the issue, there exist possibility that merge gateway could not be activated because of the endless waiting for incoming sequence flows that will never arrive.",
+      "involvedNodes": [
+        {
+          "key": "6:parallelgateway:{AND}",
+          "label": "AND",
+          "type": "parallelgateway",
+          "subprocess": null
+        },
+        {
+          "key": "3:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "3:exclusivegateway",
+          "target": "4:task",
+          "condition": "Manual"
+        },
+        {
+          "source": "4:task",
+          "target": "6:parallelgateway",
+          "condition": null
+        },
+        {
+          "source": "3:exclusivegateway",
+          "target": "5:task",
+          "condition": "Automatic"
+        },
+        {
+          "source": "5:task",
+          "target": "6:parallelgateway",
+          "condition": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+
+graph LR
+  0:startevent:((startevent))
+  1:task:(Retrieve breached data)
+  2:task:(Retrieve breached subjects)
+  3:parallelgateway:{AND}
+  4:task:(Data loss limitation)
+  5:task:(Notify national authority)
+  6:parallelgateway:{AND}
+  7:task:(Evaluate stolen data)
+  8:exclusivegateway:{x}
+  9:task:(Evaluate security standard)
+  10:exclusivegateway:{x}
+  11:task:(Request if breached data has to be communicated to the data subject)
+  12:task:(Receive notification for the request)
+  13:exclusivegateway:{x}
+  14:task:(Send notification)
+  15:exclusivegateway:{x}
+  16:exclusivegateway:{x}
+  17:endevent:(((endevent)))
+
+  0:startevent:((startevent)) --> 1:task:(Retrieve breached data)
+  1:task:(Retrieve breached data) --> 2:task:(Retrieve breached subjects)
+  2:task:(Retrieve breached subjects) --> 3:parallelgateway:{AND}
+  3:parallelgateway:{AND} --> 4:task:(Data loss limitation)
+  3:parallelgateway:{AND} --> 5:task:(Notify national authority)
+  4:task:(Data loss limitation) --> 6:parallelgateway:{AND}
+  5:task:(Notify national authority) --> 6:parallelgateway:{AND}
+  6:parallelgateway:{AND} --> 7:task:(Evaluate stolen data)
+  7:task:(Evaluate stolen data) --> 8:exclusivegateway:{x}
+  8:exclusivegateway:{x} -->|Yes| 9:task:(Evaluate security standard)
+  8:exclusivegateway:{x} -->|No| 14:task:(Send notification)
+  9:task:(Evaluate security standard) --> 10:exclusivegateway:{x}
+  10:exclusivegateway:{x} -->|Yes| 11:task:(Request if breached data has to be communicated to the data subject)
+  10:exclusivegateway:{x} -->|No| 14:task:(Send notification)
+  11:task:(Request if breached data has to be communicated to the data subject) --> 12:task:(Receive notification for the request)
+  12:task:(Receive notification for the request) --> 13:exclusivegateway:{x}
+  13:exclusivegateway:{x} -->|Yes| 14:task:(Send notification)
+  13:exclusivegateway:{x} -->|No| 14:task:(Send notification)
+  14:task:(Send notification) --> 15:exclusivegateway:{x}
+  15:exclusivegateway:{x} --> 16:exclusivegateway:{x}
+  16:exclusivegateway:{x} --> 17:endevent:(((endevent)))

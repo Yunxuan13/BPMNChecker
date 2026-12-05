@@ -1,0 +1,42 @@
+{
+  "meta": {
+    "file": "/Users/xuan/Documents/thesis/llm-generated-mermaid-models/gpt-4o/sapsam/28_ground_truth.txt",
+    "timestamp": "2026-09-14T09:13:50.873051+02:00[Europe/Berlin]",
+    "nodeCount": 22,
+    "edgeCount": 22,
+    "errorCount": 0,
+    "warningCount": 1,
+    "totalIssues": 1
+  },
+  "issues": [
+    {
+      "errorId": "GTW-02",
+      "errorName": "Implicit Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Non-gateway node '17:task:(Product Acceptance with Customer)' has 2 incoming flows (implicit join).",
+      "suggestion": "Any non-gateway node shouldn't have more than one incoming sequence flows. Insert an appropriate gateway before '17:task:(Product Acceptance with Customer)' and move its multiple incoming flows through that gateway.",
+      "involvedNodes": [
+        {
+          "key": "17:task:(Product Acceptance with Customer)",
+          "label": "Product Acceptance with Customer",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "15:task",
+          "target": "17:task",
+          "condition": null
+        },
+        {
+          "source": "16:task",
+          "target": "17:task",
+          "condition": null
+        }
+      ]
+    }
+  ]
+}

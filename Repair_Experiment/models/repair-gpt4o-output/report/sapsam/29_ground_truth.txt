@@ -1,0 +1,47 @@
+graph LR
+  0:startevent:((Start))
+  1:task:(Receive Order)
+  2:task:(Create and Forward Order Ticket)
+  3:parallelgateway:{AND}
+  4:task:(Prepare Meals)
+  5:task:(Prepare Cart and Non-Alcoholic Beverages)
+  6:task:(Check if Wine Desired)
+  7:exclusivegateway:{x}
+  8:task:(Fetch Wine from Cellar)
+  9:exclusivegateway:{x}
+  10:task:(Check if Other Alcoholic Beverages Desired)
+  11:exclusivegateway:{x}
+  12:task:(Prepare Other Alcoholic Beverages)
+  13:parallelgateway:{AND}
+  14:task:(Consolidate Items)
+  15:task:(Deliver Order to Guest)
+  16:task:(Check for Other Orders)
+  17:exclusivegateway:{x}
+  18:task:(Debit Customer's Account)
+  19:endevent:(((End)))
+
+  0:startevent:((Start)) --> 1:task:(Receive Order)
+  1:task:(Receive Order) --> 2:task:(Create and Forward Order Ticket)
+  2:task:(Create and Forward Order Ticket) --> 3:parallelgateway:{AND}
+  3:parallelgateway:{AND} --> 4:task:(Prepare Meals)
+  3:parallelgateway:{AND} --> 5:task:(Prepare Cart and Non-Alcoholic Beverages)
+  3:parallelgateway:{AND} --> 6:task:(Check if Wine Desired)
+  6:task:(Check if Wine Desired) --> 7:exclusivegateway:{x}
+  7:exclusivegateway:{x} --> |Yes| 8:task:(Fetch Wine from Cellar)
+  7:exclusivegateway:{x} --> |No| 9:exclusivegateway:{x}
+  8:task:(Fetch Wine from Cellar) --> 9:exclusivegateway:{x}
+  9:exclusivegateway:{x} --> 10:task:(Check if Other Alcoholic Beverages Desired)
+  10:task:(Check if Other Alcoholic Beverages Desired) --> 11:exclusivegateway:{x}
+  11:exclusivegateway:{x} --> |Yes| 12:task:(Prepare Other Alcoholic Beverages)
+  11:exclusivegateway:{x} --> |No| 13:parallelgateway:{AND}
+  12:task:(Prepare Other Alcoholic Beverages) --> 13:parallelgateway:{AND}
+  4:task:(Prepare Meals) --> 13:parallelgateway:{AND}
+  5:task:(Prepare Cart and Non-Alcoholic Beverages) --> 13:parallelgateway:{AND}
+  13:parallelgateway:{AND} --> 14:task:(Consolidate Items)
+  14:task:(Consolidate Items) --> 15:task:(Deliver Order to Guest)
+  15:task:(Deliver Order to Guest) --> 16:task:(Check for Other Orders)
+  16:task:(Check for Other Orders) --> 17:exclusivegateway:{x}
+  17:exclusivegateway:{x} --> |No Other Orders| 18:task:(Debit Customer's Account)
+  17:exclusivegateway:{x} --> |Other Orders| 19:parallelgateway:{AND}
+  18:task:(Debit Customer's Account) --> 19:parallelgateway:{AND}
+  19:parallelgateway:{AND} --> 19:endevent:(((End)))

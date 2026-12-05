@@ -1,0 +1,71 @@
+{
+  "meta": {
+    "file": "/Users/xuan/Documents/thesis/llm-generated-mermaid-models/gpt-4o/sapsam/73_ground_truth.txt",
+    "timestamp": "2026-09-14T09:13:50.871527+02:00[Europe/Berlin]",
+    "nodeCount": 23,
+    "edgeCount": 22,
+    "errorCount": 0,
+    "warningCount": 2,
+    "totalIssues": 2
+  },
+  "issues": [
+    {
+      "errorId": "GTW-01",
+      "errorName": "Implicit Split",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Non-gateway node '17:task:(Receive Confirmation)' has 2 outgoing flows (implicit split).",
+      "suggestion": "Any non-gateway node shouldn't have more than one outgoing sequence flows. Insert an appropriate gateway after '17:task:(Receive Confirmation)' and move its multiple outgoing flows onto that gateway.",
+      "involvedNodes": [
+        {
+          "key": "17:task:(Receive Confirmation)",
+          "label": "Receive Confirmation",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "17:task",
+          "target": "18:task",
+          "condition": null
+        },
+        {
+          "source": "17:task",
+          "target": "20:task",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-06",
+      "errorName": "Redundant Gateway",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Gateway '2:exclusivegateway:{x}' has exactly one incoming and one outgoing flow and has no routing effect.",
+      "suggestion": "Remove gateway '2:exclusivegateway:{x}' and connect its incoming flow's source directly to its outgoing flow's target.",
+      "involvedNodes": [
+        {
+          "key": "2:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "1:task",
+          "target": "2:exclusivegateway",
+          "condition": null
+        },
+        {
+          "source": "2:exclusivegateway",
+          "target": "3:task",
+          "condition": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+graph LR
+  0:startevent:((startevent))
+  1:task:(Go to FH-SWF Website)
+  2:task:(Define Search Criteria)
+  3:parallelgateway:{AND}
+  4:task:(Select Master Study Course)
+  5:task:(Select Informatics and Digitalisation)
+  6:task:(Select Campus Soest)
+  7:parallelgateway:{AND}
+  8:task:(Click Find a Study Course)
+  9:task:(Click Learn more on IMIS banner)
+  10:task:(Select Master Study Course)
+  11:task:(Click See how to apply here)
+  12:exclusivegateway:{x}
+  13:task:(Apply via Uni-Assist)
+  14:task:(Check Application Procedure)
+  15:task:(Send Documents to Uni-Assist)
+  16:task:(Wait for Decision 10-12 weeks)
+  17:task:(Apply via FH-SWF Online Portal)
+  18:task:(Send Documents)
+  19:task:(Contact IMIS Office)
+  20:task:(Wait for Decision 4-6 weeks)
+  21:endevent:(((endevent)))
+  22:exclusivegateway:{x}
+  23:parallelgateway:{AND}
+  24:parallelgateway:{AND}
+
+  0:startevent:((startevent)) --> 1:task:(Go to FH-SWF Website)
+  1:task:(Go to FH-SWF Website) --> 2:task:(Define Search Criteria)
+  2:task:(Define Search Criteria) --> 3:parallelgateway:{AND}
+  3:parallelgateway:{AND} --> 4:task:(Select Master Study Course)
+  3:parallelgateway:{AND} --> 5:task:(Select Informatics and Digitalisation)
+  3:parallelgateway:{AND} --> 6:task:(Select Campus Soest)
+  4:task:(Select Master Study Course) --> 7:parallelgateway:{AND}
+  5:task:(Select Informatics and Digitalisation) --> 7:parallelgateway:{AND}
+  6:task:(Select Campus Soest) --> 7:parallelgateway:{AND}
+  7:parallelgateway:{AND} --> 8:task:(Click Find a Study Course)
+  8:task:(Click Find a Study Course) --> 9:task:(Click Learn more on IMIS banner)
+  9:task:(Click Learn more on IMIS banner) --> 10:task:(Select Master Study Course)
+  10:task:(Select Master Study Course) --> 11:task:(Click See how to apply here)
+  11:task:(Click See how to apply here) --> 12:exclusivegateway:{x}
+  12:exclusivegateway:{x} -->|Non-EU Applicant| 13:task:(Apply via Uni-Assist)
+  12:exclusivegateway:{x} -->|EU Applicant| 22:exclusivegateway:{x}
+  12:exclusivegateway:{x} -->|FH-SWF Student/Graduate| 22:exclusivegateway:{x}
+  13:task:(Apply via Uni-Assist) --> 14:task:(Check Application Procedure)
+  14:task:(Check Application Procedure) --> 15:task:(Send Documents to Uni-Assist)
+  15:task:(Send Documents to Uni-Assist) --> 16:task:(Wait for Decision 10-12 weeks)
+  16:task:(Wait for Decision 10-12 weeks) --> 21:endevent:(((endevent)))
+  22:exclusivegateway:{x} --> 17:task:(Apply via FH-SWF Online Portal)
+  17:task:(Apply via FH-SWF Online Portal) --> 23:parallelgateway:{AND}
+  23:parallelgateway:{AND} --> 18:task:(Send Documents)
+  23:parallelgateway:{AND} --> 19:task:(Contact IMIS Office)
+  18:task:(Send Documents) --> 24:parallelgateway:{AND}
+  19:task:(Contact IMIS Office) --> 24:parallelgateway:{AND}
+  24:parallelgateway:{AND} --> 20:task:(Wait for Decision 4-6 weeks)
+  20:task:(Wait for Decision 4-6 weeks) --> 21:endevent:(((endevent)))

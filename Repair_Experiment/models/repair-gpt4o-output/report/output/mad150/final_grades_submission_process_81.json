@@ -1,0 +1,115 @@
+{
+  "meta": {
+    "file": "/Users/xuan/Documents/thesis/Evaluation/Repair_Experiment/models/repair-gpt4o-output/report/mad150/final_grades_submission_process_81.txt",
+    "timestamp": "2026-09-15T21:41:41.283311+02:00[Europe/Berlin]",
+    "nodeCount": 17,
+    "edgeCount": 20,
+    "errorCount": 0,
+    "warningCount": 3,
+    "totalIssues": 3
+  },
+  "issues": [
+    {
+      "errorId": "GTW-02",
+      "errorName": "Implicit Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Non-gateway node '7:task:(Review Grades Summary)' has 3 incoming flows (implicit join).",
+      "suggestion": "Any non-gateway node shouldn't have more than one incoming sequence flows. Insert an appropriate gateway before '7:task:(Review Grades Summary)' and move its multiple incoming flows through that gateway.",
+      "involvedNodes": [
+        {
+          "key": "7:task:(Review Grades Summary)",
+          "label": "Review Grades Summary",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "6:task",
+          "target": "7:task",
+          "condition": null
+        },
+        {
+          "source": "4:task",
+          "target": "7:task",
+          "condition": null
+        },
+        {
+          "source": "5:task",
+          "target": "7:task",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-02",
+      "errorName": "Implicit Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Non-gateway node '15:task:(Send Examiners Grade Approval Sheet)' has 2 incoming flows (implicit join).",
+      "suggestion": "Any non-gateway node shouldn't have more than one incoming sequence flows. Insert an appropriate gateway before '15:task:(Send Examiners Grade Approval Sheet)' and move its multiple incoming flows through that gateway.",
+      "involvedNodes": [
+        {
+          "key": "15:task:(Send Examiners Grade Approval Sheet)",
+          "label": "Send Examiners Grade Approval Sheet",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "13:task",
+          "target": "15:task",
+          "condition": null
+        },
+        {
+          "source": "14:task",
+          "target": "15:task",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-05",
+      "errorName": "Gateway Used as Both Split and Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Gateway '12:parallelgateway:{AND}' is used as both split and join.",
+      "suggestion": "Gateway '12:parallelgateway:{AND}' played two roles (split and join). Try to add a split gateway after it and carry on the outgoing sequence flows of it. This current gateway keep the merging function, add a single sequence flow from current to the new generated split gateway.",
+      "involvedNodes": [
+        {
+          "key": "12:parallelgateway:{AND}",
+          "label": "AND",
+          "type": "parallelgateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "10:task",
+          "target": "12:parallelgateway",
+          "condition": null
+        },
+        {
+          "source": "11:task",
+          "target": "12:parallelgateway",
+          "condition": null
+        },
+        {
+          "source": "12:parallelgateway",
+          "target": "13:task",
+          "condition": null
+        },
+        {
+          "source": "12:parallelgateway",
+          "target": "14:task",
+          "condition": null
+        }
+      ]
+    }
+  ]
+}

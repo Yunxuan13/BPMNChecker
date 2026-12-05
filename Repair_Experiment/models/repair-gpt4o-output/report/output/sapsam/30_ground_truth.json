@@ -1,0 +1,100 @@
+{
+  "meta": {
+    "file": "/Users/xuan/Documents/thesis/Evaluation/Repair_Experiment/models/repair-gpt4o-output/report/sapsam/30_ground_truth.txt",
+    "timestamp": "2026-09-15T21:41:41.331853+02:00[Europe/Berlin]",
+    "nodeCount": 20,
+    "edgeCount": 21,
+    "errorCount": 0,
+    "warningCount": 3,
+    "totalIssues": 3
+  },
+  "issues": [
+    {
+      "errorId": "GTW-02",
+      "errorName": "Implicit Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Non-gateway node '12:task:(Register Request)' has 2 incoming flows (implicit join).",
+      "suggestion": "Any non-gateway node shouldn't have more than one incoming sequence flows. Insert an appropriate gateway before '12:task:(Register Request)' and move its multiple incoming flows through that gateway.",
+      "involvedNodes": [
+        {
+          "key": "12:task:(Register Request)",
+          "label": "Register Request",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "11:parallelgateway",
+          "target": "12:task",
+          "condition": null
+        },
+        {
+          "source": "14:exclusivegateway",
+          "target": "12:task",
+          "condition": "Not Enough Requests"
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-06",
+      "errorName": "Redundant Gateway",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Gateway '11:parallelgateway:{AND}' has exactly one incoming and one outgoing flow and has no routing effect.",
+      "suggestion": "Remove gateway '11:parallelgateway:{AND}' and connect its incoming flow's source directly to its outgoing flow's target.",
+      "involvedNodes": [
+        {
+          "key": "11:parallelgateway:{AND}",
+          "label": "AND",
+          "type": "parallelgateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "10:task",
+          "target": "11:parallelgateway",
+          "condition": null
+        },
+        {
+          "source": "11:parallelgateway",
+          "target": "12:task",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-06",
+      "errorName": "Redundant Gateway",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Gateway '13:parallelgateway:{AND}' has exactly one incoming and one outgoing flow and has no routing effect.",
+      "suggestion": "Remove gateway '13:parallelgateway:{AND}' and connect its incoming flow's source directly to its outgoing flow's target.",
+      "involvedNodes": [
+        {
+          "key": "13:parallelgateway:{AND}",
+          "label": "AND",
+          "type": "parallelgateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "12:task",
+          "target": "13:parallelgateway",
+          "condition": null
+        },
+        {
+          "source": "13:parallelgateway",
+          "target": "14:exclusivegateway",
+          "condition": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "meta": {
+    "file": "/Users/xuan/Documents/thesis/llm-generated-mermaid-models/gpt-4o/sapsam/72_ground_truth.txt",
+    "timestamp": "2026-09-14T09:13:50.894426+02:00[Europe/Berlin]",
+    "nodeCount": 15,
+    "edgeCount": 16,
+    "errorCount": 0,
+    "warningCount": 2,
+    "totalIssues": 2
+  },
+  "issues": [
+    {
+      "errorId": "GTW-02",
+      "errorName": "Implicit Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Non-gateway node '2:task:(Require Appointment)' has 2 incoming flows (implicit join).",
+      "suggestion": "Any non-gateway node shouldn't have more than one incoming sequence flows. Insert an appropriate gateway before '2:task:(Require Appointment)' and move its multiple incoming flows through that gateway.",
+      "involvedNodes": [
+        {
+          "key": "2:task:(Require Appointment)",
+          "label": "Require Appointment",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "1:task",
+          "target": "2:task",
+          "condition": null
+        },
+        {
+          "source": "9:exclusivegateway",
+          "target": "2:task",
+          "condition": "Do Not Confirm"
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-02",
+      "errorName": "Implicit Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Non-gateway node '13:endevent:(((Appointment Done)))' has 2 incoming flows (implicit join).",
+      "suggestion": "Any non-gateway node shouldn't have more than one incoming sequence flows. Insert an appropriate gateway before '13:endevent:(((Appointment Done)))' and move its multiple incoming flows through that gateway.",
+      "involvedNodes": [
+        {
+          "key": "13:endevent:(((Appointment Done)))",
+          "label": "Appointment Done",
+          "type": "endevent",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "12:task",
+          "target": "13:endevent",
+          "condition": null
+        },
+        {
+          "source": "14:task",
+          "target": "13:endevent",
+          "condition": null
+        }
+      ]
+    }
+  ]
+}

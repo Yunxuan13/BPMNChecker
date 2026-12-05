@@ -1,0 +1,147 @@
+{
+  "meta": {
+    "file": "/Users/xuan/Documents/thesis/Evaluation/Repair_Experiment/models/repair-gpt4o-output/general/domains/tourism_corradini_2.txt",
+    "timestamp": "2026-09-16T10:00:09.082927+02:00[Europe/Berlin]",
+    "nodeCount": 17,
+    "edgeCount": 19,
+    "errorCount": 0,
+    "warningCount": 3,
+    "totalIssues": 3
+  },
+  "issues": [
+    {
+      "errorId": "GTW-04",
+      "errorName": "Gateway Nesting Violation",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Merge Node '16:exclusivegateway:{x}' joins 2 split gateways: ['10:exclusivegateway:{x}', '6:exclusivegateway:{x}'], there exist violated nesting issues.",
+      "suggestion": "Restructure the blocks that violated the single-enter single-exit. Join node '16:exclusivegateway:{x}' should not merge more than one split gateway. Also, it cannot merge only part of branches while the other branches do not stop at OTHER end event than current branches'. Involved split nodes are: ['10:exclusivegateway:{x}', '6:exclusivegateway:{x}']. Try to close inner block before merging outer blocks. All branches that terminate at the same end event should converge at one and only one common merge node. Many splits merge at one join gateway is also not recommended, even if all branches are correctly merged.",
+      "involvedNodes": [
+        {
+          "key": "16:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        },
+        {
+          "key": "10:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        },
+        {
+          "key": "6:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "10:exclusivegateway",
+          "target": "11:task",
+          "condition": "Contact Customer"
+        },
+        {
+          "source": "11:task",
+          "target": "16:exclusivegateway",
+          "condition": null
+        },
+        {
+          "source": "10:exclusivegateway",
+          "target": "12:task",
+          "condition": "Book Travel"
+        },
+        {
+          "source": "12:task",
+          "target": "13:task",
+          "condition": null
+        },
+        {
+          "source": "13:task",
+          "target": "16:exclusivegateway",
+          "condition": null
+        },
+        {
+          "source": "6:exclusivegateway",
+          "target": "15:exclusivegateway",
+          "condition": "No Booking Request"
+        },
+        {
+          "source": "15:exclusivegateway",
+          "target": "16:exclusivegateway",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-05",
+      "errorName": "Gateway Used as Both Split and Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Gateway '6:exclusivegateway:{x}' is used as both split and join.",
+      "suggestion": "Gateway '6:exclusivegateway:{x}' played two roles (split and join). Try to add a split gateway after it and carry on the outgoing sequence flows of it. This current gateway keep the merging function, add a single sequence flow from current to the new generated split gateway.",
+      "involvedNodes": [
+        {
+          "key": "6:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "3:exclusivegateway",
+          "target": "6:exclusivegateway",
+          "condition": "No Additional Request"
+        },
+        {
+          "source": "5:task",
+          "target": "6:exclusivegateway",
+          "condition": null
+        },
+        {
+          "source": "6:exclusivegateway",
+          "target": "7:task",
+          "condition": "Booking Request"
+        },
+        {
+          "source": "6:exclusivegateway",
+          "target": "15:exclusivegateway",
+          "condition": "No Booking Request"
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-06",
+      "errorName": "Redundant Gateway",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Gateway '15:exclusivegateway:{x}' has exactly one incoming and one outgoing flow and has no routing effect.",
+      "suggestion": "Remove gateway '15:exclusivegateway:{x}' and connect its incoming flow's source directly to its outgoing flow's target.",
+      "involvedNodes": [
+        {
+          "key": "15:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "6:exclusivegateway",
+          "target": "15:exclusivegateway",
+          "condition": "No Booking Request"
+        },
+        {
+          "source": "15:exclusivegateway",
+          "target": "16:exclusivegateway",
+          "condition": null
+        }
+      ]
+    }
+  ]
+}

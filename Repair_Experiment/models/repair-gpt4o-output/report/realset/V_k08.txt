@@ -1,0 +1,43 @@
+graph LR
+  0:startevent:((Start))
+  1:task:(Log into E-Shop)
+  2:exclusivegateway:{x}
+  3:task:(Select Products)
+  4:task:(Add to Cart)
+  5:task:(Save Product)
+  6:exclusivegateway:{x}
+  7:task:(Finish Order)
+  8:parallelgateway:{AND}
+  9:task:(Enter Payment Data)
+  10:task:(Enter Shipping Address)
+  11:exclusivegateway:{x}
+  12:task:(Enter Billing Address)
+  13:task:(Wait for Payment Confirmation)
+  14:task:(Confirm Payment)
+  15:parallelgateway:{AND}
+  17:exclusivegateway:{x}
+  18:endevent:(((End)))
+
+  0:startevent:((Start)) --> 1:task:(Log into E-Shop)
+  1:task:(Log into E-Shop) --> 2:exclusivegateway:{x}
+  2:exclusivegateway:{x} --> |Login Successful| 19:exclusivegateway:{x}
+  2:exclusivegateway:{x} --> |Login Failed| 17:exclusivegateway:{x}
+  19:exclusivegateway:{x} --> 3:task:(Select Products)
+  19:exclusivegateway:{x} --> |More Products| 3:task:(Select Products)
+  3:task:(Select Products) --> 4:task:(Add to Cart)
+  4:task:(Add to Cart) --> 5:task:(Save Product)
+  5:task:(Save Product) --> 6:exclusivegateway:{x}
+  6:exclusivegateway:{x} --> |More Products| 3:task:(Select Products)
+  6:exclusivegateway:{x} --> |All Products Selected| 7:task:(Finish Order)
+  7:task:(Finish Order) --> 8:parallelgateway:{AND}
+  8:parallelgateway:{AND} --> 9:task:(Enter Payment Data)
+  8:parallelgateway:{AND} --> 10:task:(Enter Shipping Address)
+  10:task:(Enter Shipping Address) --> 11:exclusivegateway:{x}
+  11:exclusivegateway:{x} --> |Different Billing Address| 12:task:(Enter Billing Address)
+  11:exclusivegateway:{x} --> |Same as Shipping Address| 12:task:(Enter Billing Address)
+  12:task:(Enter Billing Address) --> 15:parallelgateway:{AND}
+  9:task:(Enter Payment Data) --> 13:task:(Wait for Payment Confirmation)
+  13:task:(Wait for Payment Confirmation) --> 14:task:(Confirm Payment)
+  14:task:(Confirm Payment) --> 15:parallelgateway:{AND}
+  15:parallelgateway:{AND} --> 17:exclusivegateway:{x}
+  17:exclusivegateway:{x} --> 18:endevent:(((End)))

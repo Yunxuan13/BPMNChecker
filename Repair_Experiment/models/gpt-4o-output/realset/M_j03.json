@@ -1,0 +1,76 @@
+{
+  "meta": {
+    "file": "/Users/xuan/Documents/thesis/llm-generated-mermaid-models/gpt-4o/realset/M_j03.txt",
+    "timestamp": "2026-09-14T09:13:50.827164+02:00[Europe/Berlin]",
+    "nodeCount": 13,
+    "edgeCount": 14,
+    "errorCount": 0,
+    "warningCount": 2,
+    "totalIssues": 2
+  },
+  "issues": [
+    {
+      "errorId": "GTW-02",
+      "errorName": "Implicit Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Non-gateway node '12:endevent:(((endevent)))' has 3 incoming flows (implicit join).",
+      "suggestion": "Any non-gateway node shouldn't have more than one incoming sequence flows. Insert an appropriate gateway before '12:endevent:(((endevent)))' and move its multiple incoming flows through that gateway.",
+      "involvedNodes": [
+        {
+          "key": "12:endevent:(((endevent)))",
+          "label": "endevent",
+          "type": "endevent",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "9:task",
+          "target": "12:endevent",
+          "condition": null
+        },
+        {
+          "source": "10:task",
+          "target": "12:endevent",
+          "condition": null
+        },
+        {
+          "source": "11:task",
+          "target": "12:endevent",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-06",
+      "errorName": "Redundant Gateway",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Gateway '4:parallelgateway:{AND}' has exactly one incoming and one outgoing flow and has no routing effect.",
+      "suggestion": "Remove gateway '4:parallelgateway:{AND}' and connect its incoming flow's source directly to its outgoing flow's target.",
+      "involvedNodes": [
+        {
+          "key": "4:parallelgateway:{AND}",
+          "label": "AND",
+          "type": "parallelgateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "3:task",
+          "target": "4:parallelgateway",
+          "condition": null
+        },
+        {
+          "source": "4:parallelgateway",
+          "target": "5:task",
+          "condition": null
+        }
+      ]
+    }
+  ]
+}

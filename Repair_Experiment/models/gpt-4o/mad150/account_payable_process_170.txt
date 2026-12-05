@@ -1,0 +1,42 @@
+graph LR
+  0:startevent:((Start))
+  1:task:(File Copy for Internal Records)
+  2:task:(Create Receiving Report)
+  3:parallelgateway:{AND}
+  4:task:(Double Check Three-Way Match)
+  5:task:(Confirm Documents Amended)
+  6:task:(Gather Receiving Report)
+  7:parallelgateway:{AND}
+  8:task:(Report Errors to Team)
+  9:task:(Gather Vendor's Invoice)
+  10:parallelgateway:{AND}
+  11:task:(Check Dates to Avoid Penalty)
+  12:task:(Schedule Payment)
+  13:parallelgateway:{AND}
+  14:task:(Store in Paid Invoice File)
+  15:task:(Enter Invoice into Accounts Payable)
+  16:parallelgateway:{AND}
+  17:endevent:(((End)))
+
+  0:startevent:((Start)) --> 1:task:(File Copy for Internal Records)
+  1:task:(File Copy for Internal Records) --> 2:task:(Create Receiving Report)
+  2:task:(Create Receiving Report) --> 3:parallelgateway:{AND}
+  3:parallelgateway:{AND} --> 4:task:(Double Check Three-Way Match)
+  3:parallelgateway:{AND} --> 5:task:(Confirm Documents Amended)
+  3:parallelgateway:{AND} --> 6:task:(Gather Receiving Report)
+  5:task:(Confirm Documents Amended) --> 7:parallelgateway:{AND}
+  7:parallelgateway:{AND} --> 8:task:(Report Errors to Team)
+  7:parallelgateway:{AND} --> 9:task:(Gather Vendor's Invoice)
+  4:task:(Double Check Three-Way Match) --> 10:parallelgateway:{AND}
+  6:task:(Gather Receiving Report) --> 10:parallelgateway:{AND}
+  8:task:(Report Errors to Team) --> 10:parallelgateway:{AND}
+  9:task:(Gather Vendor's Invoice) --> 10:parallelgateway:{AND}
+  10:parallelgateway:{AND} --> 11:task:(Check Dates to Avoid Penalty)
+  10:parallelgateway:{AND} --> 12:task:(Schedule Payment)
+  11:task:(Check Dates to Avoid Penalty) --> 13:parallelgateway:{AND}
+  12:task:(Schedule Payment) --> 13:parallelgateway:{AND}
+  13:parallelgateway:{AND} --> 14:task:(Store in Paid Invoice File)
+  13:parallelgateway:{AND} --> 15:task:(Enter Invoice into Accounts Payable)
+  14:task:(Store in Paid Invoice File) --> 16:parallelgateway:{AND}
+  15:task:(Enter Invoice into Accounts Payable) --> 16:parallelgateway:{AND}
+  16:parallelgateway:{AND} --> 17:endevent:(((End)))

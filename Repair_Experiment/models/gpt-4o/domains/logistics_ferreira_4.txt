@@ -1,0 +1,68 @@
+
+graph LR
+  0:startevent:((Start))
+  1:task:(Get temperature values)
+  2:exclusivegateway:{x}
+  3:task:(Generate standard notification)
+  4:parallelgateway:{AND}
+  5:task:(Get container status)
+  6:task:(Estimate container status)
+  7:exclusivegateway:{x}
+  8:task:(Generate container change request)
+  9:parallelgateway:{AND}
+  10:task:(Get client location)
+  11:task:(Estimate distance)
+  12:exclusivegateway:{x}
+  13:task:(Estimate delivery time)
+  14:exclusivegateway:{x}
+  15:task:(Generate route change request)
+  16:parallelgateway:{AND}
+  17:task:(Get goods status)
+  18:task:(Estimate goods status)
+  19:exclusivegateway:{x}
+  20:task:(Evaluate damages)
+  21:exclusivegateway:{x}
+  22:task:(Generate removal request)
+  23:task:(Generate price change request)
+  24:parallelgateway:{AND}
+  25:task:(Send generated messages)
+  26:endevent:(((End)))
+
+  0:startevent:((Start)) --> 1:task:(Get temperature values)
+  1:task:(Get temperature values) --> 2:exclusivegateway:{x}
+  2:exclusivegateway:{x} -->|Branch 1| 3:task:(Generate standard notification)
+  2:exclusivegateway:{x} -->|Branch 2| 4:parallelgateway:{AND}
+  
+  4:parallelgateway:{AND} --> 5:task:(Get container status)
+  5:task:(Get container status) --> 6:task:(Estimate container status)
+  6:task:(Estimate container status) --> 7:exclusivegateway:{x}
+  7:exclusivegateway:{x} -->|Branch 1| 9:parallelgateway:{AND}
+  7:exclusivegateway:{x} -->|Branch 2| 8:task:(Generate container change request)
+  8:task:(Generate container change request) --> 9:parallelgateway:{AND}
+  
+  4:parallelgateway:{AND} --> 10:task:(Get client location)
+  10:task:(Get client location) --> 11:task:(Estimate distance)
+  11:task:(Estimate distance) --> 12:exclusivegateway:{x}
+  12:exclusivegateway:{x} -->|Branch 1| 13:task:(Estimate delivery time)
+  13:task:(Estimate delivery time) --> 14:exclusivegateway:{x}
+  14:exclusivegateway:{x} -->|Branch 1| 16:parallelgateway:{AND}
+  14:exclusivegateway:{x} -->|Branch 2| 15:task:(Generate route change request)
+  15:task:(Generate route change request) --> 16:parallelgateway:{AND}
+  12:exclusivegateway:{x} -->|Branch 2| 16:parallelgateway:{AND}
+  
+  4:parallelgateway:{AND} --> 17:task:(Get goods status)
+  17:task:(Get goods status) --> 18:task:(Estimate goods status)
+  18:task:(Estimate goods status) --> 19:exclusivegateway:{x}
+  19:exclusivegateway:{x} -->|Branch 1| 20:task:(Evaluate damages)
+  20:task:(Evaluate damages) --> 21:exclusivegateway:{x}
+  21:exclusivegateway:{x} -->|Branch 1| 22:task:(Generate removal request)
+  21:exclusivegateway:{x} -->|Branch 2| 23:task:(Generate price change request)
+  22:task:(Generate removal request) --> 24:parallelgateway:{AND}
+  23:task:(Generate price change request) --> 24:parallelgateway:{AND}
+  19:exclusivegateway:{x} -->|Branch 2| 24:parallelgateway:{AND}
+  
+  3:task:(Generate standard notification) --> 25:task:(Send generated messages)
+  9:parallelgateway:{AND} --> 25:task:(Send generated messages)
+  16:parallelgateway:{AND} --> 25:task:(Send generated messages)
+  24:parallelgateway:{AND} --> 25:task:(Send generated messages)
+  25:task:(Send generated messages) --> 26:endevent:(((End)))

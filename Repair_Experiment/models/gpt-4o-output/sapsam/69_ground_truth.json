@@ -1,0 +1,252 @@
+{
+  "meta": {
+    "file": "/Users/xuan/Documents/thesis/llm-generated-mermaid-models/gpt-4o/sapsam/69_ground_truth.txt",
+    "timestamp": "2026-09-14T09:13:50.879846+02:00[Europe/Berlin]",
+    "nodeCount": 30,
+    "edgeCount": 34,
+    "errorCount": 1,
+    "warningCount": 5,
+    "totalIssues": 6
+  },
+  "issues": [
+    {
+      "errorId": "CON-03",
+      "errorName": "Missing Outgoing Sequence Flow",
+      "category": "Connectivity and Reachability",
+      "severity": "error",
+      "scope": "main",
+      "message": "Node '4:task:(Prescription Unfilled)' which is not an end event has no outgoing sequence flow.",
+      "suggestion": "Try to add an outgoing sequence flow from '4:task:(Prescription Unfilled)' to a following element. Keep the original meaning in process description.",
+      "involvedNodes": [
+        {
+          "key": "4:task:(Prescription Unfilled)",
+          "label": "Prescription Unfilled",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": []
+    },
+    {
+      "errorId": "GTW-02",
+      "errorName": "Implicit Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Non-gateway node '4:task:(Prescription Unfilled)' has 4 incoming flows (implicit join).",
+      "suggestion": "Any non-gateway node shouldn't have more than one incoming sequence flows. Insert an appropriate gateway before '4:task:(Prescription Unfilled)' and move its multiple incoming flows through that gateway.",
+      "involvedNodes": [
+        {
+          "key": "4:task:(Prescription Unfilled)",
+          "label": "Prescription Unfilled",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "2:exclusivegateway",
+          "target": "4:task",
+          "condition": "Not for Patient"
+        },
+        {
+          "source": "7:exclusivegateway",
+          "target": "4:task",
+          "condition": "Invalid Prescription"
+        },
+        {
+          "source": "13:task",
+          "target": "4:task",
+          "condition": null
+        },
+        {
+          "source": "17:exclusivegateway",
+          "target": "4:task",
+          "condition": "Patient Disagrees"
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-02",
+      "errorName": "Implicit Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Non-gateway node '19:task:(Select Dosage)' has 2 incoming flows (implicit join).",
+      "suggestion": "Any non-gateway node shouldn't have more than one incoming sequence flows. Insert an appropriate gateway before '19:task:(Select Dosage)' and move its multiple incoming flows through that gateway.",
+      "involvedNodes": [
+        {
+          "key": "19:task:(Select Dosage)",
+          "label": "Select Dosage",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "18:task",
+          "target": "19:task",
+          "condition": null
+        },
+        {
+          "source": "15:exclusivegateway",
+          "target": "19:task",
+          "condition": "Status Check Passed"
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-02",
+      "errorName": "Implicit Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Non-gateway node '24:task:(Calculate Costs)' has 2 incoming flows (implicit join).",
+      "suggestion": "Any non-gateway node shouldn't have more than one incoming sequence flows. Insert an appropriate gateway before '24:task:(Calculate Costs)' and move its multiple incoming flows through that gateway.",
+      "involvedNodes": [
+        {
+          "key": "24:task:(Calculate Costs)",
+          "label": "Calculate Costs",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "22:task",
+          "target": "24:task",
+          "condition": null
+        },
+        {
+          "source": "23:task",
+          "target": "24:task",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-04",
+      "errorName": "Gateway Nesting Violation",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Merge Node '4:task:(Prescription Unfilled)' joins 4 split gateways: ['2:exclusivegateway:{x}', '7:exclusivegateway:{x}', '10:exclusivegateway:{x}', '17:exclusivegateway:{x}'], there exist violated nesting issues.",
+      "suggestion": "Restructure the blocks that violated the single-enter single-exit. Join node '4:task:(Prescription Unfilled)' should not merge more than one split gateway. Also, it cannot merge only part of branches while the other branches do not stop at OTHER end event than current branches'. Involved split nodes are: ['2:exclusivegateway:{x}', '7:exclusivegateway:{x}', '10:exclusivegateway:{x}', '17:exclusivegateway:{x}']. Try to close inner block before merging outer blocks. All branches that terminate at the same end event should converge at one and only one common merge node. Many splits merge at one join gateway is also not recommended, even if all branches are correctly merged.",
+      "involvedNodes": [
+        {
+          "key": "4:task:(Prescription Unfilled)",
+          "label": "Prescription Unfilled",
+          "type": "task",
+          "subprocess": null
+        },
+        {
+          "key": "2:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        },
+        {
+          "key": "7:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        },
+        {
+          "key": "10:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        },
+        {
+          "key": "17:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "2:exclusivegateway",
+          "target": "4:task",
+          "condition": "Not for Patient"
+        },
+        {
+          "source": "7:exclusivegateway",
+          "target": "4:task",
+          "condition": "Invalid Prescription"
+        },
+        {
+          "source": "10:exclusivegateway",
+          "target": "11:task",
+          "condition": "Suspicious Patient"
+        },
+        {
+          "source": "11:task",
+          "target": "12:task",
+          "condition": null
+        },
+        {
+          "source": "12:task",
+          "target": "13:task",
+          "condition": null
+        },
+        {
+          "source": "13:task",
+          "target": "4:task",
+          "condition": null
+        },
+        {
+          "source": "17:exclusivegateway",
+          "target": "4:task",
+          "condition": "Patient Disagrees"
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-04",
+      "errorName": "Gateway Nesting Violation",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Merge Node '19:task:(Select Dosage)' joins 2 split gateways: ['17:exclusivegateway:{x}', '15:exclusivegateway:{x}'], there exist violated nesting issues.",
+      "suggestion": "Restructure the blocks that violated the single-enter single-exit. Join node '19:task:(Select Dosage)' should not merge more than one split gateway. Also, it cannot merge only part of branches while the other branches do not stop at OTHER end event than current branches'. Involved split nodes are: ['17:exclusivegateway:{x}', '15:exclusivegateway:{x}']. Try to close inner block before merging outer blocks. All branches that terminate at the same end event should converge at one and only one common merge node. Many splits merge at one join gateway is also not recommended, even if all branches are correctly merged.",
+      "involvedNodes": [
+        {
+          "key": "19:task:(Select Dosage)",
+          "label": "Select Dosage",
+          "type": "task",
+          "subprocess": null
+        },
+        {
+          "key": "17:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        },
+        {
+          "key": "15:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "17:exclusivegateway",
+          "target": "18:task",
+          "condition": "Patient Agrees"
+        },
+        {
+          "source": "18:task",
+          "target": "19:task",
+          "condition": null
+        },
+        {
+          "source": "15:exclusivegateway",
+          "target": "19:task",
+          "condition": "Status Check Passed"
+        }
+      ]
+    }
+  ]
+}

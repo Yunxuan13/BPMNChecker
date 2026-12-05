@@ -1,0 +1,31 @@
+{
+  "meta": {
+    "file": "/Users/xuan/Documents/thesis/llm-generated-mermaid-models/gpt-4o/mad150/final_grades_submission_process_68.txt",
+    "timestamp": "2026-09-14T09:13:50.753077+02:00[Europe/Berlin]",
+    "nodeCount": 15,
+    "edgeCount": 16,
+    "errorCount": 1,
+    "warningCount": 0,
+    "totalIssues": 1
+  },
+  "issues": [
+    {
+      "errorId": "CON-03",
+      "errorName": "Missing Outgoing Sequence Flow",
+      "category": "Connectivity and Reachability",
+      "severity": "error",
+      "scope": "main",
+      "message": "Node '3:task:(Prepare Grades for SSO)' which is not an end event has no outgoing sequence flow.",
+      "suggestion": "Try to add an outgoing sequence flow from '3:task:(Prepare Grades for SSO)' to a following element. Keep the original meaning in process description.",
+      "involvedNodes": [
+        {
+          "key": "3:task:(Prepare Grades for SSO)",
+          "label": "Prepare Grades for SSO",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": []
+    }
+  ]
+}

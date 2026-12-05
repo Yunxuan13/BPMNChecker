@@ -1,0 +1,71 @@
+{
+  "meta": {
+    "file": "/Users/xuan/Documents/thesis/llm-generated-mermaid-models/gpt-4o/pet/10_10.txt",
+    "timestamp": "2026-09-14T09:13:50.802416+02:00[Europe/Berlin]",
+    "nodeCount": 14,
+    "edgeCount": 15,
+    "errorCount": 0,
+    "warningCount": 2,
+    "totalIssues": 2
+  },
+  "issues": [
+    {
+      "errorId": "GTW-02",
+      "errorName": "Implicit Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Non-gateway node '4:task:(Examine Failure)' has 2 incoming flows (implicit join).",
+      "suggestion": "Any non-gateway node shouldn't have more than one incoming sequence flows. Insert an appropriate gateway before '4:task:(Examine Failure)' and move its multiple incoming flows through that gateway.",
+      "involvedNodes": [
+        {
+          "key": "4:task:(Examine Failure)",
+          "label": "Examine Failure",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "2:task",
+          "target": "4:task",
+          "condition": null
+        },
+        {
+          "source": "3:task",
+          "target": "4:task",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-02",
+      "errorName": "Implicit Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Non-gateway node '13:endevent:(((End)))' has 2 incoming flows (implicit join).",
+      "suggestion": "Any non-gateway node shouldn't have more than one incoming sequence flows. Insert an appropriate gateway before '13:endevent:(((End)))' and move its multiple incoming flows through that gateway.",
+      "involvedNodes": [
+        {
+          "key": "13:endevent:(((End)))",
+          "label": "End",
+          "type": "endevent",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "6:task",
+          "target": "13:endevent",
+          "condition": null
+        },
+        {
+          "source": "12:task",
+          "target": "13:endevent",
+          "condition": null
+        }
+      ]
+    }
+  ]
+}

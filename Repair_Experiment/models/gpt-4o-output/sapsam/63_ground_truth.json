@@ -1,0 +1,71 @@
+{
+  "meta": {
+    "file": "/Users/xuan/Documents/thesis/llm-generated-mermaid-models/gpt-4o/sapsam/63_ground_truth.txt",
+    "timestamp": "2026-09-14T09:13:50.862936+02:00[Europe/Berlin]",
+    "nodeCount": 14,
+    "edgeCount": 15,
+    "errorCount": 0,
+    "warningCount": 2,
+    "totalIssues": 2
+  },
+  "issues": [
+    {
+      "errorId": "GTW-02",
+      "errorName": "Implicit Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Non-gateway node '13:endevent:(((End)))' has 3 incoming flows (implicit join).",
+      "suggestion": "Any non-gateway node shouldn't have more than one incoming sequence flows. Insert an appropriate gateway before '13:endevent:(((End)))' and move its multiple incoming flows through that gateway.",
+      "involvedNodes": [
+        {
+          "key": "13:endevent:(((End)))",
+          "label": "End",
+          "type": "endevent",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "4:task",
+          "target": "13:endevent",
+          "condition": null
+        },
+        {
+          "source": "7:task",
+          "target": "13:endevent",
+          "condition": null
+        },
+        {
+          "source": "12:task",
+          "target": "13:endevent",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "LBL-01",
+      "errorName": "Duplicate Activity Name",
+      "category": "Label Issues",
+      "severity": "warning",
+      "scope": "global",
+      "message": "Task label 'Send Cancellation Message' is repeatedly used by tasks: ['4:task:(Send Cancellation Message)', '7:task:(Send Cancellation Message)'].",
+      "suggestion": "Rename the duplicated activities so that each activity label is unique if it is not in conflict with the process description.",
+      "involvedNodes": [
+        {
+          "key": "4:task:(Send Cancellation Message)",
+          "label": "Send Cancellation Message",
+          "type": "task",
+          "subprocess": null
+        },
+        {
+          "key": "7:task:(Send Cancellation Message)",
+          "label": "Send Cancellation Message",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": []
+    }
+  ]
+}

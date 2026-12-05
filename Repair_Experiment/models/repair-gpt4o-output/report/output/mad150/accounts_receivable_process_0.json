@@ -1,0 +1,42 @@
+{
+  "meta": {
+    "file": "/Users/xuan/Documents/thesis/Evaluation/Repair_Experiment/models/repair-gpt4o-output/report/mad150/accounts_receivable_process_0.txt",
+    "timestamp": "2026-09-15T21:41:41.286819+02:00[Europe/Berlin]",
+    "nodeCount": 20,
+    "edgeCount": 24,
+    "errorCount": 0,
+    "warningCount": 1,
+    "totalIssues": 1
+  },
+  "issues": [
+    {
+      "errorId": "GTW-02",
+      "errorName": "Implicit Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Non-gateway node '5:task:(Send Terms of Sale to Buyer)' has 2 incoming flows (implicit join).",
+      "suggestion": "Any non-gateway node shouldn't have more than one incoming sequence flows. Insert an appropriate gateway before '5:task:(Send Terms of Sale to Buyer)' and move its multiple incoming flows through that gateway.",
+      "involvedNodes": [
+        {
+          "key": "5:task:(Send Terms of Sale to Buyer)",
+          "label": "Send Terms of Sale to Buyer",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "3:task",
+          "target": "5:task",
+          "condition": null
+        },
+        {
+          "source": "4:task",
+          "target": "5:task",
+          "condition": null
+        }
+      ]
+    }
+  ]
+}

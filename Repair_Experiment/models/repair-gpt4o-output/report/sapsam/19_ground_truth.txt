@@ -1,0 +1,63 @@
+graph LR
+  0:startevent:((Start))
+  1:task:(Perform BKR Check)
+  2:task:(Perform Jane Doe Check)
+  3:parallelgateway:{AND}
+  4:parallelgateway:{AND}
+  5:exclusivegateway:{x}
+  6:task:(Credibility Check)
+  7:exclusivegateway:{x}
+  8:task:(Review Credibility Assessment)
+  9:exclusivegateway:{x}
+  10:task:(Send Rejection Letter)
+  11:task:(Call Client for Information)
+  12:exclusivegateway:{x}
+  13:task:(Create Loan Offer)
+  14:task:(Check Loan Offer)
+  15:task:(Send Loan Offer)
+  16:exclusivegateway:{x}
+  17:task:(Send Welcome Letter)
+  18:task:(Activate Loan Application)
+  19:task:(Validate Loan Activation)
+  20:task:(Execute Initial Payment)
+  21:task:(Return Documents to Client)
+  22:endevent:(((End)))
+  23:task:(Wait One Hour)
+  24:task:(Remind Client)
+  25:exclusivegateway:{x}
+  26:exclusivegateway:{x}
+  27:exclusivegateway:{x}
+
+  0:startevent:((Start)) --> 3:parallelgateway:{AND}
+  3:parallelgateway:{AND} --> 1:task:(Perform BKR Check)
+  3:parallelgateway:{AND} --> 2:task:(Perform Jane Doe Check)
+  1:task:(Perform BKR Check) --> 4:parallelgateway:{AND}
+  2:task:(Perform Jane Doe Check) --> 4:parallelgateway:{AND}
+  4:parallelgateway:{AND} --> 5:exclusivegateway:{x}
+  5:exclusivegateway:{x} --> |Accepted| 6:task:(Credibility Check)
+  5:exclusivegateway:{x} --> |Rejected| 25:exclusivegateway:{x}
+  25:exclusivegateway:{x} --> 10:task:(Send Rejection Letter)
+  6:task:(Credibility Check) --> 7:exclusivegateway:{x}
+  7:exclusivegateway:{x} --> |Confirmed| 8:task:(Review Credibility Assessment)
+  7:exclusivegateway:{x} --> |Rejected| 25:exclusivegateway:{x}
+  8:task:(Review Credibility Assessment) --> 9:exclusivegateway:{x}
+  9:exclusivegateway:{x} --> |Accepted| 26:exclusivegateway:{x}
+  9:exclusivegateway:{x} --> |Rejected| 25:exclusivegateway:{x}
+  26:exclusivegateway:{x} --> 11:task:(Call Client for Information)
+  11:task:(Call Client for Information) --> 12:exclusivegateway:{x}
+  12:exclusivegateway:{x} --> |Client Picks Up| 13:task:(Create Loan Offer)
+  12:exclusivegateway:{x} --> |Client Does Not Pick Up| 23:task:(Wait One Hour)
+  23:task:(Wait One Hour) --> 11:task:(Call Client for Information)
+  13:task:(Create Loan Offer) --> 14:task:(Check Loan Offer)
+  14:task:(Check Loan Offer) --> 15:task:(Send Loan Offer)
+  15:task:(Send Loan Offer) --> 16:exclusivegateway:{x}
+  16:exclusivegateway:{x} --> |Offer Accepted| 17:task:(Send Welcome Letter)
+  16:exclusivegateway:{x} --> |Offer Not Accepted| 24:task:(Remind Client)
+  24:task:(Remind Client) --> 16:exclusivegateway:{x}
+  17:task:(Send Welcome Letter) --> 18:task:(Activate Loan Application)
+  18:task:(Activate Loan Application) --> 19:task:(Validate Loan Activation)
+  19:task:(Validate Loan Activation) --> 20:task:(Execute Initial Payment)
+  20:task:(Execute Initial Payment) --> 21:task:(Return Documents to Client)
+  21:task:(Return Documents to Client) --> 27:exclusivegateway:{x}
+  27:exclusivegateway:{x} --> 22:endevent:(((End)))
+  10:task:(Send Rejection Letter) --> 27:exclusivegateway:{x}

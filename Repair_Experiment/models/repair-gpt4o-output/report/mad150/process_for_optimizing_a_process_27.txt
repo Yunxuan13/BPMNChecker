@@ -1,0 +1,47 @@
+graph LR
+  0:startevent:((Start))
+  1:task:(Confirm Basic Information)
+  2:parallelgateway:{AND}
+  3:task:(Assess Performance)
+  4:task:(Identify Components)
+  5:parallelgateway:{AND}
+  6:inclusivegateway:{O}
+  7:task:(Note Steps for Automation)
+  8:task:(Assess Confusing Steps)
+  9:parallelgateway:{AND}
+  10:task:(Define Completion Time)
+  11:task:(Simplify Process)
+  12:inclusivegateway:{O}
+  13:task:(Consider Bottlenecks)
+  14:task:(Examine Wasteful Steps)
+  15:parallelgateway:{AND}
+  16:task:(Write Potential Improvements)
+  17:task:(Get Approval for Improvements)
+  18:task:(Update Process Documents)
+  19:task:(Communicate Process Changes)
+  20:endevent:(((End)))
+
+  0:startevent:((Start)) --> 1:task:(Confirm Basic Information)
+  1:task:(Confirm Basic Information) --> 2:parallelgateway:{AND}
+  2:parallelgateway:{AND} --> 3:task:(Assess Performance)
+  2:parallelgateway:{AND} --> 4:task:(Identify Components)
+  3:task:(Assess Performance) --> 5:parallelgateway:{AND}
+  4:task:(Identify Components) --> 5:parallelgateway:{AND}
+  5:parallelgateway:{AND} --> 6:inclusivegateway:{O}
+  6:inclusivegateway:{O} --> |Automate Steps| 7:task:(Note Steps for Automation)
+  6:inclusivegateway:{O} --> |Confusing Steps| 8:task:(Assess Confusing Steps)
+  8:task:(Assess Confusing Steps) --> 9:parallelgateway:{AND}
+  9:parallelgateway:{AND} --> 10:task:(Define Completion Time)
+  9:parallelgateway:{AND} --> 11:task:(Simplify Process)
+  10:task:(Define Completion Time) --> 15:parallelgateway:{AND}
+  11:task:(Simplify Process) --> 12:inclusivegateway:{O}
+  12:inclusivegateway:{O} --> |Bottlenecks| 13:task:(Consider Bottlenecks)
+  12:inclusivegateway:{O} --> |Wasteful Steps| 14:task:(Examine Wasteful Steps)
+  13:task:(Consider Bottlenecks) --> 15:parallelgateway:{AND}
+  14:task:(Examine Wasteful Steps) --> 15:parallelgateway:{AND}
+  7:task:(Note Steps for Automation) --> 15:parallelgateway:{AND}
+  15:parallelgateway:{AND} --> 16:task:(Write Potential Improvements)
+  16:task:(Write Potential Improvements) --> 17:task:(Get Approval for Improvements)
+  17:task:(Get Approval for Improvements) --> 18:task:(Update Process Documents)
+  18:task:(Update Process Documents) --> 19:task:(Communicate Process Changes)
+  19:task:(Communicate Process Changes) --> 20:endevent:(((End)))

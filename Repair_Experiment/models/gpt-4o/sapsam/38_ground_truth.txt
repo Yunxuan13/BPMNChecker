@@ -1,0 +1,38 @@
+
+graph LR
+  0:startevent:((startevent))
+  1:task:(Customer Selects and Buys Goods Online)
+  2:exclusivegateway:{x}
+  3:task:(Check if Creditworthiness Check is Required)
+  4:exclusivegateway:{x}
+  5:task:(Request Credit Information)
+  6:task:(Assess Creditworthiness)
+  7:exclusivegateway:{x}
+  8:task:(Inform Warehouse About Shipping)
+  9:task:(Inform Customer About Rejection)
+  10:endevent:(((endevent)))
+  11:task:(Check Item Availability in Stock)
+  12:exclusivegateway:{x}
+  13:task:(Reorder Item)
+  14:task:(Pack and Ship Item)
+  15:task:(Send Purchase and Shipping Confirmation)
+
+  0:startevent:((startevent)) --> 1:task:(Customer Selects and Buys Goods Online)
+  1:task:(Customer Selects and Buys Goods Online) --> 2:exclusivegateway:{x}
+  2:exclusivegateway:{x} -->|Credit Check Required| 3:task:(Check if Creditworthiness Check is Required)
+  2:exclusivegateway:{x} -->|No Credit Check Required| 8:task:(Inform Warehouse About Shipping)
+  3:task:(Check if Creditworthiness Check is Required) --> 4:exclusivegateway:{x}
+  4:exclusivegateway:{x} -->|Credit Check Needed| 5:task:(Request Credit Information)
+  4:exclusivegateway:{x} -->|No Credit Check Needed| 8:task:(Inform Warehouse About Shipping)
+  5:task:(Request Credit Information) --> 6:task:(Assess Creditworthiness)
+  6:task:(Assess Creditworthiness) --> 7:exclusivegateway:{x}
+  7:exclusivegateway:{x} -->|Creditworthy| 8:task:(Inform Warehouse About Shipping)
+  7:exclusivegateway:{x} -->|Not Creditworthy| 9:task:(Inform Customer About Rejection)
+  9:task:(Inform Customer About Rejection) --> 10:endevent:(((endevent)))
+  8:task:(Inform Warehouse About Shipping) --> 11:task:(Check Item Availability in Stock)
+  11:task:(Check Item Availability in Stock) --> 12:exclusivegateway:{x}
+  12:exclusivegateway:{x} -->|Item Available| 14:task:(Pack and Ship Item)
+  12:exclusivegateway:{x} -->|Item Not Available| 13:task:(Reorder Item)
+  13:task:(Reorder Item) --> 11:task:(Check Item Availability in Stock)
+  14:task:(Pack and Ship Item) --> 15:task:(Send Purchase and Shipping Confirmation)
+  15:task:(Send Purchase and Shipping Confirmation) --> 10:endevent:(((endevent)))

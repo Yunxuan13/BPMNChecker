@@ -1,0 +1,32 @@
+graph LR
+  0:startevent:((Start))
+  1:task:(Receive data subject request)
+  2:task:(Check if withdrawn data are relevant)
+  3:exclusivegateway:{x}
+  4:task:(Stop using withdrawn data)
+  5:task:(Communicate the withdraw)
+  6:exclusivegateway:{x}
+  7:task:(Inform the user that the withdraw will stop all running BPs)
+  8:task:(Receive the notification about continuation)
+  9:task:(Stop running BPs using withdrawn data)
+  10:exclusivegateway:{x}
+  11:endevent:(((End)))
+  12:exclusivegateway:{x}
+  13:exclusivegateway:{x}
+
+  0:startevent:((Start)) --> 1:task:(Receive data subject request)
+  1:task:(Receive data subject request) --> 2:task:(Check if withdrawn data are relevant)
+  2:task:(Check if withdrawn data are relevant) --> 3:exclusivegateway:{x}
+  3:exclusivegateway:{x} --> |Relevant| 12:exclusivegateway:{x}
+  12:exclusivegateway:{x} --> 4:task:(Stop using withdrawn data)
+  4:task:(Stop using withdrawn data) --> 5:task:(Communicate the withdraw)
+  5:task:(Communicate the withdraw) --> 13:exclusivegateway:{x}
+  3:exclusivegateway:{x} --> |Not Relevant| 7:task:(Inform the user that the withdraw will stop all running BPs)
+  7:task:(Inform the user that the withdraw will stop all running BPs) --> 8:task:(Receive the notification about continuation)
+  8:task:(Receive the notification about continuation) --> 6:exclusivegateway:{x}
+  6:exclusivegateway:{x} --> |Continue| 9:task:(Stop running BPs using withdrawn data)
+  9:task:(Stop running BPs using withdrawn data) --> 12:exclusivegateway:{x}
+  6:exclusivegateway:{x} --> |Do Not Continue| 13:exclusivegateway:{x}
+  12:exclusivegateway:{x} --> 13:exclusivegateway:{x}
+  13:exclusivegateway:{x} --> 10:exclusivegateway:{x}
+  10:exclusivegateway:{x} --> 11:endevent:(((End)))

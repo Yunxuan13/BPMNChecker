@@ -1,0 +1,42 @@
+{
+  "meta": {
+    "file": "/Users/xuan/Documents/thesis/llm-generated-mermaid-models/gpt-4o/domains/logistics_cimino_3.txt",
+    "timestamp": "2026-09-14T09:13:50.618489+02:00[Europe/Berlin]",
+    "nodeCount": 19,
+    "edgeCount": 21,
+    "errorCount": 1,
+    "warningCount": 0,
+    "totalIssues": 1
+  },
+  "issues": [
+    {
+      "errorId": "XOR-01",
+      "errorName": "Missing Condition on XOR Outgoing Flow",
+      "category": "Exclusive Gateway (XOR) Issues",
+      "severity": "error",
+      "scope": "main",
+      "message": "XOR gateway '5:exclusivegateway:{x}' has 2 outgoing flow(s) without a condition (at most one default flow is allowed).",
+      "suggestion": "Add a condition label to each unlabelled outgoing flow of XOR gateway '5:exclusivegateway:{x}' (syntax: '-->|condition|'); at most one flow may stay unlabelled as the default.",
+      "involvedNodes": [
+        {
+          "key": "5:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "5:exclusivegateway",
+          "target": "6:task",
+          "condition": null
+        },
+        {
+          "source": "5:exclusivegateway",
+          "target": "9:task",
+          "condition": null
+        }
+      ]
+    }
+  ]
+}

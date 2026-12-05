@@ -1,0 +1,318 @@
+{
+  "meta": {
+    "file": "/Users/xuan/Documents/thesis/Evaluation/Repair_Experiment/models/repair-gpt4o-output/report/realset/G_g01.txt",
+    "timestamp": "2026-09-15T21:41:41.319542+02:00[Europe/Berlin]",
+    "nodeCount": 16,
+    "edgeCount": 19,
+    "errorCount": 2,
+    "warningCount": 5,
+    "totalIssues": 7
+  },
+  "issues": [
+    {
+      "errorId": "GTW-02",
+      "errorName": "Implicit Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Non-gateway node '3:task:(Appoint Date)' has 3 incoming flows (implicit join).",
+      "suggestion": "Any non-gateway node shouldn't have more than one incoming sequence flows. Insert an appropriate gateway before '3:task:(Appoint Date)' and move its multiple incoming flows through that gateway.",
+      "involvedNodes": [
+        {
+          "key": "3:task:(Appoint Date)",
+          "label": "Appoint Date",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "13:exclusivegateway",
+          "target": "3:task",
+          "condition": null
+        },
+        {
+          "source": "13:exclusivegateway",
+          "target": "3:task",
+          "condition": "Less than 8 agree"
+        },
+        {
+          "source": "4:exclusivegateway",
+          "target": "3:task",
+          "condition": "Less than 8 agree"
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-02",
+      "errorName": "Implicit Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Non-gateway node '8:task:(Download Missing Games)' has 2 incoming flows (implicit join).",
+      "suggestion": "Any non-gateway node shouldn't have more than one incoming sequence flows. Insert an appropriate gateway before '8:task:(Download Missing Games)' and move its multiple incoming flows through that gateway.",
+      "involvedNodes": [
+        {
+          "key": "8:task:(Download Missing Games)",
+          "label": "Download Missing Games",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "6:exclusivegateway",
+          "target": "8:task",
+          "condition": "Games missing"
+        },
+        {
+          "source": "7:task",
+          "target": "8:task",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-03",
+      "errorName": "Mismatched Gateway Types",
+      "category": "General Gateway Issues",
+      "severity": "error",
+      "scope": "main",
+      "message": "Merge parallelgateway '15:parallelgateway:{AND}' joins split gateways: ['6:exclusivegateway:{x}'], that have different type.",
+      "suggestion": "The type of the splits ('6:exclusivegateway:{x}') merging at the join gateway '15:parallelgateway:{AND}' should keep the same as the join.Please keep, any split gateway is only merged at the paired, same-type, single join gateway.",
+      "involvedNodes": [
+        {
+          "key": "15:parallelgateway:{AND}",
+          "label": "AND",
+          "type": "parallelgateway",
+          "subprocess": null
+        },
+        {
+          "key": "6:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "6:exclusivegateway",
+          "target": "8:task",
+          "condition": "Games missing"
+        },
+        {
+          "source": "8:task",
+          "target": "15:parallelgateway",
+          "condition": null
+        },
+        {
+          "source": "6:exclusivegateway",
+          "target": "9:task",
+          "condition": "Games available"
+        },
+        {
+          "source": "9:task",
+          "target": "15:parallelgateway",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-04",
+      "errorName": "Gateway Nesting Violation",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Merge Node '8:task:(Download Missing Games)' joins 2 split gateways: ['6:exclusivegateway:{x}', '14:parallelgateway:{AND}'], there exist violated nesting issues.",
+      "suggestion": "Restructure the blocks that violated the single-enter single-exit. Join node '8:task:(Download Missing Games)' should not merge more than one split gateway. Also, it cannot merge only part of branches while the other branches do not stop at OTHER end event than current branches'. Involved split nodes are: ['6:exclusivegateway:{x}', '14:parallelgateway:{AND}']. Try to close inner block before merging outer blocks. All branches that terminate at the same end event should converge at one and only one common merge node. Many splits merge at one join gateway is also not recommended, even if all branches are correctly merged.",
+      "involvedNodes": [
+        {
+          "key": "8:task:(Download Missing Games)",
+          "label": "Download Missing Games",
+          "type": "task",
+          "subprocess": null
+        },
+        {
+          "key": "6:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        },
+        {
+          "key": "14:parallelgateway:{AND}",
+          "label": "AND",
+          "type": "parallelgateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "6:exclusivegateway",
+          "target": "8:task",
+          "condition": "Games missing"
+        },
+        {
+          "source": "14:parallelgateway",
+          "target": "7:task",
+          "condition": null
+        },
+        {
+          "source": "7:task",
+          "target": "8:task",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-04",
+      "errorName": "Gateway Nesting Violation",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Merge Node '15:parallelgateway:{AND}' joins 2 split gateways: ['6:exclusivegateway:{x}', '14:parallelgateway:{AND}'], there exist violated nesting issues.",
+      "suggestion": "Restructure the blocks that violated the single-enter single-exit. Join node '15:parallelgateway:{AND}' should not merge more than one split gateway. Also, it cannot merge only part of branches while the other branches do not stop at OTHER end event than current branches'. Involved split nodes are: ['6:exclusivegateway:{x}', '14:parallelgateway:{AND}']. Try to close inner block before merging outer blocks. All branches that terminate at the same end event should converge at one and only one common merge node. Many splits merge at one join gateway is also not recommended, even if all branches are correctly merged.",
+      "involvedNodes": [
+        {
+          "key": "15:parallelgateway:{AND}",
+          "label": "AND",
+          "type": "parallelgateway",
+          "subprocess": null
+        },
+        {
+          "key": "6:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        },
+        {
+          "key": "14:parallelgateway:{AND}",
+          "label": "AND",
+          "type": "parallelgateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "6:exclusivegateway",
+          "target": "8:task",
+          "condition": "Games missing"
+        },
+        {
+          "source": "8:task",
+          "target": "15:parallelgateway",
+          "condition": null
+        },
+        {
+          "source": "14:parallelgateway",
+          "target": "7:task",
+          "condition": null
+        },
+        {
+          "source": "7:task",
+          "target": "8:task",
+          "condition": null
+        },
+        {
+          "source": "6:exclusivegateway",
+          "target": "9:task",
+          "condition": "Games available"
+        },
+        {
+          "source": "9:task",
+          "target": "15:parallelgateway",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "AND-01",
+      "errorName": "AND Join Deadlock Risk",
+      "category": "Parallel Gateway (AND) Issues",
+      "severity": "error",
+      "scope": "main",
+      "message": "Parallel join-gateway '15:parallelgateway:{AND}' has risk not to be activated due to ancestor-non-parallel-split node: ['6:exclusivegateway:{x}'].",
+      "suggestion": "There exist risk at the merge parallel gateway '15:parallelgateway:{AND}', split nodes: ['6:exclusivegateway:{x}'] lead to the issue, there exist possibility that merge gateway could not be activated because of the endless waiting for incoming sequence flows that will never arrive.",
+      "involvedNodes": [
+        {
+          "key": "15:parallelgateway:{AND}",
+          "label": "AND",
+          "type": "parallelgateway",
+          "subprocess": null
+        },
+        {
+          "key": "6:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "6:exclusivegateway",
+          "target": "8:task",
+          "condition": "Games missing"
+        },
+        {
+          "source": "8:task",
+          "target": "15:parallelgateway",
+          "condition": null
+        },
+        {
+          "source": "14:parallelgateway",
+          "target": "7:task",
+          "condition": null
+        },
+        {
+          "source": "7:task",
+          "target": "8:task",
+          "condition": null
+        },
+        {
+          "source": "6:exclusivegateway",
+          "target": "9:task",
+          "condition": "Games available"
+        },
+        {
+          "source": "9:task",
+          "target": "15:parallelgateway",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "EDGE-01",
+      "errorName": "Duplicate Sequence Flow",
+      "category": "Edge Issues",
+      "severity": "warning",
+      "scope": "global",
+      "message": "2 sequence flows are between '13:exclusivegateway:{x}' and '3:task:(Appoint Date)', which is redundant.",
+      "suggestion": "Remove the duplicate sequence flow between node with key (without label block) '13:exclusivegateway' and '3:task', keep only single flow with accurate condition if it is needed.",
+      "involvedNodes": [
+        {
+          "key": "13:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        },
+        {
+          "key": "3:task:(Appoint Date)",
+          "label": "Appoint Date",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "13:exclusivegateway",
+          "target": "3:task",
+          "condition": null
+        },
+        {
+          "source": "13:exclusivegateway",
+          "target": "3:task",
+          "condition": "Less than 8 agree"
+        }
+      ]
+    }
+  ]
+}

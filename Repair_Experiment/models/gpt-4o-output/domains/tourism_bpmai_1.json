@@ -1,0 +1,71 @@
+{
+  "meta": {
+    "file": "/Users/xuan/Documents/thesis/llm-generated-mermaid-models/gpt-4o/domains/tourism_bpmai_1.txt",
+    "timestamp": "2026-09-14T09:13:50.601368+02:00[Europe/Berlin]",
+    "nodeCount": 18,
+    "edgeCount": 21,
+    "errorCount": 0,
+    "warningCount": 2,
+    "totalIssues": 2
+  },
+  "issues": [
+    {
+      "errorId": "GTW-02",
+      "errorName": "Implicit Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Non-gateway node '14:task:(Send confirmation to the customer)' has 2 incoming flows (implicit join).",
+      "suggestion": "Any non-gateway node shouldn't have more than one incoming sequence flows. Insert an appropriate gateway before '14:task:(Send confirmation to the customer)' and move its multiple incoming flows through that gateway.",
+      "involvedNodes": [
+        {
+          "key": "14:task:(Send confirmation to the customer)",
+          "label": "Send confirmation to the customer",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "12:task",
+          "target": "14:task",
+          "condition": null
+        },
+        {
+          "source": "13:task",
+          "target": "14:task",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-02",
+      "errorName": "Implicit Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Non-gateway node '17:endevent:(((End)))' has 2 incoming flows (implicit join).",
+      "suggestion": "Any non-gateway node shouldn't have more than one incoming sequence flows. Insert an appropriate gateway before '17:endevent:(((End)))' and move its multiple incoming flows through that gateway.",
+      "involvedNodes": [
+        {
+          "key": "17:endevent:(((End)))",
+          "label": "End",
+          "type": "endevent",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "15:exclusivegateway",
+          "target": "17:endevent",
+          "condition": null
+        },
+        {
+          "source": "16:task",
+          "target": "17:endevent",
+          "condition": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+graph LR
+  0:startevent:((Start))
+  1:task:(Fill Credit Application)
+  2:task:(Send to Mediation Agency)
+  3:task:(Forward to Banks)
+  4:parallelgateway:{AND}
+  5:task:(Bank A Receives Loan Request)
+  6:task:(Bank B Receives Loan Request)
+  7:exclusivegateway:{x}
+  8:task:(Check Loan Amount - Bank A)
+  9:exclusivegateway:{x}
+  10:task:(Check Income - Bank B)
+  11:exclusivegateway:{x}
+  12:task:(Determine Interest Rate - Bank A)
+  13:task:(Determine Interest Rate - Bank B)
+  14:task:(Send Rejection - Bank A)
+  15:task:(Send Rejection - Bank B)
+  16:task:(Send Credit Report - Bank A)
+  17:task:(Send Credit Report - Bank B)
+  18:parallelgateway:{AND}
+  19:task:(Forward to Customer)
+  20:endevent:(((End)))
+  21:exclusivegateway:{x}
+  22:exclusivegateway:{x}
+
+  0:startevent:((Start)) --> 1:task:(Fill Credit Application)
+  1:task:(Fill Credit Application) --> 2:task:(Send to Mediation Agency)
+  2:task:(Send to Mediation Agency) --> 3:task:(Forward to Banks)
+  3:task:(Forward to Banks) --> 4:parallelgateway:{AND}
+  4:parallelgateway:{AND} --> 5:task:(Bank A Receives Loan Request)
+  4:parallelgateway:{AND} --> 6:task:(Bank B Receives Loan Request)
+  5:task:(Bank A Receives Loan Request) --> 8:task:(Check Loan Amount - Bank A)
+  8:task:(Check Loan Amount - Bank A) --> 9:exclusivegateway:{x}
+  9:exclusivegateway:{x} --> |Loan > 20x Income| 14:task:(Send Rejection - Bank A)
+  9:exclusivegateway:{x} --> |Loan <= 20x Income| 12:task:(Determine Interest Rate - Bank A)
+  12:task:(Determine Interest Rate - Bank A) --> 16:task:(Send Credit Report - Bank A)
+  14:task:(Send Rejection - Bank A) --> 21:exclusivegateway:{x}
+  16:task:(Send Credit Report - Bank A) --> 21:exclusivegateway:{x}
+  6:task:(Bank B Receives Loan Request) --> 10:task:(Check Income - Bank B)
+  10:task:(Check Income - Bank B) --> 11:exclusivegateway:{x}
+  11:exclusivegateway:{x} --> |Income Not in Range| 15:task:(Send Rejection - Bank B)
+  11:exclusivegateway:{x} --> |Income in Range| 22:exclusivegateway:{x}
+  22:exclusivegateway:{x} --> |Loan > 20x Income| 15:task:(Send Rejection - Bank B)
+  22:exclusivegateway:{x} --> |Loan <= 20x Income| 13:task:(Determine Interest Rate - Bank B)
+  13:task:(Determine Interest Rate - Bank B) --> 17:task:(Send Credit Report - Bank B)
+  15:task:(Send Rejection - Bank B) --> 21:exclusivegateway:{x}
+  17:task:(Send Credit Report - Bank B) --> 21:exclusivegateway:{x}
+  21:exclusivegateway:{x} --> 18:parallelgateway:{AND}
+  18:parallelgateway:{AND} --> 19:task:(Forward to Customer)
+  19:task:(Forward to Customer) --> 20:endevent:(((End)))

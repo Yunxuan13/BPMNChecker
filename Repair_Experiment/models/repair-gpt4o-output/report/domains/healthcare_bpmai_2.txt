@@ -1,0 +1,75 @@
+graph LR
+  0:startevent:((startevent))
+  1:task:(Come to the hospital)
+  2:task:(Stay the front)
+  3:task:(Visit the nurse)
+  4:task:(Check insurance)
+  5:exclusivegateway:{x}
+  6:task:(Check patients state)
+  7:exclusivegateway:{x}
+  8:task:(Send patient home)
+  9:task:(Examine the patient)
+  10:exclusivegateway:{x}
+  11:task:(Hospitalize)
+  12:task:(Book patient for doctor)
+  13:task:(Send patient to pharmacy)
+  14:task:(Visit pharmacy)
+  15:task:(Order medicine)
+  16:task:(Pay medicine)
+  17:task:(Receive medicine)
+  18:task:(Send patient home)
+  19:task:(Check if patient is registered in hospital)
+  21:task:(Register patient)
+  22:task:(Pay fee)
+  23:task:(Book patient for doctor)
+  24:task:(Examine the patient)
+  25:exclusivegateway:{x}
+  26:task:(Hospitalize)
+  27:task:(Send patient to pharmacy)
+  28:task:(Visit pharmacy)
+  29:task:(Order medicine)
+  30:task:(Pay medicine)
+  31:task:(Receive medicine)
+  32:task:(Send patient home)
+  33:exclusivegateway:{x}
+  34:endevent:(((endevent)))
+
+  0:startevent:((startevent)) --> 1:task:(Come to the hospital)
+  1:task:(Come to the hospital) --> 2:task:(Stay the front)
+  2:task:(Stay the front) --> 3:task:(Visit the nurse)
+  3:task:(Visit the nurse) --> 4:task:(Check insurance)
+  4:task:(Check insurance) --> 5:exclusivegateway:{x}
+  5:exclusivegateway:{x} -->|State Checked| 6:task:(Check patients state)
+  6:task:(Check patients state) --> 7:exclusivegateway:{x}
+  7:exclusivegateway:{x} -->|Send Home| 8:task:(Send patient home)
+  8:task:(Send patient home) --> 33:exclusivegateway:{x}
+  7:exclusivegateway:{x} -->|Examine| 9:task:(Examine the patient)
+  9:task:(Examine the patient) --> 10:exclusivegateway:{x}
+  10:exclusivegateway:{x} -->|Hospitalize| 11:task:(Hospitalize)
+  11:task:(Hospitalize) --> 12:task:(Book patient for doctor)
+  12:task:(Book patient for doctor) --> 33:exclusivegateway:{x}
+  10:exclusivegateway:{x} -->|Pharmacy| 13:task:(Send patient to pharmacy)
+  13:task:(Send patient to pharmacy) --> 14:task:(Visit pharmacy)
+  14:task:(Visit pharmacy) --> 15:task:(Order medicine)
+  15:task:(Order medicine) --> 16:task:(Pay medicine)
+  16:task:(Pay medicine) --> 17:task:(Receive medicine)
+  17:task:(Receive medicine) --> 33:exclusivegateway:{x}
+  10:exclusivegateway:{x} -->|Send Home| 18:task:(Send patient home)
+  18:task:(Send patient home) --> 33:exclusivegateway:{x}
+  5:exclusivegateway:{x} -->|Check Registration| 19:task:(Check if patient is registered in hospital)
+  19:task:(Check if patient is registered in hospital) --> 21:task:(Register patient)
+  21:task:(Register patient) --> 22:task:(Pay fee)
+  22:task:(Pay fee) --> 23:task:(Book patient for doctor)
+  23:task:(Book patient for doctor) --> 24:task:(Examine the patient)
+  24:task:(Examine the patient) --> 25:exclusivegateway:{x}
+  25:exclusivegateway:{x} -->|Hospitalize| 26:task:(Hospitalize)
+  26:task:(Hospitalize) --> 33:exclusivegateway:{x}
+  25:exclusivegateway:{x} -->|Pharmacy| 27:task:(Send patient to pharmacy)
+  27:task:(Send patient to pharmacy) --> 28:task:(Visit pharmacy)
+  28:task:(Visit pharmacy) --> 29:task:(Order medicine)
+  29:task:(Order medicine) --> 30:task:(Pay medicine)
+  30:task:(Pay medicine) --> 31:task:(Receive medicine)
+  31:task:(Receive medicine) --> 33:exclusivegateway:{x}
+  25:exclusivegateway:{x} -->|Send Home| 32:task:(Send patient home)
+  32:task:(Send patient home) --> 33:exclusivegateway:{x}
+  33:exclusivegateway:{x} --> 34:endevent:(((endevent)))

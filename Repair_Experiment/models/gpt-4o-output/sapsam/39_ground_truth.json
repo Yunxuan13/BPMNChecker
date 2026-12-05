@@ -1,0 +1,37 @@
+{
+  "meta": {
+    "file": "/Users/xuan/Documents/thesis/llm-generated-mermaid-models/gpt-4o/sapsam/39_ground_truth.txt",
+    "timestamp": "2026-09-14T09:13:50.883863+02:00[Europe/Berlin]",
+    "nodeCount": 19,
+    "edgeCount": 22,
+    "errorCount": 0,
+    "warningCount": 1,
+    "totalIssues": 1
+  },
+  "issues": [
+    {
+      "errorId": "LBL-01",
+      "errorName": "Duplicate Activity Name",
+      "category": "Label Issues",
+      "severity": "warning",
+      "scope": "global",
+      "message": "Task label 'Secure Personnel Development Needs' is repeatedly used by tasks: ['1:task:(Secure Personnel Development Needs)', '17:task:(Secure Personnel Development Needs)'].",
+      "suggestion": "Rename the duplicated activities so that each activity label is unique if it is not in conflict with the process description.",
+      "involvedNodes": [
+        {
+          "key": "1:task:(Secure Personnel Development Needs)",
+          "label": "Secure Personnel Development Needs",
+          "type": "task",
+          "subprocess": null
+        },
+        {
+          "key": "17:task:(Secure Personnel Development Needs)",
+          "label": "Secure Personnel Development Needs",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": []
+    }
+  ]
+}

@@ -1,0 +1,318 @@
+{
+  "meta": {
+    "file": "/Users/xuan/Documents/thesis/llm-generated-mermaid-models/gpt-4o/sapsam/11_ground_truth.txt",
+    "timestamp": "2026-09-14T09:13:50.847386+02:00[Europe/Berlin]",
+    "nodeCount": 21,
+    "edgeCount": 24,
+    "errorCount": 3,
+    "warningCount": 4,
+    "totalIssues": 7
+  },
+  "issues": [
+    {
+      "errorId": "CON-03",
+      "errorName": "Missing Outgoing Sequence Flow",
+      "category": "Connectivity and Reachability",
+      "severity": "error",
+      "scope": "main",
+      "message": "Node '11:task:(Access Game Settings)' which is not an end event has no outgoing sequence flow.",
+      "suggestion": "Try to add an outgoing sequence flow from '11:task:(Access Game Settings)' to a following element. Keep the original meaning in process description.",
+      "involvedNodes": [
+        {
+          "key": "11:task:(Access Game Settings)",
+          "label": "Access Game Settings",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": []
+    },
+    {
+      "errorId": "GTW-03",
+      "errorName": "Mismatched Gateway Types",
+      "category": "General Gateway Issues",
+      "severity": "error",
+      "scope": "main",
+      "message": "Merge parallelgateway '13:parallelgateway:{AND}' joins split gateways: ['8:exclusivegateway:{x}'], that have different type.",
+      "suggestion": "The type of the splits ('8:exclusivegateway:{x}') merging at the join gateway '13:parallelgateway:{AND}' should keep the same as the join.Please keep, any split gateway is only merged at the paired, same-type, single join gateway.",
+      "involvedNodes": [
+        {
+          "key": "13:parallelgateway:{AND}",
+          "label": "AND",
+          "type": "parallelgateway",
+          "subprocess": null
+        },
+        {
+          "key": "8:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "8:exclusivegateway",
+          "target": "9:task",
+          "condition": "Continue Game"
+        },
+        {
+          "source": "9:task",
+          "target": "13:parallelgateway",
+          "condition": null
+        },
+        {
+          "source": "8:exclusivegateway",
+          "target": "10:task",
+          "condition": "Load Saved Game"
+        },
+        {
+          "source": "10:task",
+          "target": "13:parallelgateway",
+          "condition": null
+        },
+        {
+          "source": "8:exclusivegateway",
+          "target": "12:task",
+          "condition": "Start New Game"
+        },
+        {
+          "source": "12:task",
+          "target": "13:parallelgateway",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-04",
+      "errorName": "Gateway Nesting Violation",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Merge Node '13:parallelgateway:{AND}' joins only 3 branch(es) of split gateway '8:exclusivegateway:{x}', while the other branches could be merged with them afterward. There exist violated nesting issues.",
+      "suggestion": "Restructure the blocks that violated the single-enter single-exit. Join node '13:parallelgateway:{AND}' should not merge more than one split gateway. Also, it cannot merge only part of branches while the other branches do not stop at OTHER end event than current branches'. Involved split nodes are: ['8:exclusivegateway:{x}']. Try to close inner block before merging outer blocks. All branches that terminate at the same end event should converge at one and only one common merge node. Many splits merge at one join gateway is also not recommended, even if all branches are correctly merged.",
+      "involvedNodes": [
+        {
+          "key": "13:parallelgateway:{AND}",
+          "label": "AND",
+          "type": "parallelgateway",
+          "subprocess": null
+        },
+        {
+          "key": "8:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "8:exclusivegateway",
+          "target": "9:task",
+          "condition": "Continue Game"
+        },
+        {
+          "source": "9:task",
+          "target": "13:parallelgateway",
+          "condition": null
+        },
+        {
+          "source": "8:exclusivegateway",
+          "target": "10:task",
+          "condition": "Load Saved Game"
+        },
+        {
+          "source": "10:task",
+          "target": "13:parallelgateway",
+          "condition": null
+        },
+        {
+          "source": "8:exclusivegateway",
+          "target": "12:task",
+          "condition": "Start New Game"
+        },
+        {
+          "source": "12:task",
+          "target": "13:parallelgateway",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-05",
+      "errorName": "Gateway Used as Both Split and Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Gateway '8:exclusivegateway:{x}' is used as both split and join.",
+      "suggestion": "Gateway '8:exclusivegateway:{x}' played two roles (split and join). Try to add a split gateway after it and carry on the outgoing sequence flows of it. This current gateway keep the merging function, add a single sequence flow from current to the new generated split gateway.",
+      "involvedNodes": [
+        {
+          "key": "8:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "6:task",
+          "target": "8:exclusivegateway",
+          "condition": null
+        },
+        {
+          "source": "7:task",
+          "target": "8:exclusivegateway",
+          "condition": null
+        },
+        {
+          "source": "8:exclusivegateway",
+          "target": "9:task",
+          "condition": "Continue Game"
+        },
+        {
+          "source": "8:exclusivegateway",
+          "target": "10:task",
+          "condition": "Load Saved Game"
+        },
+        {
+          "source": "8:exclusivegateway",
+          "target": "12:task",
+          "condition": "Start New Game"
+        },
+        {
+          "source": "8:exclusivegateway",
+          "target": "11:task",
+          "condition": "Access Game Settings"
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-05",
+      "errorName": "Gateway Used as Both Split and Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Gateway '13:parallelgateway:{AND}' is used as both split and join.",
+      "suggestion": "Gateway '13:parallelgateway:{AND}' played two roles (split and join). Try to add a split gateway after it and carry on the outgoing sequence flows of it. This current gateway keep the merging function, add a single sequence flow from current to the new generated split gateway.",
+      "involvedNodes": [
+        {
+          "key": "13:parallelgateway:{AND}",
+          "label": "AND",
+          "type": "parallelgateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "9:task",
+          "target": "13:parallelgateway",
+          "condition": null
+        },
+        {
+          "source": "10:task",
+          "target": "13:parallelgateway",
+          "condition": null
+        },
+        {
+          "source": "12:task",
+          "target": "13:parallelgateway",
+          "condition": null
+        },
+        {
+          "source": "13:parallelgateway",
+          "target": "14:task",
+          "condition": null
+        },
+        {
+          "source": "13:parallelgateway",
+          "target": "15:task",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-06",
+      "errorName": "Redundant Gateway",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Gateway '3:exclusivegateway:{x}' has exactly one incoming and one outgoing flow and has no routing effect.",
+      "suggestion": "Remove gateway '3:exclusivegateway:{x}' and connect its incoming flow's source directly to its outgoing flow's target.",
+      "involvedNodes": [
+        {
+          "key": "3:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "2:task",
+          "target": "3:exclusivegateway",
+          "condition": null
+        },
+        {
+          "source": "3:exclusivegateway",
+          "target": "4:task",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "AND-01",
+      "errorName": "AND Join Deadlock Risk",
+      "category": "Parallel Gateway (AND) Issues",
+      "severity": "error",
+      "scope": "main",
+      "message": "Parallel join-gateway '13:parallelgateway:{AND}' has risk not to be activated due to ancestor-non-parallel-split node: ['8:exclusivegateway:{x}'].",
+      "suggestion": "There exist risk at the merge parallel gateway '13:parallelgateway:{AND}', split nodes: ['8:exclusivegateway:{x}'] lead to the issue, there exist possibility that merge gateway could not be activated because of the endless waiting for incoming sequence flows that will never arrive.",
+      "involvedNodes": [
+        {
+          "key": "13:parallelgateway:{AND}",
+          "label": "AND",
+          "type": "parallelgateway",
+          "subprocess": null
+        },
+        {
+          "key": "8:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "8:exclusivegateway",
+          "target": "9:task",
+          "condition": "Continue Game"
+        },
+        {
+          "source": "9:task",
+          "target": "13:parallelgateway",
+          "condition": null
+        },
+        {
+          "source": "8:exclusivegateway",
+          "target": "10:task",
+          "condition": "Load Saved Game"
+        },
+        {
+          "source": "10:task",
+          "target": "13:parallelgateway",
+          "condition": null
+        },
+        {
+          "source": "8:exclusivegateway",
+          "target": "12:task",
+          "condition": "Start New Game"
+        },
+        {
+          "source": "12:task",
+          "target": "13:parallelgateway",
+          "condition": null
+        }
+      ]
+    }
+  ]
+}

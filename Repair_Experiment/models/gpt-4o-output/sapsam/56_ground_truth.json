@@ -1,0 +1,66 @@
+{
+  "meta": {
+    "file": "/Users/xuan/Documents/thesis/llm-generated-mermaid-models/gpt-4o/sapsam/56_ground_truth.txt",
+    "timestamp": "2026-09-14T09:13:50.854116+02:00[Europe/Berlin]",
+    "nodeCount": 30,
+    "edgeCount": 30,
+    "errorCount": 0,
+    "warningCount": 2,
+    "totalIssues": 2
+  },
+  "issues": [
+    {
+      "errorId": "GTW-02",
+      "errorName": "Implicit Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Non-gateway node '17:task:(Process Customer Order)' has 2 incoming flows (implicit join).",
+      "suggestion": "Any non-gateway node shouldn't have more than one incoming sequence flows. Insert an appropriate gateway before '17:task:(Process Customer Order)' and move its multiple incoming flows through that gateway.",
+      "involvedNodes": [
+        {
+          "key": "17:task:(Process Customer Order)",
+          "label": "Process Customer Order",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "15:task",
+          "target": "17:task",
+          "condition": null
+        },
+        {
+          "source": "16:task",
+          "target": "17:task",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "LBL-01",
+      "errorName": "Duplicate Activity Name",
+      "category": "Label Issues",
+      "severity": "warning",
+      "scope": "global",
+      "message": "Task label 'Check Inventory' is repeatedly used by tasks: ['13:task:(Check Inventory)', '22:task:(Check Inventory)'].",
+      "suggestion": "Rename the duplicated activities so that each activity label is unique if it is not in conflict with the process description.",
+      "involvedNodes": [
+        {
+          "key": "13:task:(Check Inventory)",
+          "label": "Check Inventory",
+          "type": "task",
+          "subprocess": null
+        },
+        {
+          "key": "22:task:(Check Inventory)",
+          "label": "Check Inventory",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": []
+    }
+  ]
+}

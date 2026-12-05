@@ -1,0 +1,91 @@
+graph LR
+  0:startevent:((Start))
+  1:task:(Customer Perceives Service Degradation)
+  2:task:(Send Problem Parameters to Customer Service)
+  3:task:(Enter Problem Report into System T)
+  4:task:(Compare Report to SLA)
+  5:task:(Determine Counter Measures)
+  6:task:(Determine Customer Significance)
+  7:exclusivegateway:{x}
+  8:task:(Link to Extra Problem Fix Process)
+  9:task:(Re-prioritize Measures)
+  10:task:(Create Detailed Problem Report)
+  11:task:(Send Report to Service Management)
+  12:task:(Investigate Problem)
+  13:exclusivegateway:{x}
+  14:task:(Send Report to Resource Provisioning)
+  15:task:(Perform Analysis)
+  16:task:(Create Trouble Report)
+  17:task:(Check for Problems)
+  18:exclusivegateway:{x}
+  19:task:(Create Normal Execution Notification)
+  20:task:(Analyze Problem)
+  21:task:(Create Trouble Report)
+  22:task:(Send Status Report to Service Management)
+  23:task:(Prepare Final Status Report)
+  24:exclusivegateway:{x}
+  25:task:(Send Performance to Customer Service)
+  26:task:(Undertake Corrective Actions)
+  27:task:(Create Problem Resolution Report)
+  28:task:(Send Report to Customer Service)
+  29:task:(Create Request for Automatic Resource Restoration)
+  30:task:(Send Request to Resource Provisioning)
+  31:task:(Track Errors)
+  32:task:(Undertake Corrective Actions)
+  33:task:(Create Trouble-shooting Report)
+  34:task:(Send Report to Service Management)
+  35:task:(Create Customer Report)
+  36:task:(Report SLA Violation Rebate to Billing)
+  37:task:(Send Report to Customer)
+  38:endevent:(((End)))
+  39:exclusivegateway:{x}
+  40:parallelgateway:{AND}
+  41:parallelgateway:{AND}
+
+  0:startevent:((Start)) --> 1:task:(Customer Perceives Service Degradation)
+  1:task:(Customer Perceives Service Degradation) --> 2:task:(Send Problem Parameters to Customer Service)
+  2:task:(Send Problem Parameters to Customer Service) --> 3:task:(Enter Problem Report into System T)
+  3:task:(Enter Problem Report into System T) --> 4:task:(Compare Report to SLA)
+  4:task:(Compare Report to SLA) --> 5:task:(Determine Counter Measures)
+  5:task:(Determine Counter Measures) --> 6:task:(Determine Customer Significance)
+  6:task:(Determine Customer Significance) --> 7:exclusivegateway:{x}
+  7:exclusivegateway:{x} -->|Premium Customer| 8:task:(Link to Extra Problem Fix Process)
+  7:exclusivegateway:{x} -->|Significant Customer| 9:task:(Re-prioritize Measures)
+  7:exclusivegateway:{x} -->|Continue| 10:task:(Create Detailed Problem Report)
+  9:task:(Re-prioritize Measures) --> 10:task:(Create Detailed Problem Report)
+  10:task:(Create Detailed Problem Report) --> 11:task:(Send Report to Service Management)
+  11:task:(Send Report to Service Management) --> 12:task:(Investigate Problem)
+  12:task:(Investigate Problem) --> 13:exclusivegateway:{x}
+  13:exclusivegateway:{x} -->|Not Analyzable| 14:task:(Send Report to Resource Provisioning)
+  13:exclusivegateway:{x} -->|Analyzable| 15:task:(Perform Analysis)
+  15:task:(Perform Analysis) --> 16:task:(Create Trouble Report)
+  16:task:(Create Trouble Report) --> 22:task:(Send Status Report to Service Management)
+  14:task:(Send Report to Resource Provisioning) --> 17:task:(Check for Problems)
+  17:task:(Check for Problems) --> 18:exclusivegateway:{x}
+  18:exclusivegateway:{x} -->|No Problems| 19:task:(Create Normal Execution Notification)
+  18:exclusivegateway:{x} -->|Problems Detected| 20:task:(Analyze Problem)
+  20:task:(Analyze Problem) --> 21:task:(Create Trouble Report)
+  19:task:(Create Normal Execution Notification) --> 22:task:(Send Status Report to Service Management)
+  21:task:(Create Trouble Report) --> 22:task:(Send Status Report to Service Management)
+  22:task:(Send Status Report to Service Management) --> 23:task:(Prepare Final Status Report)
+  23:task:(Prepare Final Status Report) --> 24:exclusivegateway:{x}
+  24:exclusivegateway:{x} -->|No Problem Detected| 25:task:(Send Performance to Customer Service)
+  24:exclusivegateway:{x} -->|Minor Corrective Actions| 26:task:(Undertake Corrective Actions)
+  24:exclusivegateway:{x} -->|Automatic Resource Restoration| 29:task:(Create Request for Automatic Resource Restoration)
+  26:task:(Undertake Corrective Actions) --> 27:task:(Create Problem Resolution Report)
+  27:task:(Create Problem Resolution Report) --> 28:task:(Send Report to Customer Service)
+  29:task:(Create Request for Automatic Resource Restoration) --> 30:task:(Send Request to Resource Provisioning)
+  30:task:(Send Request to Resource Provisioning) --> 31:task:(Track Errors)
+  31:task:(Track Errors) --> 32:task:(Undertake Corrective Actions)
+  32:task:(Undertake Corrective Actions) --> 33:task:(Create Trouble-shooting Report)
+  33:task:(Create Trouble-shooting Report) --> 34:task:(Send Report to Service Management)
+  34:task:(Send Report to Service Management) --> 27:task:(Create Problem Resolution Report)
+  25:task:(Send Performance to Customer Service) --> 39:exclusivegateway:{x}
+  28:task:(Send Report to Customer Service) --> 39:exclusivegateway:{x}
+  39:exclusivegateway:{x} --> 40:parallelgateway:{AND}
+  40:parallelgateway:{AND} --> 35:task:(Create Customer Report)
+  40:parallelgateway:{AND} --> 36:task:(Report SLA Violation Rebate to Billing)
+  35:task:(Create Customer Report) --> 37:task:(Send Report to Customer)
+  36:task:(Report SLA Violation Rebate to Billing) --> 41:parallelgateway:{AND}
+  37:task:(Send Report to Customer) --> 41:parallelgateway:{AND}
+  41:parallelgateway:{AND} --> 38:endevent:(((End)))

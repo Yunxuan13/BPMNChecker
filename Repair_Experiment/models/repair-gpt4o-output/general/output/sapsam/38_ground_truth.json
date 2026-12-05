@@ -1,0 +1,215 @@
+{
+  "meta": {
+    "file": "/Users/xuan/Documents/thesis/Evaluation/Repair_Experiment/models/repair-gpt4o-output/general/sapsam/38_ground_truth.txt",
+    "timestamp": "2026-09-16T10:00:09.163660+02:00[Europe/Berlin]",
+    "nodeCount": 18,
+    "edgeCount": 21,
+    "errorCount": 0,
+    "warningCount": 6,
+    "totalIssues": 6
+  },
+  "issues": [
+    {
+      "errorId": "GTW-02",
+      "errorName": "Implicit Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Non-gateway node '8:task:(Inform Warehouse About Shipping)' has 3 incoming flows (implicit join).",
+      "suggestion": "Any non-gateway node shouldn't have more than one incoming sequence flows. Insert an appropriate gateway before '8:task:(Inform Warehouse About Shipping)' and move its multiple incoming flows through that gateway.",
+      "involvedNodes": [
+        {
+          "key": "8:task:(Inform Warehouse About Shipping)",
+          "label": "Inform Warehouse About Shipping",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "2:exclusivegateway",
+          "target": "8:task",
+          "condition": "No Credit Check Required"
+        },
+        {
+          "source": "4:exclusivegateway",
+          "target": "8:task",
+          "condition": "No Credit Check Needed"
+        },
+        {
+          "source": "7:exclusivegateway",
+          "target": "8:task",
+          "condition": "Creditworthy"
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-02",
+      "errorName": "Implicit Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Non-gateway node '10:endevent:(((endevent)))' has 2 incoming flows (implicit join).",
+      "suggestion": "Any non-gateway node shouldn't have more than one incoming sequence flows. Insert an appropriate gateway before '10:endevent:(((endevent)))' and move its multiple incoming flows through that gateway.",
+      "involvedNodes": [
+        {
+          "key": "10:endevent:(((endevent)))",
+          "label": "endevent",
+          "type": "endevent",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "9:task",
+          "target": "10:endevent",
+          "condition": null
+        },
+        {
+          "source": "17:exclusivegateway",
+          "target": "10:endevent",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-02",
+      "errorName": "Implicit Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Non-gateway node '11:task:(Check Item Availability in Stock)' has 2 incoming flows (implicit join).",
+      "suggestion": "Any non-gateway node shouldn't have more than one incoming sequence flows. Insert an appropriate gateway before '11:task:(Check Item Availability in Stock)' and move its multiple incoming flows through that gateway.",
+      "involvedNodes": [
+        {
+          "key": "11:task:(Check Item Availability in Stock)",
+          "label": "Check Item Availability in Stock",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "8:task",
+          "target": "11:task",
+          "condition": null
+        },
+        {
+          "source": "13:task",
+          "target": "11:task",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-04",
+      "errorName": "Gateway Nesting Violation",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Merge Node '8:task:(Inform Warehouse About Shipping)' joins 3 split gateways: ['2:exclusivegateway:{x}', '4:exclusivegateway:{x}', '7:exclusivegateway:{x}'], there exist violated nesting issues.",
+      "suggestion": "Restructure the blocks that violated the single-enter single-exit. Join node '8:task:(Inform Warehouse About Shipping)' should not merge more than one split gateway. Also, it cannot merge only part of branches while the other branches do not stop at OTHER end event than current branches'. Involved split nodes are: ['2:exclusivegateway:{x}', '4:exclusivegateway:{x}', '7:exclusivegateway:{x}']. Try to close inner block before merging outer blocks. All branches that terminate at the same end event should converge at one and only one common merge node. Many splits merge at one join gateway is also not recommended, even if all branches are correctly merged.",
+      "involvedNodes": [
+        {
+          "key": "8:task:(Inform Warehouse About Shipping)",
+          "label": "Inform Warehouse About Shipping",
+          "type": "task",
+          "subprocess": null
+        },
+        {
+          "key": "2:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        },
+        {
+          "key": "4:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        },
+        {
+          "key": "7:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "2:exclusivegateway",
+          "target": "8:task",
+          "condition": "No Credit Check Required"
+        },
+        {
+          "source": "4:exclusivegateway",
+          "target": "8:task",
+          "condition": "No Credit Check Needed"
+        },
+        {
+          "source": "7:exclusivegateway",
+          "target": "8:task",
+          "condition": "Creditworthy"
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-06",
+      "errorName": "Redundant Gateway",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Gateway '16:exclusivegateway:{x}' has exactly one incoming and one outgoing flow and has no routing effect.",
+      "suggestion": "Remove gateway '16:exclusivegateway:{x}' and connect its incoming flow's source directly to its outgoing flow's target.",
+      "involvedNodes": [
+        {
+          "key": "16:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "15:task",
+          "target": "16:exclusivegateway",
+          "condition": null
+        },
+        {
+          "source": "16:exclusivegateway",
+          "target": "17:exclusivegateway",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-06",
+      "errorName": "Redundant Gateway",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Gateway '17:exclusivegateway:{x}' has exactly one incoming and one outgoing flow and has no routing effect.",
+      "suggestion": "Remove gateway '17:exclusivegateway:{x}' and connect its incoming flow's source directly to its outgoing flow's target.",
+      "involvedNodes": [
+        {
+          "key": "17:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "16:exclusivegateway",
+          "target": "17:exclusivegateway",
+          "condition": null
+        },
+        {
+          "source": "17:exclusivegateway",
+          "target": "10:endevent",
+          "condition": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+graph LR
+  0:startevent:((startevent))
+  1:task:(Backup Database)
+  2:task:(Check Account Defaulter Table)
+  3:exclusivegateway:{x}
+  4:task:(Check CRM for New Returns - Initial)
+  5:exclusivegateway:{x}
+  6:task:(Register Defaulting Accounts)
+  7:task:(Produce Defaulting Accounts Table)
+  8:task:(Send to Account Management)
+  9:exclusivegateway:{x}
+  16:exclusivegateway:{x}
+  10:task:(Send Alert to Supervisor)
+  11:task:(Check CRM for New Returns - Post Report)
+  12:exclusivegateway:{x}
+  13:task:(Reconcile with Account Defaulters Table)
+  14:task:(Send Message to Supervisor)
+  17:exclusivegateway:{x}
+  15:endevent:(((endevent)))
+
+  0:startevent:((startevent)) --> 1:task:(Backup Database)
+  1:task:(Backup Database) --> 2:task:(Check Account Defaulter Table)
+  2:task:(Check Account Defaulter Table) --> 3:exclusivegateway:{x}
+  3:exclusivegateway:{x} --> |No New Records| 4:task:(Check CRM for New Returns - Initial)
+  3:exclusivegateway:{x} --> |New Records Found| 16:exclusivegateway:{x}
+  4:task:(Check CRM for New Returns - Initial) --> 5:exclusivegateway:{x}
+  5:exclusivegateway:{x} --> |New Returns Exist| 6:task:(Register Defaulting Accounts)
+  5:exclusivegateway:{x} --> |No New Returns| 9:exclusivegateway:{x}
+  6:task:(Register Defaulting Accounts) --> 7:task:(Produce Defaulting Accounts Table)
+  7:task:(Produce Defaulting Accounts Table) --> 8:task:(Send to Account Management)
+  8:task:(Send to Account Management) --> 9:exclusivegateway:{x}
+  9:exclusivegateway:{x} --> |Completed by 2:30 PM| 11:task:(Check CRM for New Returns - Post Report)
+  9:exclusivegateway:{x} --> |Not Completed by 2:30 PM| 10:task:(Send Alert to Supervisor)
+  10:task:(Send Alert to Supervisor) --> 11:task:(Check CRM for New Returns - Post Report)
+  11:task:(Check CRM for New Returns - Post Report) --> 12:exclusivegateway:{x}
+  12:exclusivegateway:{x} --> |New Returns Filed| 13:task:(Reconcile with Account Defaulters Table)
+  12:exclusivegateway:{x} --> |No New Returns| 17:exclusivegateway:{x}
+  13:task:(Reconcile with Account Defaulters Table) --> 14:task:(Send Message to Supervisor)
+  14:task:(Send Message to Supervisor) --> 17:exclusivegateway:{x}
+  16:exclusivegateway:{x} --> 11:task:(Check CRM for New Returns - Post Report)
+  17:exclusivegateway:{x} --> 15:endevent:(((endevent)))

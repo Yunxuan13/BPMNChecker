@@ -1,0 +1,39 @@
+graph LR
+  0:startevent:((Start))
+  1:task:(Prepare Summary)
+  2:parallelgateway:{AND}
+  3:task:(Comment on Blog Posts)
+  4:task:(Email Subscribers)
+  5:inclusivegateway:{O}
+  6:task:(Submit to Link Roundups)
+  7:task:(Reverse Engineer Competition)
+  8:parallelgateway:{AND}
+  9:task:(Repurpose Content)
+  10:task:(Post on Q&A Sites)
+  11:inclusivegateway:{O}
+  12:task:(Pay for Promotion)
+  13:task:(Perform Outreach)
+  14:endevent:(((End)))
+  15:parallelgateway:{AND}
+  16:inclusivegateway:{O}
+
+  0:startevent:((Start)) --> 1:task:(Prepare Summary)
+  1:task:(Prepare Summary) --> 2:parallelgateway:{AND}
+  2:parallelgateway:{AND} --> 3:task:(Comment on Blog Posts)
+  2:parallelgateway:{AND} --> 4:task:(Email Subscribers)
+  3:task:(Comment on Blog Posts) --> 5:inclusivegateway:{O}
+  5:inclusivegateway:{O} --> 6:task:(Submit to Link Roundups)
+  5:inclusivegateway:{O} --> 7:task:(Reverse Engineer Competition)
+  6:task:(Submit to Link Roundups) --> 8:parallelgateway:{AND}
+  8:parallelgateway:{AND} --> 9:task:(Repurpose Content)
+  8:parallelgateway:{AND} --> 10:task:(Post on Q&A Sites)
+  10:task:(Post on Q&A Sites) --> 11:inclusivegateway:{O}
+  11:inclusivegateway:{O} --> 12:task:(Pay for Promotion)
+  11:inclusivegateway:{O} --> 13:task:(Perform Outreach)
+  12:task:(Pay for Promotion) --> 15:parallelgateway:{AND}
+  13:task:(Perform Outreach) --> 15:parallelgateway:{AND}
+  4:task:(Email Subscribers) --> 15:parallelgateway:{AND}
+  7:task:(Reverse Engineer Competition) --> 15:parallelgateway:{AND}
+  9:task:(Repurpose Content) --> 15:parallelgateway:{AND}
+  15:parallelgateway:{AND} --> 16:inclusivegateway:{O}
+  16:inclusivegateway:{O} --> 14:endevent:(((End)))

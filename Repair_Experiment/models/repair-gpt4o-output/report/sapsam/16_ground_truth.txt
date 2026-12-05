@@ -1,0 +1,34 @@
+graph LR
+  0:startevent:((startevent))
+  1:task:(Activate Learning Progress)
+  2:task:(Click on Learning Progress)
+  3:exclusivegateway:{x}
+  4:task:(Set Progress Manually)
+  5:task:(Set Progress Automatically)
+  6:parallelgateway:{AND}
+  7:task:(Display Red Cross)
+  8:task:(Display Green Marking)
+  9:task:(Display Yellow Marking)
+  10:task:(Display Gray Marking)
+  11:endevent:(((endevent)))
+  12:exclusivegateway:{x}
+  13:parallelgateway:{AND}
+
+  0:startevent:((startevent)) --> 1:task:(Activate Learning Progress)
+  1:task:(Activate Learning Progress) --> 13:parallelgateway:{AND}
+  13:parallelgateway:{AND} --> 2:task:(Click on Learning Progress)
+  2:task:(Click on Learning Progress) --> 3:exclusivegateway:{x}
+  3:exclusivegateway:{x} --> |Manual| 4:task:(Set Progress Manually)
+  3:exclusivegateway:{x} --> |Automatic| 5:task:(Set Progress Automatically)
+  4:task:(Set Progress Manually) --> 6:parallelgateway:{AND}
+  5:task:(Set Progress Automatically) --> 6:parallelgateway:{AND}
+  6:parallelgateway:{AND} --> 12:exclusivegateway:{x}
+  13:parallelgateway:{AND} --> 12:exclusivegateway:{x}
+  12:exclusivegateway:{x} --> 7:task:(Display Red Cross)
+  12:exclusivegateway:{x} --> 8:task:(Display Green Marking)
+  12:exclusivegateway:{x} --> 9:task:(Display Yellow Marking)
+  12:exclusivegateway:{x} --> 10:task:(Display Gray Marking)
+  7:task:(Display Red Cross) --> 11:endevent:(((endevent)))
+  8:task:(Display Green Marking) --> 11:endevent:(((endevent)))
+  9:task:(Display Yellow Marking) --> 11:endevent:(((endevent)))
+  10:task:(Display Gray Marking) --> 11:endevent:(((endevent)))

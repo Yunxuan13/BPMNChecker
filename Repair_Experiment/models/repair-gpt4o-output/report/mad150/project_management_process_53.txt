@@ -1,0 +1,50 @@
+graph LR
+  0:startevent:((Start))
+  1:task:(Make Introduction)
+  2:parallelgateway:{AND}
+  3:task:(Get Approval)
+  4:task:(Identify Approval Status)
+  5:inclusivegateway:{O}
+  6:task:(Work Out Value)
+  7:task:(Record Basic Idea)
+  8:parallelgateway:{AND}
+  9:parallelgateway:{AND}
+  10:task:(Draw Up Project Plan)
+  11:task:(Set Budget)
+  12:task:(State Available Resources)
+  13:task:(Lay Out Timeline)
+  14:parallelgateway:{AND}
+  15:task:(Have Kickoff Meeting)
+  16:parallelgateway:{AND}
+  17:task:(Record KPIs)
+  18:task:(Keep Communication)
+  19:parallelgateway:{AND}
+  20:task:(Ensure Project Completion)
+  21:endevent:(((End)))
+
+  0:startevent:((Start)) --> 1:task:(Make Introduction)
+  1:task:(Make Introduction) --> 2:parallelgateway:{AND}
+  2:parallelgateway:{AND} --> 3:task:(Get Approval)
+  2:parallelgateway:{AND} --> 4:task:(Identify Approval Status)
+  3:task:(Get Approval) --> 5:inclusivegateway:{O}
+  5:inclusivegateway:{O} --> |if valuable|6:task:(Work Out Value)
+  5:inclusivegateway:{O} --> |if basic idea|7:task:(Record Basic Idea)
+  6:task:(Work Out Value) --> 8:parallelgateway:{AND}
+  7:task:(Record Basic Idea) --> 8:parallelgateway:{AND}
+  4:task:(Identify Approval Status) --> 8:parallelgateway:{AND}
+  8:parallelgateway:{AND} --> 9:parallelgateway:{AND}
+  9:parallelgateway:{AND} --> 10:task:(Draw Up Project Plan)
+  9:parallelgateway:{AND} --> 11:task:(Set Budget)
+  9:parallelgateway:{AND} --> 12:task:(State Available Resources)
+  11:task:(Set Budget) --> 13:task:(Lay Out Timeline)
+  13:task:(Lay Out Timeline) --> 14:parallelgateway:{AND}
+  10:task:(Draw Up Project Plan) --> 14:parallelgateway:{AND}
+  12:task:(State Available Resources) --> 14:parallelgateway:{AND}
+  14:parallelgateway:{AND} --> 15:task:(Have Kickoff Meeting)
+  15:task:(Have Kickoff Meeting) --> 16:parallelgateway:{AND}
+  16:parallelgateway:{AND} --> 17:task:(Record KPIs)
+  16:parallelgateway:{AND} --> 18:task:(Keep Communication)
+  17:task:(Record KPIs) --> 19:parallelgateway:{AND}
+  18:task:(Keep Communication) --> 19:parallelgateway:{AND}
+  19:parallelgateway:{AND} --> 20:task:(Ensure Project Completion)
+  20:task:(Ensure Project Completion) --> 21:endevent:(((End)))

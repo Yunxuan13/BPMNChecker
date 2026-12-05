@@ -1,0 +1,129 @@
+{
+  "meta": {
+    "file": "/Users/xuan/Documents/thesis/llm-generated-mermaid-models/gpt-4o/sapsam/47_ground_truth.txt",
+    "timestamp": "2026-09-14T09:13:50.889211+02:00[Europe/Berlin]",
+    "nodeCount": 21,
+    "edgeCount": 23,
+    "errorCount": 0,
+    "warningCount": 4,
+    "totalIssues": 4
+  },
+  "issues": [
+    {
+      "errorId": "GTW-02",
+      "errorName": "Implicit Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Non-gateway node '8:task:(Agree Framework Contracts)' has 2 incoming flows (implicit join).",
+      "suggestion": "Any non-gateway node shouldn't have more than one incoming sequence flows. Insert an appropriate gateway before '8:task:(Agree Framework Contracts)' and move its multiple incoming flows through that gateway.",
+      "involvedNodes": [
+        {
+          "key": "8:task:(Agree Framework Contracts)",
+          "label": "Agree Framework Contracts",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "6:task",
+          "target": "8:task",
+          "condition": null
+        },
+        {
+          "source": "7:task",
+          "target": "8:task",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-02",
+      "errorName": "Implicit Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Non-gateway node '13:task:(Place Order)' has 2 incoming flows (implicit join).",
+      "suggestion": "Any non-gateway node shouldn't have more than one incoming sequence flows. Insert an appropriate gateway before '13:task:(Place Order)' and move its multiple incoming flows through that gateway.",
+      "involvedNodes": [
+        {
+          "key": "13:task:(Place Order)",
+          "label": "Place Order",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "11:task",
+          "target": "13:task",
+          "condition": null
+        },
+        {
+          "source": "12:task",
+          "target": "13:task",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-02",
+      "errorName": "Implicit Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Non-gateway node '20:endevent:(((endevent)))' has 2 incoming flows (implicit join).",
+      "suggestion": "Any non-gateway node shouldn't have more than one incoming sequence flows. Insert an appropriate gateway before '20:endevent:(((endevent)))' and move its multiple incoming flows through that gateway.",
+      "involvedNodes": [
+        {
+          "key": "20:endevent:(((endevent)))",
+          "label": "endevent",
+          "type": "endevent",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "18:task",
+          "target": "20:endevent",
+          "condition": null
+        },
+        {
+          "source": "19:task",
+          "target": "20:endevent",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-06",
+      "errorName": "Redundant Gateway",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Gateway '5:exclusivegateway:{x}' has exactly one incoming and one outgoing flow and has no routing effect.",
+      "suggestion": "Remove gateway '5:exclusivegateway:{x}' and connect its incoming flow's source directly to its outgoing flow's target.",
+      "involvedNodes": [
+        {
+          "key": "5:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "3:exclusivegateway",
+          "target": "5:exclusivegateway",
+          "condition": "Not Executed"
+        },
+        {
+          "source": "5:exclusivegateway",
+          "target": "7:task",
+          "condition": null
+        }
+      ]
+    }
+  ]
+}

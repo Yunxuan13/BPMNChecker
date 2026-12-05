@@ -1,0 +1,52 @@
+{
+  "meta": {
+    "file": "/Users/xuan/Documents/thesis/llm-generated-mermaid-models/gpt-4o/mad150/purchase_order_workflow_81.txt",
+    "timestamp": "2026-09-14T09:13:50.747147+02:00[Europe/Berlin]",
+    "nodeCount": 16,
+    "edgeCount": 18,
+    "errorCount": 0,
+    "warningCount": 1,
+    "totalIssues": 1
+  },
+  "issues": [
+    {
+      "errorId": "GTW-05",
+      "errorName": "Gateway Used as Both Split and Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Gateway '5:parallelgateway:{AND}' is used as both split and join.",
+      "suggestion": "Gateway '5:parallelgateway:{AND}' played two roles (split and join). Try to add a split gateway after it and carry on the outgoing sequence flows of it. This current gateway keep the merging function, add a single sequence flow from current to the new generated split gateway.",
+      "involvedNodes": [
+        {
+          "key": "5:parallelgateway:{AND}",
+          "label": "AND",
+          "type": "parallelgateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "3:task",
+          "target": "5:parallelgateway",
+          "condition": null
+        },
+        {
+          "source": "4:task",
+          "target": "5:parallelgateway",
+          "condition": null
+        },
+        {
+          "source": "5:parallelgateway",
+          "target": "6:task",
+          "condition": null
+        },
+        {
+          "source": "5:parallelgateway",
+          "target": "7:task",
+          "condition": null
+        }
+      ]
+    }
+  ]
+}

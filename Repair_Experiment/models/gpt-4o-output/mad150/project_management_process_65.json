@@ -1,0 +1,78 @@
+{
+  "meta": {
+    "file": "/Users/xuan/Documents/thesis/llm-generated-mermaid-models/gpt-4o/mad150/project_management_process_65.txt",
+    "timestamp": "2026-09-14T09:13:50.734796+02:00[Europe/Berlin]",
+    "nodeCount": 15,
+    "edgeCount": 15,
+    "errorCount": 2,
+    "warningCount": 1,
+    "totalIssues": 3
+  },
+  "issues": [
+    {
+      "errorId": "CON-03",
+      "errorName": "Missing Outgoing Sequence Flow",
+      "category": "Connectivity and Reachability",
+      "severity": "error",
+      "scope": "main",
+      "message": "Node '3:task:(Identify Approval Status)' which is not an end event has no outgoing sequence flow.",
+      "suggestion": "Try to add an outgoing sequence flow from '3:task:(Identify Approval Status)' to a following element. Keep the original meaning in process description.",
+      "involvedNodes": [
+        {
+          "key": "3:task:(Identify Approval Status)",
+          "label": "Identify Approval Status",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": []
+    },
+    {
+      "errorId": "CON-03",
+      "errorName": "Missing Outgoing Sequence Flow",
+      "category": "Connectivity and Reachability",
+      "severity": "error",
+      "scope": "main",
+      "message": "Node '5:task:(Record Basic Idea)' which is not an end event has no outgoing sequence flow.",
+      "suggestion": "Try to add an outgoing sequence flow from '5:task:(Record Basic Idea)' to a following element. Keep the original meaning in process description.",
+      "involvedNodes": [
+        {
+          "key": "5:task:(Record Basic Idea)",
+          "label": "Record Basic Idea",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": []
+    },
+    {
+      "errorId": "GTW-02",
+      "errorName": "Implicit Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Non-gateway node '14:endevent:(((endevent)))' has 2 incoming flows (implicit join).",
+      "suggestion": "Any non-gateway node shouldn't have more than one incoming sequence flows. Insert an appropriate gateway before '14:endevent:(((endevent)))' and move its multiple incoming flows through that gateway.",
+      "involvedNodes": [
+        {
+          "key": "14:endevent:(((endevent)))",
+          "label": "endevent",
+          "type": "endevent",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "13:task",
+          "target": "14:endevent",
+          "condition": null
+        },
+        {
+          "source": "12:task",
+          "target": "14:endevent",
+          "condition": null
+        }
+      ]
+    }
+  ]
+}

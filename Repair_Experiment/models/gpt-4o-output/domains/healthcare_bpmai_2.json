@@ -1,0 +1,318 @@
+{
+  "meta": {
+    "file": "/Users/xuan/Documents/thesis/llm-generated-mermaid-models/gpt-4o/domains/healthcare_bpmai_2.txt",
+    "timestamp": "2026-09-14T09:13:50.628494+02:00[Europe/Berlin]",
+    "nodeCount": 34,
+    "edgeCount": 39,
+    "errorCount": 0,
+    "warningCount": 11,
+    "totalIssues": 11
+  },
+  "issues": [
+    {
+      "errorId": "GTW-02",
+      "errorName": "Implicit Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Non-gateway node '33:endevent:(((endevent)))' has 7 incoming flows (implicit join).",
+      "suggestion": "Any non-gateway node shouldn't have more than one incoming sequence flows. Insert an appropriate gateway before '33:endevent:(((endevent)))' and move its multiple incoming flows through that gateway.",
+      "involvedNodes": [
+        {
+          "key": "33:endevent:(((endevent)))",
+          "label": "endevent",
+          "type": "endevent",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "8:task",
+          "target": "33:endevent",
+          "condition": null
+        },
+        {
+          "source": "12:task",
+          "target": "33:endevent",
+          "condition": null
+        },
+        {
+          "source": "17:task",
+          "target": "33:endevent",
+          "condition": null
+        },
+        {
+          "source": "18:task",
+          "target": "33:endevent",
+          "condition": null
+        },
+        {
+          "source": "26:task",
+          "target": "33:endevent",
+          "condition": null
+        },
+        {
+          "source": "31:task",
+          "target": "33:endevent",
+          "condition": null
+        },
+        {
+          "source": "32:task",
+          "target": "33:endevent",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-06",
+      "errorName": "Redundant Gateway",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Gateway '20:exclusivegateway:{x}' has exactly one incoming and one outgoing flow and has no routing effect.",
+      "suggestion": "Remove gateway '20:exclusivegateway:{x}' and connect its incoming flow's source directly to its outgoing flow's target.",
+      "involvedNodes": [
+        {
+          "key": "20:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "19:task",
+          "target": "20:exclusivegateway",
+          "condition": null
+        },
+        {
+          "source": "20:exclusivegateway",
+          "target": "21:task",
+          "condition": "Register"
+        }
+      ]
+    },
+    {
+      "errorId": "LBL-01",
+      "errorName": "Duplicate Activity Name",
+      "category": "Label Issues",
+      "severity": "warning",
+      "scope": "global",
+      "message": "Task label 'Send patient home' is repeatedly used by tasks: ['8:task:(Send patient home)', '18:task:(Send patient home)', '32:task:(Send patient home)'].",
+      "suggestion": "Rename the duplicated activities so that each activity label is unique if it is not in conflict with the process description.",
+      "involvedNodes": [
+        {
+          "key": "8:task:(Send patient home)",
+          "label": "Send patient home",
+          "type": "task",
+          "subprocess": null
+        },
+        {
+          "key": "18:task:(Send patient home)",
+          "label": "Send patient home",
+          "type": "task",
+          "subprocess": null
+        },
+        {
+          "key": "32:task:(Send patient home)",
+          "label": "Send patient home",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": []
+    },
+    {
+      "errorId": "LBL-01",
+      "errorName": "Duplicate Activity Name",
+      "category": "Label Issues",
+      "severity": "warning",
+      "scope": "global",
+      "message": "Task label 'Examine the patient' is repeatedly used by tasks: ['9:task:(Examine the patient)', '24:task:(Examine the patient)'].",
+      "suggestion": "Rename the duplicated activities so that each activity label is unique if it is not in conflict with the process description.",
+      "involvedNodes": [
+        {
+          "key": "9:task:(Examine the patient)",
+          "label": "Examine the patient",
+          "type": "task",
+          "subprocess": null
+        },
+        {
+          "key": "24:task:(Examine the patient)",
+          "label": "Examine the patient",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": []
+    },
+    {
+      "errorId": "LBL-01",
+      "errorName": "Duplicate Activity Name",
+      "category": "Label Issues",
+      "severity": "warning",
+      "scope": "global",
+      "message": "Task label 'Hospitalize' is repeatedly used by tasks: ['11:task:(Hospitalize)', '26:task:(Hospitalize)'].",
+      "suggestion": "Rename the duplicated activities so that each activity label is unique if it is not in conflict with the process description.",
+      "involvedNodes": [
+        {
+          "key": "11:task:(Hospitalize)",
+          "label": "Hospitalize",
+          "type": "task",
+          "subprocess": null
+        },
+        {
+          "key": "26:task:(Hospitalize)",
+          "label": "Hospitalize",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": []
+    },
+    {
+      "errorId": "LBL-01",
+      "errorName": "Duplicate Activity Name",
+      "category": "Label Issues",
+      "severity": "warning",
+      "scope": "global",
+      "message": "Task label 'Book patient for doctor' is repeatedly used by tasks: ['12:task:(Book patient for doctor)', '23:task:(Book patient for doctor)'].",
+      "suggestion": "Rename the duplicated activities so that each activity label is unique if it is not in conflict with the process description.",
+      "involvedNodes": [
+        {
+          "key": "12:task:(Book patient for doctor)",
+          "label": "Book patient for doctor",
+          "type": "task",
+          "subprocess": null
+        },
+        {
+          "key": "23:task:(Book patient for doctor)",
+          "label": "Book patient for doctor",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": []
+    },
+    {
+      "errorId": "LBL-01",
+      "errorName": "Duplicate Activity Name",
+      "category": "Label Issues",
+      "severity": "warning",
+      "scope": "global",
+      "message": "Task label 'Send patient to pharmacy' is repeatedly used by tasks: ['13:task:(Send patient to pharmacy)', '27:task:(Send patient to pharmacy)'].",
+      "suggestion": "Rename the duplicated activities so that each activity label is unique if it is not in conflict with the process description.",
+      "involvedNodes": [
+        {
+          "key": "13:task:(Send patient to pharmacy)",
+          "label": "Send patient to pharmacy",
+          "type": "task",
+          "subprocess": null
+        },
+        {
+          "key": "27:task:(Send patient to pharmacy)",
+          "label": "Send patient to pharmacy",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": []
+    },
+    {
+      "errorId": "LBL-01",
+      "errorName": "Duplicate Activity Name",
+      "category": "Label Issues",
+      "severity": "warning",
+      "scope": "global",
+      "message": "Task label 'Visit pharmacy' is repeatedly used by tasks: ['14:task:(Visit pharmacy)', '28:task:(Visit pharmacy)'].",
+      "suggestion": "Rename the duplicated activities so that each activity label is unique if it is not in conflict with the process description.",
+      "involvedNodes": [
+        {
+          "key": "14:task:(Visit pharmacy)",
+          "label": "Visit pharmacy",
+          "type": "task",
+          "subprocess": null
+        },
+        {
+          "key": "28:task:(Visit pharmacy)",
+          "label": "Visit pharmacy",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": []
+    },
+    {
+      "errorId": "LBL-01",
+      "errorName": "Duplicate Activity Name",
+      "category": "Label Issues",
+      "severity": "warning",
+      "scope": "global",
+      "message": "Task label 'Order medicine' is repeatedly used by tasks: ['15:task:(Order medicine)', '29:task:(Order medicine)'].",
+      "suggestion": "Rename the duplicated activities so that each activity label is unique if it is not in conflict with the process description.",
+      "involvedNodes": [
+        {
+          "key": "15:task:(Order medicine)",
+          "label": "Order medicine",
+          "type": "task",
+          "subprocess": null
+        },
+        {
+          "key": "29:task:(Order medicine)",
+          "label": "Order medicine",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": []
+    },
+    {
+      "errorId": "LBL-01",
+      "errorName": "Duplicate Activity Name",
+      "category": "Label Issues",
+      "severity": "warning",
+      "scope": "global",
+      "message": "Task label 'Pay medicine' is repeatedly used by tasks: ['16:task:(Pay medicine)', '30:task:(Pay medicine)'].",
+      "suggestion": "Rename the duplicated activities so that each activity label is unique if it is not in conflict with the process description.",
+      "involvedNodes": [
+        {
+          "key": "16:task:(Pay medicine)",
+          "label": "Pay medicine",
+          "type": "task",
+          "subprocess": null
+        },
+        {
+          "key": "30:task:(Pay medicine)",
+          "label": "Pay medicine",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": []
+    },
+    {
+      "errorId": "LBL-01",
+      "errorName": "Duplicate Activity Name",
+      "category": "Label Issues",
+      "severity": "warning",
+      "scope": "global",
+      "message": "Task label 'Receive medicine' is repeatedly used by tasks: ['17:task:(Receive medicine)', '31:task:(Receive medicine)'].",
+      "suggestion": "Rename the duplicated activities so that each activity label is unique if it is not in conflict with the process description.",
+      "involvedNodes": [
+        {
+          "key": "17:task:(Receive medicine)",
+          "label": "Receive medicine",
+          "type": "task",
+          "subprocess": null
+        },
+        {
+          "key": "31:task:(Receive medicine)",
+          "label": "Receive medicine",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": []
+    }
+  ]
+}

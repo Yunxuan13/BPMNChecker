@@ -1,0 +1,634 @@
+{
+  "meta": {
+    "file": "/Users/xuan/Documents/thesis/llm-generated-mermaid-models/gpt-4o/domains/logistics_ferreira_4.txt",
+    "timestamp": "2026-09-14T09:13:50.577777+02:00[Europe/Berlin]",
+    "nodeCount": 27,
+    "edgeCount": 34,
+    "errorCount": 6,
+    "warningCount": 4,
+    "totalIssues": 10
+  },
+  "issues": [
+    {
+      "errorId": "GTW-02",
+      "errorName": "Implicit Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Non-gateway node '25:task:(Send generated messages)' has 4 incoming flows (implicit join).",
+      "suggestion": "Any non-gateway node shouldn't have more than one incoming sequence flows. Insert an appropriate gateway before '25:task:(Send generated messages)' and move its multiple incoming flows through that gateway.",
+      "involvedNodes": [
+        {
+          "key": "25:task:(Send generated messages)",
+          "label": "Send generated messages",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "3:task",
+          "target": "25:task",
+          "condition": null
+        },
+        {
+          "source": "9:parallelgateway",
+          "target": "25:task",
+          "condition": null
+        },
+        {
+          "source": "16:parallelgateway",
+          "target": "25:task",
+          "condition": null
+        },
+        {
+          "source": "24:parallelgateway",
+          "target": "25:task",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-03",
+      "errorName": "Mismatched Gateway Types",
+      "category": "General Gateway Issues",
+      "severity": "error",
+      "scope": "main",
+      "message": "Merge parallelgateway '9:parallelgateway:{AND}' joins split gateways: ['7:exclusivegateway:{x}'], that have different type.",
+      "suggestion": "The type of the splits ('7:exclusivegateway:{x}') merging at the join gateway '9:parallelgateway:{AND}' should keep the same as the join.Please keep, any split gateway is only merged at the paired, same-type, single join gateway.",
+      "involvedNodes": [
+        {
+          "key": "9:parallelgateway:{AND}",
+          "label": "AND",
+          "type": "parallelgateway",
+          "subprocess": null
+        },
+        {
+          "key": "7:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "7:exclusivegateway",
+          "target": "9:parallelgateway",
+          "condition": "Branch 1"
+        },
+        {
+          "source": "7:exclusivegateway",
+          "target": "8:task",
+          "condition": "Branch 2"
+        },
+        {
+          "source": "8:task",
+          "target": "9:parallelgateway",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-03",
+      "errorName": "Mismatched Gateway Types",
+      "category": "General Gateway Issues",
+      "severity": "error",
+      "scope": "main",
+      "message": "Merge parallelgateway '16:parallelgateway:{AND}' joins split gateways: ['14:exclusivegateway:{x}', '12:exclusivegateway:{x}'], that have different type.",
+      "suggestion": "The type of the splits ('14:exclusivegateway:{x}', '12:exclusivegateway:{x}') merging at the join gateway '16:parallelgateway:{AND}' should keep the same as the join.Please keep, any split gateway is only merged at the paired, same-type, single join gateway.",
+      "involvedNodes": [
+        {
+          "key": "16:parallelgateway:{AND}",
+          "label": "AND",
+          "type": "parallelgateway",
+          "subprocess": null
+        },
+        {
+          "key": "14:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        },
+        {
+          "key": "12:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "14:exclusivegateway",
+          "target": "16:parallelgateway",
+          "condition": "Branch 1"
+        },
+        {
+          "source": "14:exclusivegateway",
+          "target": "15:task",
+          "condition": "Branch 2"
+        },
+        {
+          "source": "15:task",
+          "target": "16:parallelgateway",
+          "condition": null
+        },
+        {
+          "source": "12:exclusivegateway",
+          "target": "16:parallelgateway",
+          "condition": "Branch 2"
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-03",
+      "errorName": "Mismatched Gateway Types",
+      "category": "General Gateway Issues",
+      "severity": "error",
+      "scope": "main",
+      "message": "Merge parallelgateway '24:parallelgateway:{AND}' joins split gateways: ['21:exclusivegateway:{x}', '19:exclusivegateway:{x}'], that have different type.",
+      "suggestion": "The type of the splits ('21:exclusivegateway:{x}', '19:exclusivegateway:{x}') merging at the join gateway '24:parallelgateway:{AND}' should keep the same as the join.Please keep, any split gateway is only merged at the paired, same-type, single join gateway.",
+      "involvedNodes": [
+        {
+          "key": "24:parallelgateway:{AND}",
+          "label": "AND",
+          "type": "parallelgateway",
+          "subprocess": null
+        },
+        {
+          "key": "21:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        },
+        {
+          "key": "19:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "21:exclusivegateway",
+          "target": "22:task",
+          "condition": "Branch 1"
+        },
+        {
+          "source": "22:task",
+          "target": "24:parallelgateway",
+          "condition": null
+        },
+        {
+          "source": "21:exclusivegateway",
+          "target": "23:task",
+          "condition": "Branch 2"
+        },
+        {
+          "source": "23:task",
+          "target": "24:parallelgateway",
+          "condition": null
+        },
+        {
+          "source": "19:exclusivegateway",
+          "target": "24:parallelgateway",
+          "condition": "Branch 2"
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-04",
+      "errorName": "Gateway Nesting Violation",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Merge Node '16:parallelgateway:{AND}' joins 2 split gateways: ['14:exclusivegateway:{x}', '12:exclusivegateway:{x}'], there exist violated nesting issues.",
+      "suggestion": "Restructure the blocks that violated the single-enter single-exit. Join node '16:parallelgateway:{AND}' should not merge more than one split gateway. Also, it cannot merge only part of branches while the other branches do not stop at OTHER end event than current branches'. Involved split nodes are: ['14:exclusivegateway:{x}', '12:exclusivegateway:{x}']. Try to close inner block before merging outer blocks. All branches that terminate at the same end event should converge at one and only one common merge node. Many splits merge at one join gateway is also not recommended, even if all branches are correctly merged.",
+      "involvedNodes": [
+        {
+          "key": "16:parallelgateway:{AND}",
+          "label": "AND",
+          "type": "parallelgateway",
+          "subprocess": null
+        },
+        {
+          "key": "14:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        },
+        {
+          "key": "12:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "14:exclusivegateway",
+          "target": "16:parallelgateway",
+          "condition": "Branch 1"
+        },
+        {
+          "source": "14:exclusivegateway",
+          "target": "15:task",
+          "condition": "Branch 2"
+        },
+        {
+          "source": "15:task",
+          "target": "16:parallelgateway",
+          "condition": null
+        },
+        {
+          "source": "12:exclusivegateway",
+          "target": "16:parallelgateway",
+          "condition": "Branch 2"
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-04",
+      "errorName": "Gateway Nesting Violation",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Merge Node '24:parallelgateway:{AND}' joins 2 split gateways: ['21:exclusivegateway:{x}', '19:exclusivegateway:{x}'], there exist violated nesting issues.",
+      "suggestion": "Restructure the blocks that violated the single-enter single-exit. Join node '24:parallelgateway:{AND}' should not merge more than one split gateway. Also, it cannot merge only part of branches while the other branches do not stop at OTHER end event than current branches'. Involved split nodes are: ['21:exclusivegateway:{x}', '19:exclusivegateway:{x}']. Try to close inner block before merging outer blocks. All branches that terminate at the same end event should converge at one and only one common merge node. Many splits merge at one join gateway is also not recommended, even if all branches are correctly merged.",
+      "involvedNodes": [
+        {
+          "key": "24:parallelgateway:{AND}",
+          "label": "AND",
+          "type": "parallelgateway",
+          "subprocess": null
+        },
+        {
+          "key": "21:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        },
+        {
+          "key": "19:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "21:exclusivegateway",
+          "target": "22:task",
+          "condition": "Branch 1"
+        },
+        {
+          "source": "22:task",
+          "target": "24:parallelgateway",
+          "condition": null
+        },
+        {
+          "source": "21:exclusivegateway",
+          "target": "23:task",
+          "condition": "Branch 2"
+        },
+        {
+          "source": "23:task",
+          "target": "24:parallelgateway",
+          "condition": null
+        },
+        {
+          "source": "19:exclusivegateway",
+          "target": "24:parallelgateway",
+          "condition": "Branch 2"
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-04",
+      "errorName": "Gateway Nesting Violation",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Merge Node '25:task:(Send generated messages)' joins 2 split gateways: ['2:exclusivegateway:{x}', '4:parallelgateway:{AND}'], there exist violated nesting issues.",
+      "suggestion": "Restructure the blocks that violated the single-enter single-exit. Join node '25:task:(Send generated messages)' should not merge more than one split gateway. Also, it cannot merge only part of branches while the other branches do not stop at OTHER end event than current branches'. Involved split nodes are: ['2:exclusivegateway:{x}', '4:parallelgateway:{AND}']. Try to close inner block before merging outer blocks. All branches that terminate at the same end event should converge at one and only one common merge node. Many splits merge at one join gateway is also not recommended, even if all branches are correctly merged.",
+      "involvedNodes": [
+        {
+          "key": "25:task:(Send generated messages)",
+          "label": "Send generated messages",
+          "type": "task",
+          "subprocess": null
+        },
+        {
+          "key": "2:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        },
+        {
+          "key": "4:parallelgateway:{AND}",
+          "label": "AND",
+          "type": "parallelgateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "2:exclusivegateway",
+          "target": "3:task",
+          "condition": "Branch 1"
+        },
+        {
+          "source": "3:task",
+          "target": "25:task",
+          "condition": null
+        },
+        {
+          "source": "4:parallelgateway",
+          "target": "5:task",
+          "condition": null
+        },
+        {
+          "source": "5:task",
+          "target": "6:task",
+          "condition": null
+        },
+        {
+          "source": "6:task",
+          "target": "7:exclusivegateway",
+          "condition": null
+        },
+        {
+          "source": "7:exclusivegateway",
+          "target": "9:parallelgateway",
+          "condition": "Branch 1"
+        },
+        {
+          "source": "7:exclusivegateway",
+          "target": "8:task",
+          "condition": "Branch 2"
+        },
+        {
+          "source": "8:task",
+          "target": "9:parallelgateway",
+          "condition": null
+        },
+        {
+          "source": "9:parallelgateway",
+          "target": "25:task",
+          "condition": null
+        },
+        {
+          "source": "4:parallelgateway",
+          "target": "10:task",
+          "condition": null
+        },
+        {
+          "source": "10:task",
+          "target": "11:task",
+          "condition": null
+        },
+        {
+          "source": "11:task",
+          "target": "12:exclusivegateway",
+          "condition": null
+        },
+        {
+          "source": "12:exclusivegateway",
+          "target": "16:parallelgateway",
+          "condition": "Branch 2"
+        },
+        {
+          "source": "12:exclusivegateway",
+          "target": "13:task",
+          "condition": "Branch 1"
+        },
+        {
+          "source": "13:task",
+          "target": "14:exclusivegateway",
+          "condition": null
+        },
+        {
+          "source": "14:exclusivegateway",
+          "target": "16:parallelgateway",
+          "condition": "Branch 1"
+        },
+        {
+          "source": "14:exclusivegateway",
+          "target": "15:task",
+          "condition": "Branch 2"
+        },
+        {
+          "source": "15:task",
+          "target": "16:parallelgateway",
+          "condition": null
+        },
+        {
+          "source": "16:parallelgateway",
+          "target": "25:task",
+          "condition": null
+        },
+        {
+          "source": "4:parallelgateway",
+          "target": "17:task",
+          "condition": null
+        },
+        {
+          "source": "17:task",
+          "target": "18:task",
+          "condition": null
+        },
+        {
+          "source": "18:task",
+          "target": "19:exclusivegateway",
+          "condition": null
+        },
+        {
+          "source": "19:exclusivegateway",
+          "target": "24:parallelgateway",
+          "condition": "Branch 2"
+        },
+        {
+          "source": "19:exclusivegateway",
+          "target": "20:task",
+          "condition": "Branch 1"
+        },
+        {
+          "source": "20:task",
+          "target": "21:exclusivegateway",
+          "condition": null
+        },
+        {
+          "source": "21:exclusivegateway",
+          "target": "22:task",
+          "condition": "Branch 1"
+        },
+        {
+          "source": "22:task",
+          "target": "24:parallelgateway",
+          "condition": null
+        },
+        {
+          "source": "21:exclusivegateway",
+          "target": "23:task",
+          "condition": "Branch 2"
+        },
+        {
+          "source": "23:task",
+          "target": "24:parallelgateway",
+          "condition": null
+        },
+        {
+          "source": "24:parallelgateway",
+          "target": "25:task",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "AND-01",
+      "errorName": "AND Join Deadlock Risk",
+      "category": "Parallel Gateway (AND) Issues",
+      "severity": "error",
+      "scope": "main",
+      "message": "Parallel join-gateway '9:parallelgateway:{AND}' has risk not to be activated due to ancestor-non-parallel-split node: ['7:exclusivegateway:{x}'].",
+      "suggestion": "There exist risk at the merge parallel gateway '9:parallelgateway:{AND}', split nodes: ['7:exclusivegateway:{x}'] lead to the issue, there exist possibility that merge gateway could not be activated because of the endless waiting for incoming sequence flows that will never arrive.",
+      "involvedNodes": [
+        {
+          "key": "9:parallelgateway:{AND}",
+          "label": "AND",
+          "type": "parallelgateway",
+          "subprocess": null
+        },
+        {
+          "key": "7:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "7:exclusivegateway",
+          "target": "9:parallelgateway",
+          "condition": "Branch 1"
+        },
+        {
+          "source": "7:exclusivegateway",
+          "target": "8:task",
+          "condition": "Branch 2"
+        },
+        {
+          "source": "8:task",
+          "target": "9:parallelgateway",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "AND-01",
+      "errorName": "AND Join Deadlock Risk",
+      "category": "Parallel Gateway (AND) Issues",
+      "severity": "error",
+      "scope": "main",
+      "message": "Parallel join-gateway '16:parallelgateway:{AND}' has risk not to be activated due to ancestor-non-parallel-split node: ['12:exclusivegateway:{x}', '14:exclusivegateway:{x}'].",
+      "suggestion": "There exist risk at the merge parallel gateway '16:parallelgateway:{AND}', split nodes: ['12:exclusivegateway:{x}', '14:exclusivegateway:{x}'] lead to the issue, there exist possibility that merge gateway could not be activated because of the endless waiting for incoming sequence flows that will never arrive.",
+      "involvedNodes": [
+        {
+          "key": "16:parallelgateway:{AND}",
+          "label": "AND",
+          "type": "parallelgateway",
+          "subprocess": null
+        },
+        {
+          "key": "12:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        },
+        {
+          "key": "14:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "14:exclusivegateway",
+          "target": "16:parallelgateway",
+          "condition": "Branch 1"
+        },
+        {
+          "source": "14:exclusivegateway",
+          "target": "15:task",
+          "condition": "Branch 2"
+        },
+        {
+          "source": "15:task",
+          "target": "16:parallelgateway",
+          "condition": null
+        },
+        {
+          "source": "12:exclusivegateway",
+          "target": "16:parallelgateway",
+          "condition": "Branch 2"
+        }
+      ]
+    },
+    {
+      "errorId": "AND-01",
+      "errorName": "AND Join Deadlock Risk",
+      "category": "Parallel Gateway (AND) Issues",
+      "severity": "error",
+      "scope": "main",
+      "message": "Parallel join-gateway '24:parallelgateway:{AND}' has risk not to be activated due to ancestor-non-parallel-split node: ['19:exclusivegateway:{x}', '21:exclusivegateway:{x}'].",
+      "suggestion": "There exist risk at the merge parallel gateway '24:parallelgateway:{AND}', split nodes: ['19:exclusivegateway:{x}', '21:exclusivegateway:{x}'] lead to the issue, there exist possibility that merge gateway could not be activated because of the endless waiting for incoming sequence flows that will never arrive.",
+      "involvedNodes": [
+        {
+          "key": "24:parallelgateway:{AND}",
+          "label": "AND",
+          "type": "parallelgateway",
+          "subprocess": null
+        },
+        {
+          "key": "19:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        },
+        {
+          "key": "21:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "21:exclusivegateway",
+          "target": "22:task",
+          "condition": "Branch 1"
+        },
+        {
+          "source": "22:task",
+          "target": "24:parallelgateway",
+          "condition": null
+        },
+        {
+          "source": "21:exclusivegateway",
+          "target": "23:task",
+          "condition": "Branch 2"
+        },
+        {
+          "source": "23:task",
+          "target": "24:parallelgateway",
+          "condition": null
+        },
+        {
+          "source": "19:exclusivegateway",
+          "target": "24:parallelgateway",
+          "condition": "Branch 2"
+        }
+      ]
+    }
+  ]
+}

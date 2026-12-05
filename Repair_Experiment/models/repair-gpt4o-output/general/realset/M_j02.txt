@@ -1,0 +1,42 @@
+graph LR
+  0:startevent:((startevent))
+  1:task:(Receive Specifications)
+  2:task:(Select Bar Type)
+  3:exclusivegateway:{x}
+  4:task:(Manufacture Vodka Bar)
+  5:task:(Manufacture Whiskey Bar)
+  6:task:(Select Seat Configuration)
+  7:task:(Select Seat Color)
+  8:task:(Select Toilet Water Amount)
+  9:parallelgateway:{AND}
+  10:task:(Assemble Interior)
+  11:task:(Conduct Test Flight)
+  12:task:(Create Test Protocol)
+  13:task:(Send Test Protocol to Customer)
+  14:task:(Deliver Plane to Customer)
+  15:task:(Customer Confirmation)
+  16:endevent:(((endevent)))
+  17:exclusivegateway:{x}
+  18:parallelgateway:{AND}
+
+  0:startevent:((startevent)) --> 1:task:(Receive Specifications)
+  1:task:(Receive Specifications) --> 2:task:(Select Bar Type)
+  2:task:(Select Bar Type) --> 3:exclusivegateway:{x}
+  3:exclusivegateway:{x} -->|Vodka Bar| 4:task:(Manufacture Vodka Bar)
+  3:exclusivegateway:{x} -->|Whiskey Bar| 5:task:(Manufacture Whiskey Bar)
+  4:task:(Manufacture Vodka Bar) --> 18:parallelgateway:{AND}
+  5:task:(Manufacture Whiskey Bar) --> 18:parallelgateway:{AND}
+  2:task:(Select Bar Type) --> 6:task:(Select Seat Configuration)
+  6:task:(Select Seat Configuration) --> 18:parallelgateway:{AND}
+  2:task:(Select Bar Type) --> 7:task:(Select Seat Color)
+  7:task:(Select Seat Color) --> 18:parallelgateway:{AND}
+  2:task:(Select Bar Type) --> 8:task:(Select Toilet Water Amount)
+  8:task:(Select Toilet Water Amount) --> 18:parallelgateway:{AND}
+  18:parallelgateway:{AND} --> 9:parallelgateway:{AND}
+  9:parallelgateway:{AND} --> 10:task:(Assemble Interior)
+  10:task:(Assemble Interior) --> 11:task:(Conduct Test Flight)
+  11:task:(Conduct Test Flight) --> 12:task:(Create Test Protocol)
+  12:task:(Create Test Protocol) --> 13:task:(Send Test Protocol to Customer)
+  13:task:(Send Test Protocol to Customer) --> 14:task:(Deliver Plane to Customer)
+  14:task:(Deliver Plane to Customer) --> 15:task:(Customer Confirmation)
+  15:task:(Customer Confirmation) --> 16:endevent:(((endevent)))

@@ -1,0 +1,41 @@
+graph LR
+  0:startevent:((Start))
+  1:task:(Select Course)
+  2:exclusivegateway:{x}
+  3:task:(Check Slots Availability)
+  4:exclusivegateway:{x}
+  5:task:(Check Account at Sports Institute)
+  6:exclusivegateway:{x}
+  7:task:(Check University Registration)
+  8:exclusivegateway:{x}
+  9:task:(Register Account)
+  10:task:(Request Activation)
+  11:task:(Wait for Response)
+  12:task:(Log into Account)
+  13:task:(Tweet to Friends)
+  14:task:(Complete Registration)
+  15:task:(Provide Payment Information)
+  16:task:(Receive Course Ticket)
+  17:endevent:(((End)))
+
+  0:startevent:((Start)) --> 1:task:(Select Course)
+  1:task:(Select Course) --> 2:exclusivegateway:{x}
+  2:exclusivegateway:{x} --> |Slots Available| 3:task:(Check Slots Availability)
+  2:exclusivegateway:{x} --> |No Slots| 17:endevent:(((End)))
+  3:task:(Check Slots Availability) --> 4:exclusivegateway:{x}
+  4:exclusivegateway:{x} --> |Account Exists| 12:task:(Log into Account)
+  4:exclusivegateway:{x} --> |No Account| 5:task:(Check Account at Sports Institute)
+  5:task:(Check Account at Sports Institute) --> 6:exclusivegateway:{x}
+  6:exclusivegateway:{x} --> |Registered at University| 7:task:(Check University Registration)
+  6:exclusivegateway:{x} --> |Not Registered| 10:task:(Request Activation)
+  7:task:(Check University Registration) --> 8:exclusivegateway:{x}
+  8:exclusivegateway:{x} --> |Eligible| 9:task:(Register Account)
+  8:exclusivegateway:{x} --> |Not Eligible| 10:task:(Request Activation)
+  9:task:(Register Account) --> 12:task:(Log into Account)
+  10:task:(Request Activation) --> 11:task:(Wait for Response)
+  11:task:(Wait for Response) --> 12:task:(Log into Account)
+  12:task:(Log into Account) --> 13:task:(Tweet to Friends)
+  13:task:(Tweet to Friends) --> 14:task:(Complete Registration)
+  14:task:(Complete Registration) --> 15:task:(Provide Payment Information)
+  15:task:(Provide Payment Information) --> 16:task:(Receive Course Ticket)
+  16:task:(Receive Course Ticket) --> 17:endevent:(((End)))

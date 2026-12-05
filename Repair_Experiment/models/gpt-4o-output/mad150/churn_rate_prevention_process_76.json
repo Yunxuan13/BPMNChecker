@@ -1,0 +1,239 @@
+{
+  "meta": {
+    "file": "/Users/xuan/Documents/thesis/llm-generated-mermaid-models/gpt-4o/mad150/churn_rate_prevention_process_76.txt",
+    "timestamp": "2026-09-14T09:13:50.767489+02:00[Europe/Berlin]",
+    "nodeCount": 23,
+    "edgeCount": 27,
+    "errorCount": 3,
+    "warningCount": 4,
+    "totalIssues": 7
+  },
+  "issues": [
+    {
+      "errorId": "CON-03",
+      "errorName": "Missing Outgoing Sequence Flow",
+      "category": "Connectivity and Reachability",
+      "severity": "error",
+      "scope": "main",
+      "message": "Node '5:task:(Confirm Call Date and Time)' which is not an end event has no outgoing sequence flow.",
+      "suggestion": "Try to add an outgoing sequence flow from '5:task:(Confirm Call Date and Time)' to a following element. Keep the original meaning in process description.",
+      "involvedNodes": [
+        {
+          "key": "5:task:(Confirm Call Date and Time)",
+          "label": "Confirm Call Date and Time",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": []
+    },
+    {
+      "errorId": "CON-03",
+      "errorName": "Missing Outgoing Sequence Flow",
+      "category": "Connectivity and Reachability",
+      "severity": "error",
+      "scope": "main",
+      "message": "Node '6:task:(Record Willingness to Talk)' which is not an end event has no outgoing sequence flow.",
+      "suggestion": "Try to add an outgoing sequence flow from '6:task:(Record Willingness to Talk)' to a following element. Keep the original meaning in process description.",
+      "involvedNodes": [
+        {
+          "key": "6:task:(Record Willingness to Talk)",
+          "label": "Record Willingness to Talk",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": []
+    },
+    {
+      "errorId": "GTW-02",
+      "errorName": "Implicit Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Non-gateway node '20:task:(Ask if Any Other Concerns)' has 2 incoming flows (implicit join).",
+      "suggestion": "Any non-gateway node shouldn't have more than one incoming sequence flows. Insert an appropriate gateway before '20:task:(Ask if Any Other Concerns)' and move its multiple incoming flows through that gateway.",
+      "involvedNodes": [
+        {
+          "key": "20:task:(Ask if Any Other Concerns)",
+          "label": "Ask if Any Other Concerns",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "18:task",
+          "target": "20:task",
+          "condition": null
+        },
+        {
+          "source": "19:task",
+          "target": "20:task",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-05",
+      "errorName": "Gateway Used as Both Split and Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Gateway '10:parallelgateway:{AND}' is used as both split and join.",
+      "suggestion": "Gateway '10:parallelgateway:{AND}' played two roles (split and join). Try to add a split gateway after it and carry on the outgoing sequence flows of it. This current gateway keep the merging function, add a single sequence flow from current to the new generated split gateway.",
+      "involvedNodes": [
+        {
+          "key": "10:parallelgateway:{AND}",
+          "label": "AND",
+          "type": "parallelgateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "8:task",
+          "target": "10:parallelgateway",
+          "condition": null
+        },
+        {
+          "source": "9:task",
+          "target": "10:parallelgateway",
+          "condition": null
+        },
+        {
+          "source": "10:parallelgateway",
+          "target": "11:task",
+          "condition": null
+        },
+        {
+          "source": "10:parallelgateway",
+          "target": "12:task",
+          "condition": null
+        },
+        {
+          "source": "10:parallelgateway",
+          "target": "13:task",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-05",
+      "errorName": "Gateway Used as Both Split and Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Gateway '14:parallelgateway:{AND}' is used as both split and join.",
+      "suggestion": "Gateway '14:parallelgateway:{AND}' played two roles (split and join). Try to add a split gateway after it and carry on the outgoing sequence flows of it. This current gateway keep the merging function, add a single sequence flow from current to the new generated split gateway.",
+      "involvedNodes": [
+        {
+          "key": "14:parallelgateway:{AND}",
+          "label": "AND",
+          "type": "parallelgateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "11:task",
+          "target": "14:parallelgateway",
+          "condition": null
+        },
+        {
+          "source": "12:task",
+          "target": "14:parallelgateway",
+          "condition": null
+        },
+        {
+          "source": "13:task",
+          "target": "14:parallelgateway",
+          "condition": null
+        },
+        {
+          "source": "14:parallelgateway",
+          "target": "15:task",
+          "condition": null
+        },
+        {
+          "source": "14:parallelgateway",
+          "target": "16:task",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-05",
+      "errorName": "Gateway Used as Both Split and Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Gateway '17:parallelgateway:{AND}' is used as both split and join.",
+      "suggestion": "Gateway '17:parallelgateway:{AND}' played two roles (split and join). Try to add a split gateway after it and carry on the outgoing sequence flows of it. This current gateway keep the merging function, add a single sequence flow from current to the new generated split gateway.",
+      "involvedNodes": [
+        {
+          "key": "17:parallelgateway:{AND}",
+          "label": "AND",
+          "type": "parallelgateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "15:task",
+          "target": "17:parallelgateway",
+          "condition": null
+        },
+        {
+          "source": "16:task",
+          "target": "17:parallelgateway",
+          "condition": null
+        },
+        {
+          "source": "17:parallelgateway",
+          "target": "18:task",
+          "condition": null
+        },
+        {
+          "source": "17:parallelgateway",
+          "target": "19:task",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "OR-01",
+      "errorName": "Missing Condition on OR Outgoing Flow",
+      "category": "Inclusive Gateway (OR) Issues",
+      "severity": "error",
+      "scope": "main",
+      "message": "OR gateway '3:inclusivegateway:{O}' has 3 outgoing flow(s) without a condition (at most one default flow is allowed).",
+      "suggestion": "Add a condition label to each unlabelled outgoing flow of OR gateway '3:inclusivegateway:{O}' (syntax: '-->|condition|'); at most one flow may stay unlabelled as the default.",
+      "involvedNodes": [
+        {
+          "key": "3:inclusivegateway:{O}",
+          "label": "O",
+          "type": "inclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "3:inclusivegateway",
+          "target": "4:task",
+          "condition": null
+        },
+        {
+          "source": "3:inclusivegateway",
+          "target": "5:task",
+          "condition": null
+        },
+        {
+          "source": "3:inclusivegateway",
+          "target": "6:task",
+          "condition": null
+        }
+      ]
+    }
+  ]
+}

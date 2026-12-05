@@ -1,0 +1,231 @@
+{
+  "meta": {
+    "file": "/Users/xuan/Documents/thesis/Evaluation/Repair_Experiment/models/repair-gpt4o-output/report/sapsam/10_ground_truth.txt",
+    "timestamp": "2026-09-15T21:41:41.328159+02:00[Europe/Berlin]",
+    "nodeCount": 16,
+    "edgeCount": 17,
+    "errorCount": 2,
+    "warningCount": 4,
+    "totalIssues": 6
+  },
+  "issues": [
+    {
+      "errorId": "GTW-01",
+      "errorName": "Implicit Split",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Non-gateway node '4:task:(Log and Categorize Request)' has 2 outgoing flows (implicit split).",
+      "suggestion": "Any non-gateway node shouldn't have more than one outgoing sequence flows. Insert an appropriate gateway after '4:task:(Log and Categorize Request)' and move its multiple outgoing flows onto that gateway.",
+      "involvedNodes": [
+        {
+          "key": "4:task:(Log and Categorize Request)",
+          "label": "Log and Categorize Request",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "4:task",
+          "target": "5:exclusivegateway",
+          "condition": null
+        },
+        {
+          "source": "4:task",
+          "target": "7:task",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-02",
+      "errorName": "Implicit Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Non-gateway node '1:task:(Verify Request)' has 2 incoming flows (implicit join).",
+      "suggestion": "Any non-gateway node shouldn't have more than one incoming sequence flows. Insert an appropriate gateway before '1:task:(Verify Request)' and move its multiple incoming flows through that gateway.",
+      "involvedNodes": [
+        {
+          "key": "1:task:(Verify Request)",
+          "label": "Verify Request",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "0:startevent",
+          "target": "1:task",
+          "condition": null
+        },
+        {
+          "source": "15:exclusivegateway",
+          "target": "1:task",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-03",
+      "errorName": "Mismatched Gateway Types",
+      "category": "General Gateway Issues",
+      "severity": "error",
+      "scope": "main",
+      "message": "Merge parallelgateway '8:parallelgateway:{AND}' joins split gateways: ['5:exclusivegateway:{x}'], that have different type.",
+      "suggestion": "The type of the splits ('5:exclusivegateway:{x}') merging at the join gateway '8:parallelgateway:{AND}' should keep the same as the join.Please keep, any split gateway is only merged at the paired, same-type, single join gateway.",
+      "involvedNodes": [
+        {
+          "key": "8:parallelgateway:{AND}",
+          "label": "AND",
+          "type": "parallelgateway",
+          "subprocess": null
+        },
+        {
+          "key": "5:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "5:exclusivegateway",
+          "target": "6:task",
+          "condition": "Authorized"
+        },
+        {
+          "source": "6:task",
+          "target": "8:parallelgateway",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-04",
+      "errorName": "Gateway Nesting Violation",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Merge Node '8:parallelgateway:{AND}' joins 2 split gateways: ['5:exclusivegateway:{x}', '4:task:(Log and Categorize Request)'], there exist violated nesting issues.",
+      "suggestion": "Restructure the blocks that violated the single-enter single-exit. Join node '8:parallelgateway:{AND}' should not merge more than one split gateway. Also, it cannot merge only part of branches while the other branches do not stop at OTHER end event than current branches'. Involved split nodes are: ['5:exclusivegateway:{x}', '4:task:(Log and Categorize Request)']. Try to close inner block before merging outer blocks. All branches that terminate at the same end event should converge at one and only one common merge node. Many splits merge at one join gateway is also not recommended, even if all branches are correctly merged.",
+      "involvedNodes": [
+        {
+          "key": "8:parallelgateway:{AND}",
+          "label": "AND",
+          "type": "parallelgateway",
+          "subprocess": null
+        },
+        {
+          "key": "5:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        },
+        {
+          "key": "4:task:(Log and Categorize Request)",
+          "label": "Log and Categorize Request",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "5:exclusivegateway",
+          "target": "6:task",
+          "condition": "Authorized"
+        },
+        {
+          "source": "6:task",
+          "target": "8:parallelgateway",
+          "condition": null
+        },
+        {
+          "source": "4:task",
+          "target": "7:task",
+          "condition": null
+        },
+        {
+          "source": "7:task",
+          "target": "8:parallelgateway",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-06",
+      "errorName": "Redundant Gateway",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Gateway '15:exclusivegateway:{x}' has exactly one incoming and one outgoing flow and has no routing effect.",
+      "suggestion": "Remove gateway '15:exclusivegateway:{x}' and connect its incoming flow's source directly to its outgoing flow's target.",
+      "involvedNodes": [
+        {
+          "key": "15:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "5:exclusivegateway",
+          "target": "15:exclusivegateway",
+          "condition": "Not Authorized"
+        },
+        {
+          "source": "15:exclusivegateway",
+          "target": "1:task",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "AND-01",
+      "errorName": "AND Join Deadlock Risk",
+      "category": "Parallel Gateway (AND) Issues",
+      "severity": "error",
+      "scope": "main",
+      "message": "Parallel join-gateway '8:parallelgateway:{AND}' has risk not to be activated due to ancestor-non-parallel-split node: ['5:exclusivegateway:{x}'].",
+      "suggestion": "There exist risk at the merge parallel gateway '8:parallelgateway:{AND}', split nodes: ['5:exclusivegateway:{x}'] lead to the issue, there exist possibility that merge gateway could not be activated because of the endless waiting for incoming sequence flows that will never arrive.",
+      "involvedNodes": [
+        {
+          "key": "8:parallelgateway:{AND}",
+          "label": "AND",
+          "type": "parallelgateway",
+          "subprocess": null
+        },
+        {
+          "key": "5:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "5:exclusivegateway",
+          "target": "6:task",
+          "condition": "Authorized"
+        },
+        {
+          "source": "6:task",
+          "target": "8:parallelgateway",
+          "condition": null
+        },
+        {
+          "source": "4:task",
+          "target": "7:task",
+          "condition": null
+        },
+        {
+          "source": "7:task",
+          "target": "8:parallelgateway",
+          "condition": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+
+graph LR
+  0:startevent:((Start))
+  1:task:(Confirm Basic Information)
+  2:parallelgateway:{AND}
+  3:task:(Identify Process Components)
+  4:task:(Assess Process Performance)
+  5:exclusivegateway:{x}
+  6:task:(Confirm Need for Optimization)
+  7:parallelgateway:{AND}
+  8:task:(Define Process Duration)
+  9:task:(Write Potential Improvements)
+  10:task:(Get Approval for Improvements)
+  11:parallelgateway:{AND}
+  12:task:(Use Updated Process)
+  13:task:(Define Success Criteria)
+  14:parallelgateway:{AND}
+  15:task:(Communicate Process Changes)
+  16:task:(Schedule Next Review)
+  17:task:(Implement Process Changes)
+  18:endevent:(((End)))
+
+  0:startevent:((Start)) --> 1:task:(Confirm Basic Information)
+  1:task:(Confirm Basic Information) --> 2:parallelgateway:{AND}
+  2:parallelgateway:{AND} --> 3:task:(Identify Process Components)
+  2:parallelgateway:{AND} --> 4:task:(Assess Process Performance)
+  4:task:(Assess Process Performance) --> 5:exclusivegateway:{x}
+  5:exclusivegateway:{x} --> |Requires Optimization| 6:task:(Confirm Need for Optimization)
+  5:exclusivegateway:{x} --> |No Optimization Needed| 18:endevent:(((End)))
+  3:task:(Identify Process Components) --> 7:parallelgateway:{AND}
+  6:task:(Confirm Need for Optimization) --> 7:parallelgateway:{AND}
+  7:parallelgateway:{AND} --> 8:task:(Define Process Duration)
+  8:task:(Define Process Duration) --> 9:task:(Write Potential Improvements)
+  9:task:(Write Potential Improvements) --> 10:task:(Get Approval for Improvements)
+  10:task:(Get Approval for Improvements) --> 11:parallelgateway:{AND}
+  11:parallelgateway:{AND} --> 12:task:(Use Updated Process)
+  11:parallelgateway:{AND} --> 13:task:(Define Success Criteria)
+  12:task:(Use Updated Process) --> 14:parallelgateway:{AND}
+  13:task:(Define Success Criteria) --> 14:parallelgateway:{AND}
+  14:parallelgateway:{AND} --> 15:task:(Communicate Process Changes)
+  14:parallelgateway:{AND} --> 16:task:(Schedule Next Review)
+  15:task:(Communicate Process Changes) --> 17:task:(Implement Process Changes)
+  16:task:(Schedule Next Review) --> 18:endevent:(((End)))
+  17:task:(Implement Process Changes) --> 18:endevent:(((End)))

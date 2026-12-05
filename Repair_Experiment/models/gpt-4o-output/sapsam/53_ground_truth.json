@@ -1,0 +1,205 @@
+{
+  "meta": {
+    "file": "/Users/xuan/Documents/thesis/llm-generated-mermaid-models/gpt-4o/sapsam/53_ground_truth.txt",
+    "timestamp": "2026-09-14T09:13:50.891066+02:00[Europe/Berlin]",
+    "nodeCount": 23,
+    "edgeCount": 27,
+    "errorCount": 2,
+    "warningCount": 3,
+    "totalIssues": 5
+  },
+  "issues": [
+    {
+      "errorId": "GTW-02",
+      "errorName": "Implicit Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Non-gateway node '7:task:(Clear Unfinished Business)' has 2 incoming flows (implicit join).",
+      "suggestion": "Any non-gateway node shouldn't have more than one incoming sequence flows. Insert an appropriate gateway before '7:task:(Clear Unfinished Business)' and move its multiple incoming flows through that gateway.",
+      "involvedNodes": [
+        {
+          "key": "7:task:(Clear Unfinished Business)",
+          "label": "Clear Unfinished Business",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "4:exclusivegateway",
+          "target": "7:task",
+          "condition": "No Visa Required"
+        },
+        {
+          "source": "6:task",
+          "target": "7:task",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-02",
+      "errorName": "Implicit Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Non-gateway node '10:task:(Unsubscribe from Post or Arrange Neighbor)' has 2 incoming flows (implicit join).",
+      "suggestion": "Any non-gateway node shouldn't have more than one incoming sequence flows. Insert an appropriate gateway before '10:task:(Unsubscribe from Post or Arrange Neighbor)' and move its multiple incoming flows through that gateway.",
+      "involvedNodes": [
+        {
+          "key": "10:task:(Unsubscribe from Post or Arrange Neighbor)",
+          "label": "Unsubscribe from Post or Arrange Neighbor",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "8:exclusivegateway",
+          "target": "10:task",
+          "condition": "No Pets"
+        },
+        {
+          "source": "9:task",
+          "target": "10:task",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-03",
+      "errorName": "Mismatched Gateway Types",
+      "category": "General Gateway Issues",
+      "severity": "error",
+      "scope": "main",
+      "message": "Merge parallelgateway '16:parallelgateway:{AND}' joins split gateways: ['13:exclusivegateway:{x}'], that have different type.",
+      "suggestion": "The type of the splits ('13:exclusivegateway:{x}') merging at the join gateway '16:parallelgateway:{AND}' should keep the same as the join.Please keep, any split gateway is only merged at the paired, same-type, single join gateway.",
+      "involvedNodes": [
+        {
+          "key": "16:parallelgateway:{AND}",
+          "label": "AND",
+          "type": "parallelgateway",
+          "subprocess": null
+        },
+        {
+          "key": "13:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "13:exclusivegateway",
+          "target": "16:parallelgateway",
+          "condition": "No Additional Coverage"
+        },
+        {
+          "source": "13:exclusivegateway",
+          "target": "14:task",
+          "condition": "Additional Coverage Needed"
+        },
+        {
+          "source": "14:task",
+          "target": "15:task",
+          "condition": null
+        },
+        {
+          "source": "15:task",
+          "target": "16:parallelgateway",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-05",
+      "errorName": "Gateway Used as Both Split and Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Gateway '16:parallelgateway:{AND}' is used as both split and join.",
+      "suggestion": "Gateway '16:parallelgateway:{AND}' played two roles (split and join). Try to add a split gateway after it and carry on the outgoing sequence flows of it. This current gateway keep the merging function, add a single sequence flow from current to the new generated split gateway.",
+      "involvedNodes": [
+        {
+          "key": "16:parallelgateway:{AND}",
+          "label": "AND",
+          "type": "parallelgateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "13:exclusivegateway",
+          "target": "16:parallelgateway",
+          "condition": "No Additional Coverage"
+        },
+        {
+          "source": "15:task",
+          "target": "16:parallelgateway",
+          "condition": null
+        },
+        {
+          "source": "16:parallelgateway",
+          "target": "17:task",
+          "condition": null
+        },
+        {
+          "source": "16:parallelgateway",
+          "target": "18:task",
+          "condition": null
+        },
+        {
+          "source": "16:parallelgateway",
+          "target": "19:task",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "AND-01",
+      "errorName": "AND Join Deadlock Risk",
+      "category": "Parallel Gateway (AND) Issues",
+      "severity": "error",
+      "scope": "main",
+      "message": "Parallel join-gateway '16:parallelgateway:{AND}' has risk not to be activated due to ancestor-non-parallel-split node: ['13:exclusivegateway:{x}'].",
+      "suggestion": "There exist risk at the merge parallel gateway '16:parallelgateway:{AND}', split nodes: ['13:exclusivegateway:{x}'] lead to the issue, there exist possibility that merge gateway could not be activated because of the endless waiting for incoming sequence flows that will never arrive.",
+      "involvedNodes": [
+        {
+          "key": "16:parallelgateway:{AND}",
+          "label": "AND",
+          "type": "parallelgateway",
+          "subprocess": null
+        },
+        {
+          "key": "13:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "13:exclusivegateway",
+          "target": "16:parallelgateway",
+          "condition": "No Additional Coverage"
+        },
+        {
+          "source": "13:exclusivegateway",
+          "target": "14:task",
+          "condition": "Additional Coverage Needed"
+        },
+        {
+          "source": "14:task",
+          "target": "15:task",
+          "condition": null
+        },
+        {
+          "source": "15:task",
+          "target": "16:parallelgateway",
+          "condition": null
+        }
+      ]
+    }
+  ]
+}

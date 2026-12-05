@@ -1,0 +1,196 @@
+{
+  "meta": {
+    "file": "/Users/xuan/Documents/thesis/llm-generated-mermaid-models/gpt-4o/sapsam/19_ground_truth.txt",
+    "timestamp": "2026-09-14T09:13:50.864621+02:00[Europe/Berlin]",
+    "nodeCount": 25,
+    "edgeCount": 30,
+    "errorCount": 0,
+    "warningCount": 5,
+    "totalIssues": 5
+  },
+  "issues": [
+    {
+      "errorId": "GTW-02",
+      "errorName": "Implicit Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Non-gateway node '10:task:(Send Rejection Letter)' has 3 incoming flows (implicit join).",
+      "suggestion": "Any non-gateway node shouldn't have more than one incoming sequence flows. Insert an appropriate gateway before '10:task:(Send Rejection Letter)' and move its multiple incoming flows through that gateway.",
+      "involvedNodes": [
+        {
+          "key": "10:task:(Send Rejection Letter)",
+          "label": "Send Rejection Letter",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "5:exclusivegateway",
+          "target": "10:task",
+          "condition": "Rejected"
+        },
+        {
+          "source": "7:exclusivegateway",
+          "target": "10:task",
+          "condition": "Rejected"
+        },
+        {
+          "source": "9:exclusivegateway",
+          "target": "10:task",
+          "condition": "Rejected"
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-02",
+      "errorName": "Implicit Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Non-gateway node '11:task:(Call Client for Information)' has 2 incoming flows (implicit join).",
+      "suggestion": "Any non-gateway node shouldn't have more than one incoming sequence flows. Insert an appropriate gateway before '11:task:(Call Client for Information)' and move its multiple incoming flows through that gateway.",
+      "involvedNodes": [
+        {
+          "key": "11:task:(Call Client for Information)",
+          "label": "Call Client for Information",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "9:exclusivegateway",
+          "target": "11:task",
+          "condition": "Accepted"
+        },
+        {
+          "source": "23:task",
+          "target": "11:task",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-02",
+      "errorName": "Implicit Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Non-gateway node '22:endevent:(((End)))' has 2 incoming flows (implicit join).",
+      "suggestion": "Any non-gateway node shouldn't have more than one incoming sequence flows. Insert an appropriate gateway before '22:endevent:(((End)))' and move its multiple incoming flows through that gateway.",
+      "involvedNodes": [
+        {
+          "key": "22:endevent:(((End)))",
+          "label": "End",
+          "type": "endevent",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "10:task",
+          "target": "22:endevent",
+          "condition": null
+        },
+        {
+          "source": "21:task",
+          "target": "22:endevent",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-04",
+      "errorName": "Gateway Nesting Violation",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Merge Node '10:task:(Send Rejection Letter)' joins 3 split gateways: ['5:exclusivegateway:{x}', '7:exclusivegateway:{x}', '9:exclusivegateway:{x}'], there exist violated nesting issues.",
+      "suggestion": "Restructure the blocks that violated the single-enter single-exit. Join node '10:task:(Send Rejection Letter)' should not merge more than one split gateway. Also, it cannot merge only part of branches while the other branches do not stop at OTHER end event than current branches'. Involved split nodes are: ['5:exclusivegateway:{x}', '7:exclusivegateway:{x}', '9:exclusivegateway:{x}']. Try to close inner block before merging outer blocks. All branches that terminate at the same end event should converge at one and only one common merge node. Many splits merge at one join gateway is also not recommended, even if all branches are correctly merged.",
+      "involvedNodes": [
+        {
+          "key": "10:task:(Send Rejection Letter)",
+          "label": "Send Rejection Letter",
+          "type": "task",
+          "subprocess": null
+        },
+        {
+          "key": "5:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        },
+        {
+          "key": "7:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        },
+        {
+          "key": "9:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "5:exclusivegateway",
+          "target": "10:task",
+          "condition": "Rejected"
+        },
+        {
+          "source": "7:exclusivegateway",
+          "target": "10:task",
+          "condition": "Rejected"
+        },
+        {
+          "source": "9:exclusivegateway",
+          "target": "10:task",
+          "condition": "Rejected"
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-05",
+      "errorName": "Gateway Used as Both Split and Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Gateway '16:exclusivegateway:{x}' is used as both split and join.",
+      "suggestion": "Gateway '16:exclusivegateway:{x}' played two roles (split and join). Try to add a split gateway after it and carry on the outgoing sequence flows of it. This current gateway keep the merging function, add a single sequence flow from current to the new generated split gateway.",
+      "involvedNodes": [
+        {
+          "key": "16:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "15:task",
+          "target": "16:exclusivegateway",
+          "condition": null
+        },
+        {
+          "source": "24:task",
+          "target": "16:exclusivegateway",
+          "condition": null
+        },
+        {
+          "source": "16:exclusivegateway",
+          "target": "17:task",
+          "condition": "Offer Accepted"
+        },
+        {
+          "source": "16:exclusivegateway",
+          "target": "24:task",
+          "condition": "Offer Not Accepted"
+        }
+      ]
+    }
+  ]
+}

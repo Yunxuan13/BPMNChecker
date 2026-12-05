@@ -1,0 +1,52 @@
+{
+  "meta": {
+    "file": "/Users/xuan/Documents/thesis/Evaluation/Repair_Experiment/models/repair-gpt4o-output/report/mad150/churn_rate_prevention_process_102.txt",
+    "timestamp": "2026-09-15T21:41:41.296637+02:00[Europe/Berlin]",
+    "nodeCount": 21,
+    "edgeCount": 24,
+    "errorCount": 0,
+    "warningCount": 1,
+    "totalIssues": 1
+  },
+  "issues": [
+    {
+      "errorId": "GTW-05",
+      "errorName": "Gateway Used as Both Split and Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Gateway '14:parallelgateway:{AND}' is used as both split and join.",
+      "suggestion": "Gateway '14:parallelgateway:{AND}' played two roles (split and join). Try to add a split gateway after it and carry on the outgoing sequence flows of it. This current gateway keep the merging function, add a single sequence flow from current to the new generated split gateway.",
+      "involvedNodes": [
+        {
+          "key": "14:parallelgateway:{AND}",
+          "label": "AND",
+          "type": "parallelgateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "12:task",
+          "target": "14:parallelgateway",
+          "condition": null
+        },
+        {
+          "source": "13:task",
+          "target": "14:parallelgateway",
+          "condition": null
+        },
+        {
+          "source": "14:parallelgateway",
+          "target": "15:task",
+          "condition": null
+        },
+        {
+          "source": "14:parallelgateway",
+          "target": "16:task",
+          "condition": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "meta": {
+    "file": "/Users/xuan/Documents/thesis/llm-generated-mermaid-models/gpt-4o/mad150/account_payable_process_13.txt",
+    "timestamp": "2026-09-14T09:13:50.739192+02:00[Europe/Berlin]",
+    "nodeCount": 12,
+    "edgeCount": 13,
+    "errorCount": 1,
+    "warningCount": 0,
+    "totalIssues": 1
+  },
+  "issues": [
+    {
+      "errorId": "OR-01",
+      "errorName": "Missing Condition on OR Outgoing Flow",
+      "category": "Inclusive Gateway (OR) Issues",
+      "severity": "error",
+      "scope": "main",
+      "message": "OR gateway '3:inclusivegateway:{O}' has 2 outgoing flow(s) without a condition (at most one default flow is allowed).",
+      "suggestion": "Add a condition label to each unlabelled outgoing flow of OR gateway '3:inclusivegateway:{O}' (syntax: '-->|condition|'); at most one flow may stay unlabelled as the default.",
+      "involvedNodes": [
+        {
+          "key": "3:inclusivegateway:{O}",
+          "label": "O",
+          "type": "inclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "3:inclusivegateway",
+          "target": "4:task",
+          "condition": null
+        },
+        {
+          "source": "3:inclusivegateway",
+          "target": "5:task",
+          "condition": null
+        }
+      ]
+    }
+  ]
+}

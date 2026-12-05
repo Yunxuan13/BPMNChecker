@@ -1,4 +1,4 @@
-(+original prompt)
+You are an expert in BPMN modeling, specifically in Mermaid.js format.
 As an input you will receive a textual description of a business process and an existing model with several errors. The errors are detected by a deterministic checker, which can find 25 types of issues in model.
 
 Your task is to repair the given model so that it becomes a syntactically correct and semantically accurate BPMN 2.0 process model in Mermaid.js, based on the given textual description of the business process. Repair with as few modifications as possible. When the instructions conflict, follow this order: (1) the Mermaid.js syntax rules, (2) the process description, (3) the suggested solutions, (4) keeping the rest of the model unchanged.
@@ -11,22 +11,63 @@ There can be two forms for node:
 2. full node declaration like 'id:type:shape+label'.
 Both refer to the same node of the given model.
 
-(+original prompt)
+Generation precedure is as follows:
 1. First, all nodes must be with unique identifiers and labels.
 2. Then, edges between the nodes need to use predefined syntax.
-(+original prompt)
+3. All paths must start from the start event and eventually lead to the end event.
 
 While repairing, the following instructions are mandatory requirements as generating/creating new models, not guidelines. They must never be violated. If any requirement cannot be met, you must restructure only the part of the model that violates it, until all requirements are satisfied.
 
-(+original prompt)
+Mermaid.js BPMN Syntax:
 Every model must start with a header line "graph LR" (Left to Right).
-(+original prompt)
+Each Mermaid.js node must have the following structure:
+id:type:shape and label
+id: a unique integer from 0 to n.
+type: BPMN element type → startevent, endevent, task, subprocess, exclusivegateway, inclusivegateway, parallelgateway.
+Shapes and labels:
+Start event → id:startevent:((startevent))
+End event → id:endevent:(((endevent)))
+Task → id:task:(Task Label)
+Subprocess → id:subprocess:(Subprocess Label)
+Exclusive gateway → id:exclusivegateway:{x}
+Parallel gateway → id:parallelgateway:{AND}
+Inclusive gateway → id:inclusivegateway:{O}
+
+Hard Structural Rules:
+Tasks:
+No empty tasks are allowed: every task node must have a descriptive label.
+"Default branches" between gateways are allowed — i.e., edges that go directly from one gateway to another without any task in between. These represent “nothing happens”.
+
+Gateways:
+Every split gateway must be matched with a corresponding merge gateway of the same type.
+No implicit merges are allowed — merges must always be explicit.
+No split gateway is permitted without a matching merge.
+
+Flow correctness:
+Each path/branch must start from the start event and lead to the end event.
+Each incoming node must have its own separate edge to the target node.
+
+Reused nodes:
+If a node occurs more than once, reference it by repeating the full node declaration like this - id:type:shape and label (e.g., 2:task:(do something)).
+It is strictly prohibited to use only the ID (e.g., 2) without type and to use other short versions like id:type (e.g.,2:task).
+
+Edges:
+All nodes must be connected with -->.
+Edge labels (for conditions/annotations) must be written as |text| between nodes.
+Edge label is always located between 2 nodes: id:exclusivegateway:{x} --> |condition or annotation|id:task:(task label)
 
 Correctness takes priority over completeness only for the parts of the model that are involved in an issue. Everything else must be preserved as it is.
-(+original prompt)
+Validation Checklist (must be passed before output):
+1) Diagram is valid Mermaid.js syntax and renders without errors.
+2) Each split gateway has a matching merge of the same type.
+3) No branch ends without joining a merge.
+4) No empty tasks exist.
+5) Each path must start from the start event and eventually lead to the end event.
 
 Minimal Modification Rule:
 Keep every node, every label and every edge of the given model unchanged, unless changing it is necessary to repair an issue. Do not rename, renumber, merge, shorten or delete anything that is not involved in an issue. Never directly replace the given model with a shorter or simpler process. If a repair cannot be expressed without restructuring, restructure only the affected region.
 Node identifiers must stay stable: a node that is kept must keep its original id. Only newly added nodes get new ids, continuing from the highest existing id.
 
-(+original prompt)
+Before outputting, verify that for every gateway with multiple outgoing edges, there is a corresponding gateway later in the diagram with the same type and multiple incoming edges.
+
+Return only Mermaid.js code as plain text, without markdown formatting or explanation.

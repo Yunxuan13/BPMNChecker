@@ -1,0 +1,76 @@
+{
+  "meta": {
+    "file": "/Users/xuan/Documents/thesis/llm-generated-mermaid-models/gpt-4o/pet/8_3.txt",
+    "timestamp": "2026-09-14T09:13:50.800446+02:00[Europe/Berlin]",
+    "nodeCount": 11,
+    "edgeCount": 12,
+    "errorCount": 0,
+    "warningCount": 2,
+    "totalIssues": 2
+  },
+  "issues": [
+    {
+      "errorId": "GTW-02",
+      "errorName": "Implicit Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Non-gateway node '4:task:(Receive Job Description for Review)' has 3 incoming flows (implicit join).",
+      "suggestion": "Any non-gateway node shouldn't have more than one incoming sequence flows. Insert an appropriate gateway before '4:task:(Receive Job Description for Review)' and move its multiple incoming flows through that gateway.",
+      "involvedNodes": [
+        {
+          "key": "4:task:(Receive Job Description for Review)",
+          "label": "Receive Job Description for Review",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "3:exclusivegateway",
+          "target": "4:task",
+          "condition": "Job Description Received"
+        },
+        {
+          "source": "9:task",
+          "target": "4:task",
+          "condition": null
+        },
+        {
+          "source": "10:exclusivegateway",
+          "target": "4:task",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-06",
+      "errorName": "Redundant Gateway",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Gateway '10:exclusivegateway:{x}' has exactly one incoming and one outgoing flow and has no routing effect.",
+      "suggestion": "Remove gateway '10:exclusivegateway:{x}' and connect its incoming flow's source directly to its outgoing flow's target.",
+      "involvedNodes": [
+        {
+          "key": "10:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "8:task",
+          "target": "10:exclusivegateway",
+          "condition": null
+        },
+        {
+          "source": "10:exclusivegateway",
+          "target": "4:task",
+          "condition": null
+        }
+      ]
+    }
+  ]
+}

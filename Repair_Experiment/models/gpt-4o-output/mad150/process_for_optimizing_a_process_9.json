@@ -1,0 +1,203 @@
+{
+  "meta": {
+    "file": "/Users/xuan/Documents/thesis/llm-generated-mermaid-models/gpt-4o/mad150/process_for_optimizing_a_process_9.txt",
+    "timestamp": "2026-09-14T09:13:50.783805+02:00[Europe/Berlin]",
+    "nodeCount": 21,
+    "edgeCount": 24,
+    "errorCount": 2,
+    "warningCount": 3,
+    "totalIssues": 5
+  },
+  "issues": [
+    {
+      "errorId": "CON-03",
+      "errorName": "Missing Outgoing Sequence Flow",
+      "category": "Connectivity and Reachability",
+      "severity": "error",
+      "scope": "main",
+      "message": "Node '16:task:(Schedule Next Review)' which is not an end event has no outgoing sequence flow.",
+      "suggestion": "Try to add an outgoing sequence flow from '16:task:(Schedule Next Review)' to a following element. Keep the original meaning in process description.",
+      "involvedNodes": [
+        {
+          "key": "16:task:(Schedule Next Review)",
+          "label": "Schedule Next Review",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": []
+    },
+    {
+      "errorId": "CON-03",
+      "errorName": "Missing Outgoing Sequence Flow",
+      "category": "Connectivity and Reachability",
+      "severity": "error",
+      "scope": "main",
+      "message": "Node '17:task:(Determine Monitoring)' which is not an end event has no outgoing sequence flow.",
+      "suggestion": "Try to add an outgoing sequence flow from '17:task:(Determine Monitoring)' to a following element. Keep the original meaning in process description.",
+      "involvedNodes": [
+        {
+          "key": "17:task:(Determine Monitoring)",
+          "label": "Determine Monitoring",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": []
+    },
+    {
+      "errorId": "GTW-02",
+      "errorName": "Implicit Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Non-gateway node '10:task:(Write Potential Improvements)' has 4 incoming flows (implicit join).",
+      "suggestion": "Any non-gateway node shouldn't have more than one incoming sequence flows. Insert an appropriate gateway before '10:task:(Write Potential Improvements)' and move its multiple incoming flows through that gateway.",
+      "involvedNodes": [
+        {
+          "key": "10:task:(Write Potential Improvements)",
+          "label": "Write Potential Improvements",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "4:task",
+          "target": "10:task",
+          "condition": null
+        },
+        {
+          "source": "6:task",
+          "target": "10:task",
+          "condition": null
+        },
+        {
+          "source": "8:task",
+          "target": "10:task",
+          "condition": null
+        },
+        {
+          "source": "9:task",
+          "target": "10:task",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-04",
+      "errorName": "Gateway Nesting Violation",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Merge Node '10:task:(Write Potential Improvements)' joins 2 split gateways: ['3:parallelgateway:{AND}', '7:parallelgateway:{AND}'], there exist violated nesting issues.",
+      "suggestion": "Restructure the blocks that violated the single-enter single-exit. Join node '10:task:(Write Potential Improvements)' should not merge more than one split gateway. Also, it cannot merge only part of branches while the other branches do not stop at OTHER end event than current branches'. Involved split nodes are: ['3:parallelgateway:{AND}', '7:parallelgateway:{AND}']. Try to close inner block before merging outer blocks. All branches that terminate at the same end event should converge at one and only one common merge node. Many splits merge at one join gateway is also not recommended, even if all branches are correctly merged.",
+      "involvedNodes": [
+        {
+          "key": "10:task:(Write Potential Improvements)",
+          "label": "Write Potential Improvements",
+          "type": "task",
+          "subprocess": null
+        },
+        {
+          "key": "3:parallelgateway:{AND}",
+          "label": "AND",
+          "type": "parallelgateway",
+          "subprocess": null
+        },
+        {
+          "key": "7:parallelgateway:{AND}",
+          "label": "AND",
+          "type": "parallelgateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "3:parallelgateway",
+          "target": "4:task",
+          "condition": null
+        },
+        {
+          "source": "4:task",
+          "target": "10:task",
+          "condition": null
+        },
+        {
+          "source": "3:parallelgateway",
+          "target": "6:task",
+          "condition": null
+        },
+        {
+          "source": "6:task",
+          "target": "10:task",
+          "condition": null
+        },
+        {
+          "source": "7:parallelgateway",
+          "target": "8:task",
+          "condition": null
+        },
+        {
+          "source": "8:task",
+          "target": "10:task",
+          "condition": null
+        },
+        {
+          "source": "7:parallelgateway",
+          "target": "9:task",
+          "condition": null
+        },
+        {
+          "source": "9:task",
+          "target": "10:task",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-05",
+      "errorName": "Gateway Used as Both Split and Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Gateway '15:parallelgateway:{AND}' is used as both split and join.",
+      "suggestion": "Gateway '15:parallelgateway:{AND}' played two roles (split and join). Try to add a split gateway after it and carry on the outgoing sequence flows of it. This current gateway keep the merging function, add a single sequence flow from current to the new generated split gateway.",
+      "involvedNodes": [
+        {
+          "key": "15:parallelgateway:{AND}",
+          "label": "AND",
+          "type": "parallelgateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "13:task",
+          "target": "15:parallelgateway",
+          "condition": null
+        },
+        {
+          "source": "14:task",
+          "target": "15:parallelgateway",
+          "condition": null
+        },
+        {
+          "source": "15:parallelgateway",
+          "target": "16:task",
+          "condition": null
+        },
+        {
+          "source": "15:parallelgateway",
+          "target": "17:task",
+          "condition": null
+        },
+        {
+          "source": "15:parallelgateway",
+          "target": "18:task",
+          "condition": null
+        }
+      ]
+    }
+  ]
+}

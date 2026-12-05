@@ -1,0 +1,67 @@
+{
+  "meta": {
+    "file": "/Users/xuan/Documents/thesis/llm-generated-mermaid-models/gpt-4o/mad150/order_fulfillment_process_40.txt",
+    "timestamp": "2026-09-14T09:13:50.647809+02:00[Europe/Berlin]",
+    "nodeCount": 19,
+    "edgeCount": 19,
+    "errorCount": 3,
+    "warningCount": 0,
+    "totalIssues": 3
+  },
+  "issues": [
+    {
+      "errorId": "CON-03",
+      "errorName": "Missing Outgoing Sequence Flow",
+      "category": "Connectivity and Reachability",
+      "severity": "error",
+      "scope": "main",
+      "message": "Node '9:task:(Package Items Securely)' which is not an end event has no outgoing sequence flow.",
+      "suggestion": "Try to add an outgoing sequence flow from '9:task:(Package Items Securely)' to a following element. Keep the original meaning in process description.",
+      "involvedNodes": [
+        {
+          "key": "9:task:(Package Items Securely)",
+          "label": "Package Items Securely",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": []
+    },
+    {
+      "errorId": "CON-03",
+      "errorName": "Missing Outgoing Sequence Flow",
+      "category": "Connectivity and Reachability",
+      "severity": "error",
+      "scope": "main",
+      "message": "Node '12:task:(Print Packing Slip)' which is not an end event has no outgoing sequence flow.",
+      "suggestion": "Try to add an outgoing sequence flow from '12:task:(Print Packing Slip)' to a following element. Keep the original meaning in process description.",
+      "involvedNodes": [
+        {
+          "key": "12:task:(Print Packing Slip)",
+          "label": "Print Packing Slip",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": []
+    },
+    {
+      "errorId": "CON-03",
+      "errorName": "Missing Outgoing Sequence Flow",
+      "category": "Connectivity and Reachability",
+      "severity": "error",
+      "scope": "main",
+      "message": "Node '13:task:(Measure Products)' which is not an end event has no outgoing sequence flow.",
+      "suggestion": "Try to add an outgoing sequence flow from '13:task:(Measure Products)' to a following element. Keep the original meaning in process description.",
+      "involvedNodes": [
+        {
+          "key": "13:task:(Measure Products)",
+          "label": "Measure Products",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": []
+    }
+  ]
+}

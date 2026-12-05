@@ -1,0 +1,55 @@
+graph LR
+  0:startevent:((startevent))
+  1:exclusivegateway:{x}
+  2:task:(Buy Contact Details)
+  3:task:(Participate in Exhibitions)
+  4:task:(Identify Known Contacts)
+  5:parallelgateway:{AND}
+  6:task:(Call Customer)
+  7:exclusivegateway:{x}
+  8:task:(Check Interest)
+  9:exclusivegateway:{x}
+  10:task:(Head of Development Acquires Customer)
+  11:parallelgateway:{AND}
+  12:task:(Conduct Online Presentation)
+  13:exclusivegateway:{x}
+  14:task:(Sales Representative Presentation)
+  15:task:(Pre-sales Employee Presentation)
+  16:parallelgateway:{AND}
+  17:task:(Wait for Customer Response)
+  18:exclusivegateway:{x}
+  19:task:(Call Customer After 2 Weeks)
+  20:parallelgateway:{AND}
+  21:task:(Create Quotation)
+  22:exclusivegateway:{x}
+  23:endevent:(((endevent)))
+
+  0:startevent:((startevent)) --> 1:exclusivegateway:{x}
+  1:exclusivegateway:{x} --> |Buy Details| 2:task:(Buy Contact Details)
+  1:exclusivegateway:{x} --> |Exhibitions| 3:task:(Participate in Exhibitions)
+  1:exclusivegateway:{x} --> |Known Contacts| 4:task:(Identify Known Contacts)
+  2:task:(Buy Contact Details) --> 5:parallelgateway:{AND}
+  3:task:(Participate in Exhibitions) --> 5:parallelgateway:{AND}
+  4:task:(Identify Known Contacts) --> 5:parallelgateway:{AND}
+  5:parallelgateway:{AND} --> 6:task:(Call Customer)
+  6:task:(Call Customer) --> 7:exclusivegateway:{x}
+  7:exclusivegateway:{x} --> |Interested| 8:task:(Check Interest)
+  7:exclusivegateway:{x} --> |Not Interested| 9:exclusivegateway:{x}
+  9:exclusivegateway:{x} --> |Huge Budget| 10:task:(Head of Development Acquires Customer)
+  9:exclusivegateway:{x} --> |No Huge Budget| 22:exclusivegateway:{x}
+  10:task:(Head of Development Acquires Customer) --> 11:parallelgateway:{AND}
+  8:task:(Check Interest) --> 11:parallelgateway:{AND}
+  11:parallelgateway:{AND} --> 12:task:(Conduct Online Presentation)
+  12:task:(Conduct Online Presentation) --> 13:exclusivegateway:{x}
+  13:exclusivegateway:{x} --> |Sales Presentation| 14:task:(Sales Representative Presentation)
+  13:exclusivegateway:{x} --> |Technical Presentation| 15:task:(Pre-sales Employee Presentation)
+  14:task:(Sales Representative Presentation) --> 16:parallelgateway:{AND}
+  15:task:(Pre-sales Employee Presentation) --> 16:parallelgateway:{AND}
+  16:parallelgateway:{AND} --> 17:task:(Wait for Customer Response)
+  17:task:(Wait for Customer Response) --> 18:exclusivegateway:{x}
+  18:exclusivegateway:{x} --> |Contacted| 20:parallelgateway:{AND}
+  18:exclusivegateway:{x} --> |Not Contacted| 19:task:(Call Customer After 2 Weeks)
+  19:task:(Call Customer After 2 Weeks) --> 20:parallelgateway:{AND}
+  20:parallelgateway:{AND} --> 21:task:(Create Quotation)
+  21:task:(Create Quotation) --> 22:exclusivegateway:{x}
+  22:exclusivegateway:{x} --> 23:endevent:(((endevent)))

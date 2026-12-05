@@ -1,0 +1,146 @@
+{
+  "meta": {
+    "file": "/Users/xuan/Documents/thesis/Evaluation/Repair_Experiment/models/repair-gpt4o-output/general/mad150/accounts_receivable_process_60.txt",
+    "timestamp": "2026-09-16T10:00:09.106401+02:00[Europe/Berlin]",
+    "nodeCount": 16,
+    "edgeCount": 16,
+    "errorCount": 4,
+    "warningCount": 1,
+    "totalIssues": 5
+  },
+  "issues": [
+    {
+      "errorId": "CON-01",
+      "errorName": "Isolated Node",
+      "category": "Connectivity and Reachability",
+      "severity": "error",
+      "scope": "main",
+      "message": "Node '8:inclusivegateway:{O}' is an isolated node, which has no incoming and no outgoing sequence flows.",
+      "suggestion": "Connect '8:inclusivegateway:{O}' to the process, either according to the process description, add an incoming sequence flow to a end-event, from a preceding element add an outgoing flow to a following one for a start-event, add appropriate incoming and outgoing edge(s) to the node if it is neither start nor end, or remove the node if it is not needed.",
+      "involvedNodes": [
+        {
+          "key": "8:inclusivegateway:{O}",
+          "label": "O",
+          "type": "inclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": []
+    },
+    {
+      "errorId": "CON-04",
+      "errorName": "Unreachable Node",
+      "category": "Connectivity and Reachability",
+      "severity": "error",
+      "scope": "main",
+      "message": "Node '8:inclusivegateway:{O}' is not reachable from any start event in its scope.",
+      "suggestion": "Try connect '8:inclusivegateway:{O}' to the flow so it becomes reachable from start, or remove it if it is not needed.",
+      "involvedNodes": [
+        {
+          "key": "8:inclusivegateway:{O}",
+          "label": "O",
+          "type": "inclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": []
+    },
+    {
+      "errorId": "GTW-05",
+      "errorName": "Gateway Used as Both Split and Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Gateway '5:inclusivegateway:{O}' is used as both split and join.",
+      "suggestion": "Gateway '5:inclusivegateway:{O}' played two roles (split and join). Try to add a split gateway after it and carry on the outgoing sequence flows of it. This current gateway keep the merging function, add a single sequence flow from current to the new generated split gateway.",
+      "involvedNodes": [
+        {
+          "key": "5:inclusivegateway:{O}",
+          "label": "O",
+          "type": "inclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "6:task",
+          "target": "5:inclusivegateway",
+          "condition": null
+        },
+        {
+          "source": "7:task",
+          "target": "5:inclusivegateway",
+          "condition": null
+        },
+        {
+          "source": "5:inclusivegateway",
+          "target": "9:task",
+          "condition": null
+        },
+        {
+          "source": "5:inclusivegateway",
+          "target": "10:task",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "OR-01",
+      "errorName": "Missing Condition on OR Outgoing Flow",
+      "category": "Inclusive Gateway (OR) Issues",
+      "severity": "error",
+      "scope": "main",
+      "message": "OR gateway '2:inclusivegateway:{O}' has 2 outgoing flow(s) without a condition (at most one default flow is allowed).",
+      "suggestion": "Add a condition label to each unlabelled outgoing flow of OR gateway '2:inclusivegateway:{O}' (syntax: '-->|condition|'); at most one flow may stay unlabelled as the default.",
+      "involvedNodes": [
+        {
+          "key": "2:inclusivegateway:{O}",
+          "label": "O",
+          "type": "inclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "2:inclusivegateway",
+          "target": "3:task",
+          "condition": null
+        },
+        {
+          "source": "2:inclusivegateway",
+          "target": "4:task",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "OR-01",
+      "errorName": "Missing Condition on OR Outgoing Flow",
+      "category": "Inclusive Gateway (OR) Issues",
+      "severity": "error",
+      "scope": "main",
+      "message": "OR gateway '5:inclusivegateway:{O}' has 2 outgoing flow(s) without a condition (at most one default flow is allowed).",
+      "suggestion": "Add a condition label to each unlabelled outgoing flow of OR gateway '5:inclusivegateway:{O}' (syntax: '-->|condition|'); at most one flow may stay unlabelled as the default.",
+      "involvedNodes": [
+        {
+          "key": "5:inclusivegateway:{O}",
+          "label": "O",
+          "type": "inclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "5:inclusivegateway",
+          "target": "9:task",
+          "condition": null
+        },
+        {
+          "source": "5:inclusivegateway",
+          "target": "10:task",
+          "condition": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,300 @@
+{
+  "meta": {
+    "file": "/Users/xuan/Documents/thesis/llm-generated-mermaid-models/gpt-4o/mad150/startup_due_diligence_for_a_venture_capitalist_92.txt",
+    "timestamp": "2026-09-14T09:13:50.669743+02:00[Europe/Berlin]",
+    "nodeCount": 24,
+    "edgeCount": 30,
+    "errorCount": 4,
+    "warningCount": 4,
+    "totalIssues": 8
+  },
+  "issues": [
+    {
+      "errorId": "GTW-02",
+      "errorName": "Implicit Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Non-gateway node '23:endevent:(((End)))' has 2 incoming flows (implicit join).",
+      "suggestion": "Any non-gateway node shouldn't have more than one incoming sequence flows. Insert an appropriate gateway before '23:endevent:(((End)))' and move its multiple incoming flows through that gateway.",
+      "involvedNodes": [
+        {
+          "key": "23:endevent:(((End)))",
+          "label": "End",
+          "type": "endevent",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "21:task",
+          "target": "23:endevent",
+          "condition": null
+        },
+        {
+          "source": "22:task",
+          "target": "23:endevent",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-05",
+      "errorName": "Gateway Used as Both Split and Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Gateway '7:inclusivegateway:{O}' is used as both split and join.",
+      "suggestion": "Gateway '7:inclusivegateway:{O}' played two roles (split and join). Try to add a split gateway after it and carry on the outgoing sequence flows of it. This current gateway keep the merging function, add a single sequence flow from current to the new generated split gateway.",
+      "involvedNodes": [
+        {
+          "key": "7:inclusivegateway:{O}",
+          "label": "O",
+          "type": "inclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "4:task",
+          "target": "7:inclusivegateway",
+          "condition": null
+        },
+        {
+          "source": "5:task",
+          "target": "7:inclusivegateway",
+          "condition": null
+        },
+        {
+          "source": "6:task",
+          "target": "7:inclusivegateway",
+          "condition": null
+        },
+        {
+          "source": "7:inclusivegateway",
+          "target": "8:task",
+          "condition": null
+        },
+        {
+          "source": "7:inclusivegateway",
+          "target": "9:task",
+          "condition": null
+        },
+        {
+          "source": "7:inclusivegateway",
+          "target": "10:task",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-05",
+      "errorName": "Gateway Used as Both Split and Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Gateway '15:inclusivegateway:{O}' is used as both split and join.",
+      "suggestion": "Gateway '15:inclusivegateway:{O}' played two roles (split and join). Try to add a split gateway after it and carry on the outgoing sequence flows of it. This current gateway keep the merging function, add a single sequence flow from current to the new generated split gateway.",
+      "involvedNodes": [
+        {
+          "key": "15:inclusivegateway:{O}",
+          "label": "O",
+          "type": "inclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "14:parallelgateway",
+          "target": "15:inclusivegateway",
+          "condition": null
+        },
+        {
+          "source": "8:task",
+          "target": "15:inclusivegateway",
+          "condition": null
+        },
+        {
+          "source": "10:task",
+          "target": "15:inclusivegateway",
+          "condition": null
+        },
+        {
+          "source": "15:inclusivegateway",
+          "target": "16:task",
+          "condition": null
+        },
+        {
+          "source": "15:inclusivegateway",
+          "target": "17:task",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-05",
+      "errorName": "Gateway Used as Both Split and Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Gateway '20:inclusivegateway:{O}' is used as both split and join.",
+      "suggestion": "Gateway '20:inclusivegateway:{O}' played two roles (split and join). Try to add a split gateway after it and carry on the outgoing sequence flows of it. This current gateway keep the merging function, add a single sequence flow from current to the new generated split gateway.",
+      "involvedNodes": [
+        {
+          "key": "20:inclusivegateway:{O}",
+          "label": "O",
+          "type": "inclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "18:task",
+          "target": "20:inclusivegateway",
+          "condition": null
+        },
+        {
+          "source": "19:task",
+          "target": "20:inclusivegateway",
+          "condition": null
+        },
+        {
+          "source": "20:inclusivegateway",
+          "target": "21:task",
+          "condition": null
+        },
+        {
+          "source": "20:inclusivegateway",
+          "target": "22:task",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "OR-01",
+      "errorName": "Missing Condition on OR Outgoing Flow",
+      "category": "Inclusive Gateway (OR) Issues",
+      "severity": "error",
+      "scope": "main",
+      "message": "OR gateway '3:inclusivegateway:{O}' has 3 outgoing flow(s) without a condition (at most one default flow is allowed).",
+      "suggestion": "Add a condition label to each unlabelled outgoing flow of OR gateway '3:inclusivegateway:{O}' (syntax: '-->|condition|'); at most one flow may stay unlabelled as the default.",
+      "involvedNodes": [
+        {
+          "key": "3:inclusivegateway:{O}",
+          "label": "O",
+          "type": "inclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "3:inclusivegateway",
+          "target": "4:task",
+          "condition": null
+        },
+        {
+          "source": "3:inclusivegateway",
+          "target": "5:task",
+          "condition": null
+        },
+        {
+          "source": "3:inclusivegateway",
+          "target": "6:task",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "OR-01",
+      "errorName": "Missing Condition on OR Outgoing Flow",
+      "category": "Inclusive Gateway (OR) Issues",
+      "severity": "error",
+      "scope": "main",
+      "message": "OR gateway '7:inclusivegateway:{O}' has 3 outgoing flow(s) without a condition (at most one default flow is allowed).",
+      "suggestion": "Add a condition label to each unlabelled outgoing flow of OR gateway '7:inclusivegateway:{O}' (syntax: '-->|condition|'); at most one flow may stay unlabelled as the default.",
+      "involvedNodes": [
+        {
+          "key": "7:inclusivegateway:{O}",
+          "label": "O",
+          "type": "inclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "7:inclusivegateway",
+          "target": "8:task",
+          "condition": null
+        },
+        {
+          "source": "7:inclusivegateway",
+          "target": "9:task",
+          "condition": null
+        },
+        {
+          "source": "7:inclusivegateway",
+          "target": "10:task",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "OR-01",
+      "errorName": "Missing Condition on OR Outgoing Flow",
+      "category": "Inclusive Gateway (OR) Issues",
+      "severity": "error",
+      "scope": "main",
+      "message": "OR gateway '15:inclusivegateway:{O}' has 2 outgoing flow(s) without a condition (at most one default flow is allowed).",
+      "suggestion": "Add a condition label to each unlabelled outgoing flow of OR gateway '15:inclusivegateway:{O}' (syntax: '-->|condition|'); at most one flow may stay unlabelled as the default.",
+      "involvedNodes": [
+        {
+          "key": "15:inclusivegateway:{O}",
+          "label": "O",
+          "type": "inclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "15:inclusivegateway",
+          "target": "16:task",
+          "condition": null
+        },
+        {
+          "source": "15:inclusivegateway",
+          "target": "17:task",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "OR-01",
+      "errorName": "Missing Condition on OR Outgoing Flow",
+      "category": "Inclusive Gateway (OR) Issues",
+      "severity": "error",
+      "scope": "main",
+      "message": "OR gateway '20:inclusivegateway:{O}' has 2 outgoing flow(s) without a condition (at most one default flow is allowed).",
+      "suggestion": "Add a condition label to each unlabelled outgoing flow of OR gateway '20:inclusivegateway:{O}' (syntax: '-->|condition|'); at most one flow may stay unlabelled as the default.",
+      "involvedNodes": [
+        {
+          "key": "20:inclusivegateway:{O}",
+          "label": "O",
+          "type": "inclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "20:inclusivegateway",
+          "target": "21:task",
+          "condition": null
+        },
+        {
+          "source": "20:inclusivegateway",
+          "target": "22:task",
+          "condition": null
+        }
+      ]
+    }
+  ]
+}

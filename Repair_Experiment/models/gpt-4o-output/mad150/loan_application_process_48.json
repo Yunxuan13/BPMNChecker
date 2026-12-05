@@ -1,0 +1,76 @@
+{
+  "meta": {
+    "file": "/Users/xuan/Documents/thesis/llm-generated-mermaid-models/gpt-4o/mad150/loan_application_process_48.txt",
+    "timestamp": "2026-09-14T09:13:50.716317+02:00[Europe/Berlin]",
+    "nodeCount": 14,
+    "edgeCount": 16,
+    "errorCount": 0,
+    "warningCount": 2,
+    "totalIssues": 2
+  },
+  "issues": [
+    {
+      "errorId": "GTW-02",
+      "errorName": "Implicit Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Non-gateway node '7:task:(Begin Underwriting Process)' has 2 incoming flows (implicit join).",
+      "suggestion": "Any non-gateway node shouldn't have more than one incoming sequence flows. Insert an appropriate gateway before '7:task:(Begin Underwriting Process)' and move its multiple incoming flows through that gateway.",
+      "involvedNodes": [
+        {
+          "key": "7:task:(Begin Underwriting Process)",
+          "label": "Begin Underwriting Process",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "6:task",
+          "target": "7:task",
+          "condition": null
+        },
+        {
+          "source": "5:task",
+          "target": "7:task",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-02",
+      "errorName": "Implicit Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Non-gateway node '12:task:(Receive Loan Funds)' has 3 incoming flows (implicit join).",
+      "suggestion": "Any non-gateway node shouldn't have more than one incoming sequence flows. Insert an appropriate gateway before '12:task:(Receive Loan Funds)' and move its multiple incoming flows through that gateway.",
+      "involvedNodes": [
+        {
+          "key": "12:task:(Receive Loan Funds)",
+          "label": "Receive Loan Funds",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "9:task",
+          "target": "12:task",
+          "condition": null
+        },
+        {
+          "source": "10:task",
+          "target": "12:task",
+          "condition": null
+        },
+        {
+          "source": "11:task",
+          "target": "12:task",
+          "condition": null
+        }
+      ]
+    }
+  ]
+}

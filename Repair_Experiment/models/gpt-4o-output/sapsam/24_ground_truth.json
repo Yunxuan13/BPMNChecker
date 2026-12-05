@@ -1,0 +1,71 @@
+{
+  "meta": {
+    "file": "/Users/xuan/Documents/thesis/llm-generated-mermaid-models/gpt-4o/sapsam/24_ground_truth.txt",
+    "timestamp": "2026-09-14T09:13:50.844709+02:00[Europe/Berlin]",
+    "nodeCount": 13,
+    "edgeCount": 13,
+    "errorCount": 0,
+    "warningCount": 2,
+    "totalIssues": 2
+  },
+  "issues": [
+    {
+      "errorId": "GTW-02",
+      "errorName": "Implicit Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Non-gateway node '3:task:(Review Content)' has 2 incoming flows (implicit join).",
+      "suggestion": "Any non-gateway node shouldn't have more than one incoming sequence flows. Insert an appropriate gateway before '3:task:(Review Content)' and move its multiple incoming flows through that gateway.",
+      "involvedNodes": [
+        {
+          "key": "3:task:(Review Content)",
+          "label": "Review Content",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "2:task",
+          "target": "3:task",
+          "condition": null
+        },
+        {
+          "source": "9:exclusivegateway",
+          "target": "3:task",
+          "condition": "Negative Evaluation"
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-06",
+      "errorName": "Redundant Gateway",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Gateway '7:parallelgateway:{AND}' has exactly one incoming and one outgoing flow and has no routing effect.",
+      "suggestion": "Remove gateway '7:parallelgateway:{AND}' and connect its incoming flow's source directly to its outgoing flow's target.",
+      "involvedNodes": [
+        {
+          "key": "7:parallelgateway:{AND}",
+          "label": "AND",
+          "type": "parallelgateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "6:task",
+          "target": "7:parallelgateway",
+          "condition": null
+        },
+        {
+          "source": "7:parallelgateway",
+          "target": "11:endevent",
+          "condition": null
+        }
+      ]
+    }
+  ]
+}

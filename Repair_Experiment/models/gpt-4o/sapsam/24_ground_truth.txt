@@ -1,0 +1,29 @@
+
+graph LR
+  0:startevent:((startevent))
+  1:task:(Identify Outdated Website)
+  2:task:(Analyze Current Content)
+  3:task:(Review Content)
+  4:parallelgateway:{AND}
+  5:task:(Design New Content)
+  6:task:(Update Existing Content)
+  7:parallelgateway:{AND}
+  8:task:(Evaluate Content)
+  9:exclusivegateway:{x}
+  10:task:(Inform Management)
+  11:endevent:(((Website Up-to-Date)))
+  12:endevent:(((No Improvements Needed)))
+
+  0:startevent:((startevent)) --> 1:task:(Identify Outdated Website)
+  1:task:(Identify Outdated Website) --> 2:task:(Analyze Current Content)
+  2:task:(Analyze Current Content) --> 3:task:(Review Content)
+  3:task:(Review Content) --> 4:parallelgateway:{AND}
+  4:parallelgateway:{AND} --> 5:task:(Design New Content)
+  4:parallelgateway:{AND} --> 8:task:(Evaluate Content)
+  5:task:(Design New Content) --> 6:task:(Update Existing Content)
+  6:task:(Update Existing Content) --> 7:parallelgateway:{AND}
+  8:task:(Evaluate Content) --> 9:exclusivegateway:{x}
+  7:parallelgateway:{AND} --> 11:endevent:(((Website Up-to-Date)))
+  9:exclusivegateway:{x} --> |Positive Evaluation| 10:task:(Inform Management)
+  9:exclusivegateway:{x} --> |Negative Evaluation| 3:task:(Review Content)
+  10:task:(Inform Management) --> 12:endevent:(((No Improvements Needed)))

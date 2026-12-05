@@ -1,0 +1,240 @@
+{
+  "meta": {
+    "file": "/Users/xuan/Documents/thesis/Evaluation/Repair_Experiment/models/repair-gpt4o-output/general/sapsam/59_ground_truth.txt",
+    "timestamp": "2026-09-16T10:00:09.166647+02:00[Europe/Berlin]",
+    "nodeCount": 23,
+    "edgeCount": 25,
+    "errorCount": 2,
+    "warningCount": 4,
+    "totalIssues": 6
+  },
+  "issues": [
+    {
+      "errorId": "CON-01",
+      "errorName": "Isolated Node",
+      "category": "Connectivity and Reachability",
+      "severity": "error",
+      "scope": "main",
+      "message": "Node '7:exclusivegateway:{x}' is an isolated node, which has no incoming and no outgoing sequence flows.",
+      "suggestion": "Connect '7:exclusivegateway:{x}' to the process, either according to the process description, add an incoming sequence flow to a end-event, from a preceding element add an outgoing flow to a following one for a start-event, add appropriate incoming and outgoing edge(s) to the node if it is neither start nor end, or remove the node if it is not needed.",
+      "involvedNodes": [
+        {
+          "key": "7:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": []
+    },
+    {
+      "errorId": "CON-04",
+      "errorName": "Unreachable Node",
+      "category": "Connectivity and Reachability",
+      "severity": "error",
+      "scope": "main",
+      "message": "Node '7:exclusivegateway:{x}' is not reachable from any start event in its scope.",
+      "suggestion": "Try connect '7:exclusivegateway:{x}' to the flow so it becomes reachable from start, or remove it if it is not needed.",
+      "involvedNodes": [
+        {
+          "key": "7:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": []
+    },
+    {
+      "errorId": "GTW-02",
+      "errorName": "Implicit Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Non-gateway node '15:task:(Send Rejection - Bank B)' has 2 incoming flows (implicit join).",
+      "suggestion": "Any non-gateway node shouldn't have more than one incoming sequence flows. Insert an appropriate gateway before '15:task:(Send Rejection - Bank B)' and move its multiple incoming flows through that gateway.",
+      "involvedNodes": [
+        {
+          "key": "15:task:(Send Rejection - Bank B)",
+          "label": "Send Rejection - Bank B",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "11:exclusivegateway",
+          "target": "15:task",
+          "condition": "Income Not in Range"
+        },
+        {
+          "source": "22:exclusivegateway",
+          "target": "15:task",
+          "condition": "Loan > 20x Income"
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-04",
+      "errorName": "Gateway Nesting Violation",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Merge Node '15:task:(Send Rejection - Bank B)' joins 2 split gateways: ['11:exclusivegateway:{x}', '22:exclusivegateway:{x}'], there exist violated nesting issues.",
+      "suggestion": "Restructure the blocks that violated the single-enter single-exit. Join node '15:task:(Send Rejection - Bank B)' should not merge more than one split gateway. Also, it cannot merge only part of branches while the other branches do not stop at OTHER end event than current branches'. Involved split nodes are: ['11:exclusivegateway:{x}', '22:exclusivegateway:{x}']. Try to close inner block before merging outer blocks. All branches that terminate at the same end event should converge at one and only one common merge node. Many splits merge at one join gateway is also not recommended, even if all branches are correctly merged.",
+      "involvedNodes": [
+        {
+          "key": "15:task:(Send Rejection - Bank B)",
+          "label": "Send Rejection - Bank B",
+          "type": "task",
+          "subprocess": null
+        },
+        {
+          "key": "11:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        },
+        {
+          "key": "22:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "11:exclusivegateway",
+          "target": "15:task",
+          "condition": "Income Not in Range"
+        },
+        {
+          "source": "22:exclusivegateway",
+          "target": "15:task",
+          "condition": "Loan > 20x Income"
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-04",
+      "errorName": "Gateway Nesting Violation",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Merge Node '21:exclusivegateway:{x}' joins 3 split gateways: ['9:exclusivegateway:{x}', '11:exclusivegateway:{x}', '22:exclusivegateway:{x}'], there exist violated nesting issues.",
+      "suggestion": "Restructure the blocks that violated the single-enter single-exit. Join node '21:exclusivegateway:{x}' should not merge more than one split gateway. Also, it cannot merge only part of branches while the other branches do not stop at OTHER end event than current branches'. Involved split nodes are: ['9:exclusivegateway:{x}', '11:exclusivegateway:{x}', '22:exclusivegateway:{x}']. Try to close inner block before merging outer blocks. All branches that terminate at the same end event should converge at one and only one common merge node. Many splits merge at one join gateway is also not recommended, even if all branches are correctly merged.",
+      "involvedNodes": [
+        {
+          "key": "21:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        },
+        {
+          "key": "9:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        },
+        {
+          "key": "11:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        },
+        {
+          "key": "22:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "9:exclusivegateway",
+          "target": "14:task",
+          "condition": "Loan > 20x Income"
+        },
+        {
+          "source": "14:task",
+          "target": "21:exclusivegateway",
+          "condition": null
+        },
+        {
+          "source": "9:exclusivegateway",
+          "target": "12:task",
+          "condition": "Loan <= 20x Income"
+        },
+        {
+          "source": "12:task",
+          "target": "16:task",
+          "condition": null
+        },
+        {
+          "source": "16:task",
+          "target": "21:exclusivegateway",
+          "condition": null
+        },
+        {
+          "source": "11:exclusivegateway",
+          "target": "15:task",
+          "condition": "Income Not in Range"
+        },
+        {
+          "source": "15:task",
+          "target": "21:exclusivegateway",
+          "condition": null
+        },
+        {
+          "source": "22:exclusivegateway",
+          "target": "15:task",
+          "condition": "Loan > 20x Income"
+        },
+        {
+          "source": "22:exclusivegateway",
+          "target": "13:task",
+          "condition": "Loan <= 20x Income"
+        },
+        {
+          "source": "13:task",
+          "target": "17:task",
+          "condition": null
+        },
+        {
+          "source": "17:task",
+          "target": "21:exclusivegateway",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-06",
+      "errorName": "Redundant Gateway",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Gateway '18:parallelgateway:{AND}' has exactly one incoming and one outgoing flow and has no routing effect.",
+      "suggestion": "Remove gateway '18:parallelgateway:{AND}' and connect its incoming flow's source directly to its outgoing flow's target.",
+      "involvedNodes": [
+        {
+          "key": "18:parallelgateway:{AND}",
+          "label": "AND",
+          "type": "parallelgateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "21:exclusivegateway",
+          "target": "18:parallelgateway",
+          "condition": null
+        },
+        {
+          "source": "18:parallelgateway",
+          "target": "19:task",
+          "condition": null
+        }
+      ]
+    }
+  ]
+}

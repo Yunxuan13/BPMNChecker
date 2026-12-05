@@ -1,0 +1,146 @@
+{
+  "meta": {
+    "file": "/Users/xuan/Documents/thesis/Evaluation/Repair_Experiment/models/repair-gpt4o-output/report/realset/V_k08.txt",
+    "timestamp": "2026-09-15T21:41:41.323042+02:00[Europe/Berlin]",
+    "nodeCount": 19,
+    "edgeCount": 23,
+    "errorCount": 0,
+    "warningCount": 4,
+    "totalIssues": 4
+  },
+  "issues": [
+    {
+      "errorId": "GTW-02",
+      "errorName": "Implicit Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Non-gateway node '3:task:(Select Products)' has 3 incoming flows (implicit join).",
+      "suggestion": "Any non-gateway node shouldn't have more than one incoming sequence flows. Insert an appropriate gateway before '3:task:(Select Products)' and move its multiple incoming flows through that gateway.",
+      "involvedNodes": [
+        {
+          "key": "3:task:(Select Products)",
+          "label": "Select Products",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "19:exclusivegateway",
+          "target": "3:task",
+          "condition": null
+        },
+        {
+          "source": "19:exclusivegateway",
+          "target": "3:task",
+          "condition": "More Products"
+        },
+        {
+          "source": "6:exclusivegateway",
+          "target": "3:task",
+          "condition": "More Products"
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-02",
+      "errorName": "Implicit Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Non-gateway node '12:task:(Enter Billing Address)' has 2 incoming flows (implicit join).",
+      "suggestion": "Any non-gateway node shouldn't have more than one incoming sequence flows. Insert an appropriate gateway before '12:task:(Enter Billing Address)' and move its multiple incoming flows through that gateway.",
+      "involvedNodes": [
+        {
+          "key": "12:task:(Enter Billing Address)",
+          "label": "Enter Billing Address",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "11:exclusivegateway",
+          "target": "12:task",
+          "condition": "Different Billing Address"
+        },
+        {
+          "source": "11:exclusivegateway",
+          "target": "12:task",
+          "condition": "Same as Shipping Address"
+        }
+      ]
+    },
+    {
+      "errorId": "EDGE-01",
+      "errorName": "Duplicate Sequence Flow",
+      "category": "Edge Issues",
+      "severity": "warning",
+      "scope": "global",
+      "message": "2 sequence flows are between '19:exclusivegateway:{x}' and '3:task:(Select Products)', which is redundant.",
+      "suggestion": "Remove the duplicate sequence flow between node with key (without label block) '19:exclusivegateway' and '3:task', keep only single flow with accurate condition if it is needed.",
+      "involvedNodes": [
+        {
+          "key": "19:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        },
+        {
+          "key": "3:task:(Select Products)",
+          "label": "Select Products",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "19:exclusivegateway",
+          "target": "3:task",
+          "condition": null
+        },
+        {
+          "source": "19:exclusivegateway",
+          "target": "3:task",
+          "condition": "More Products"
+        }
+      ]
+    },
+    {
+      "errorId": "EDGE-01",
+      "errorName": "Duplicate Sequence Flow",
+      "category": "Edge Issues",
+      "severity": "warning",
+      "scope": "global",
+      "message": "2 sequence flows are between '11:exclusivegateway:{x}' and '12:task:(Enter Billing Address)', which is redundant.",
+      "suggestion": "Remove the duplicate sequence flow between node with key (without label block) '11:exclusivegateway' and '12:task', keep only single flow with accurate condition if it is needed.",
+      "involvedNodes": [
+        {
+          "key": "11:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        },
+        {
+          "key": "12:task:(Enter Billing Address)",
+          "label": "Enter Billing Address",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "11:exclusivegateway",
+          "target": "12:task",
+          "condition": "Different Billing Address"
+        },
+        {
+          "source": "11:exclusivegateway",
+          "target": "12:task",
+          "condition": "Same as Shipping Address"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,187 @@
+{
+  "meta": {
+    "file": "/Users/xuan/Documents/thesis/Evaluation/Repair_Experiment/models/repair-gpt4o-output/general/domains/gdpr_5_right_to_withdraw.txt",
+    "timestamp": "2026-09-16T10:00:09.079574+02:00[Europe/Berlin]",
+    "nodeCount": 12,
+    "edgeCount": 14,
+    "errorCount": 0,
+    "warningCount": 5,
+    "totalIssues": 5
+  },
+  "issues": [
+    {
+      "errorId": "GTW-01",
+      "errorName": "Implicit Split",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Non-gateway node '5:task:(Communicate the withdraw)' has 2 outgoing flows (implicit split).",
+      "suggestion": "Any non-gateway node shouldn't have more than one outgoing sequence flows. Insert an appropriate gateway after '5:task:(Communicate the withdraw)' and move its multiple outgoing flows onto that gateway.",
+      "involvedNodes": [
+        {
+          "key": "5:task:(Communicate the withdraw)",
+          "label": "Communicate the withdraw",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "5:task",
+          "target": "10:exclusivegateway",
+          "condition": null
+        },
+        {
+          "source": "5:task",
+          "target": "11:endevent",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-02",
+      "errorName": "Implicit Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Non-gateway node '4:task:(Stop using withdrawn data)' has 2 incoming flows (implicit join).",
+      "suggestion": "Any non-gateway node shouldn't have more than one incoming sequence flows. Insert an appropriate gateway before '4:task:(Stop using withdrawn data)' and move its multiple incoming flows through that gateway.",
+      "involvedNodes": [
+        {
+          "key": "4:task:(Stop using withdrawn data)",
+          "label": "Stop using withdrawn data",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "3:exclusivegateway",
+          "target": "4:task",
+          "condition": "Relevant"
+        },
+        {
+          "source": "9:task",
+          "target": "4:task",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-02",
+      "errorName": "Implicit Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Non-gateway node '11:endevent:(((End)))' has 2 incoming flows (implicit join).",
+      "suggestion": "Any non-gateway node shouldn't have more than one incoming sequence flows. Insert an appropriate gateway before '11:endevent:(((End)))' and move its multiple incoming flows through that gateway.",
+      "involvedNodes": [
+        {
+          "key": "11:endevent:(((End)))",
+          "label": "End",
+          "type": "endevent",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "10:exclusivegateway",
+          "target": "11:endevent",
+          "condition": null
+        },
+        {
+          "source": "5:task",
+          "target": "11:endevent",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-04",
+      "errorName": "Gateway Nesting Violation",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Merge Node '4:task:(Stop using withdrawn data)' joins 2 split gateways: ['3:exclusivegateway:{x}', '6:exclusivegateway:{x}'], there exist violated nesting issues.",
+      "suggestion": "Restructure the blocks that violated the single-enter single-exit. Join node '4:task:(Stop using withdrawn data)' should not merge more than one split gateway. Also, it cannot merge only part of branches while the other branches do not stop at OTHER end event than current branches'. Involved split nodes are: ['3:exclusivegateway:{x}', '6:exclusivegateway:{x}']. Try to close inner block before merging outer blocks. All branches that terminate at the same end event should converge at one and only one common merge node. Many splits merge at one join gateway is also not recommended, even if all branches are correctly merged.",
+      "involvedNodes": [
+        {
+          "key": "4:task:(Stop using withdrawn data)",
+          "label": "Stop using withdrawn data",
+          "type": "task",
+          "subprocess": null
+        },
+        {
+          "key": "3:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        },
+        {
+          "key": "6:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "3:exclusivegateway",
+          "target": "4:task",
+          "condition": "Relevant"
+        },
+        {
+          "source": "6:exclusivegateway",
+          "target": "9:task",
+          "condition": "Continue"
+        },
+        {
+          "source": "9:task",
+          "target": "4:task",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-04",
+      "errorName": "Gateway Nesting Violation",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Merge Node '10:exclusivegateway:{x}' joins 2 split gateways: ['5:task:(Communicate the withdraw)', '6:exclusivegateway:{x}'], there exist violated nesting issues.",
+      "suggestion": "Restructure the blocks that violated the single-enter single-exit. Join node '10:exclusivegateway:{x}' should not merge more than one split gateway. Also, it cannot merge only part of branches while the other branches do not stop at OTHER end event than current branches'. Involved split nodes are: ['5:task:(Communicate the withdraw)', '6:exclusivegateway:{x}']. Try to close inner block before merging outer blocks. All branches that terminate at the same end event should converge at one and only one common merge node. Many splits merge at one join gateway is also not recommended, even if all branches are correctly merged.",
+      "involvedNodes": [
+        {
+          "key": "10:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        },
+        {
+          "key": "5:task:(Communicate the withdraw)",
+          "label": "Communicate the withdraw",
+          "type": "task",
+          "subprocess": null
+        },
+        {
+          "key": "6:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "5:task",
+          "target": "10:exclusivegateway",
+          "condition": null
+        },
+        {
+          "source": "6:exclusivegateway",
+          "target": "10:exclusivegateway",
+          "condition": "Do Not Continue"
+        }
+      ]
+    }
+  ]
+}

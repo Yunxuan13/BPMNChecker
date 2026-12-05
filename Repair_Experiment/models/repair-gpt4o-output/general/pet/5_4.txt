@@ -1,0 +1,35 @@
+graph LR
+0:startevent:((Start))
+1:task:(Submit Expense Report)
+2:task:(Automated Rule Check)
+3:exclusivegateway:{x}
+4:task:(Supervisor Review)
+5:exclusivegateway:{x}
+6:task:(Edit Report)
+7:task:(Treasurer Review)
+8:exclusivegateway:{x}
+9:task:(Process Expenses)
+10:task:(Link to Payment System)
+11:task:(Wait for Payment Confirmation)
+12:endevent:(((End)))
+13:exclusivegateway:{x}
+14:exclusivegateway:{x}
+
+0:startevent:((Start)) --> 1:task:(Submit Expense Report)
+1:task:(Submit Expense Report) --> 2:task:(Automated Rule Check)
+2:task:(Automated Rule Check) --> 3:exclusivegateway:{x}
+3:exclusivegateway:{x} --> |Approved| 7:task:(Treasurer Review)
+3:exclusivegateway:{x} --> |Rejected| 6:task:(Edit Report)
+3:exclusivegateway:{x} --> |Needs Review| 4:task:(Supervisor Review)
+4:task:(Supervisor Review) --> 5:exclusivegateway:{x}
+5:exclusivegateway:{x} --> |Approved| 7:task:(Treasurer Review)
+5:exclusivegateway:{x} --> |Rejected| 6:task:(Edit Report)
+6:task:(Edit Report) --> 4:task:(Supervisor Review)
+7:task:(Treasurer Review) --> 8:exclusivegateway:{x}
+8:exclusivegateway:{x} --> |All Receipts Match| 9:task:(Process Expenses)
+8:exclusivegateway:{x} --> |Receipts Missing| 6:task:(Edit Report)
+9:task:(Process Expenses) --> 13:exclusivegateway:{x}
+13:exclusivegateway:{x} --> 10:task:(Link to Payment System)
+10:task:(Link to Payment System) --> 14:exclusivegateway:{x}
+14:exclusivegateway:{x} --> 11:task:(Wait for Payment Confirmation)
+11:task:(Wait for Payment Confirmation) --> 12:endevent:(((End)))

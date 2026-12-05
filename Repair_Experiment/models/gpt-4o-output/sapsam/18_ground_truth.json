@@ -1,0 +1,67 @@
+{
+  "meta": {
+    "file": "/Users/xuan/Documents/thesis/llm-generated-mermaid-models/gpt-4o/sapsam/18_ground_truth.txt",
+    "timestamp": "2026-09-14T09:13:50.881844+02:00[Europe/Berlin]",
+    "nodeCount": 12,
+    "edgeCount": 15,
+    "errorCount": 0,
+    "warningCount": 1,
+    "totalIssues": 1
+  },
+  "issues": [
+    {
+      "errorId": "GTW-05",
+      "errorName": "Gateway Used as Both Split and Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Gateway '5:exclusivegateway:{x}' is used as both split and join.",
+      "suggestion": "Gateway '5:exclusivegateway:{x}' played two roles (split and join). Try to add a split gateway after it and carry on the outgoing sequence flows of it. This current gateway keep the merging function, add a single sequence flow from current to the new generated split gateway.",
+      "involvedNodes": [
+        {
+          "key": "5:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "4:task",
+          "target": "5:exclusivegateway",
+          "condition": null
+        },
+        {
+          "source": "8:task",
+          "target": "5:exclusivegateway",
+          "condition": null
+        },
+        {
+          "source": "9:task",
+          "target": "5:exclusivegateway",
+          "condition": null
+        },
+        {
+          "source": "10:task",
+          "target": "5:exclusivegateway",
+          "condition": null
+        },
+        {
+          "source": "11:task",
+          "target": "5:exclusivegateway",
+          "condition": null
+        },
+        {
+          "source": "5:exclusivegateway",
+          "target": "6:endevent",
+          "condition": "Installation Possible"
+        },
+        {
+          "source": "5:exclusivegateway",
+          "target": "7:exclusivegateway",
+          "condition": "Installation Not Possible"
+        }
+      ]
+    }
+  ]
+}

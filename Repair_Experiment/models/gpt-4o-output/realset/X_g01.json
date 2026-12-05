@@ -1,0 +1,218 @@
+{
+  "meta": {
+    "file": "/Users/xuan/Documents/thesis/llm-generated-mermaid-models/gpt-4o/realset/X_g01.txt",
+    "timestamp": "2026-09-14T09:13:50.821411+02:00[Europe/Berlin]",
+    "nodeCount": 18,
+    "edgeCount": 21,
+    "errorCount": 0,
+    "warningCount": 5,
+    "totalIssues": 5
+  },
+  "issues": [
+    {
+      "errorId": "GTW-02",
+      "errorName": "Implicit Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Non-gateway node '10:task:(Request Activation)' has 2 incoming flows (implicit join).",
+      "suggestion": "Any non-gateway node shouldn't have more than one incoming sequence flows. Insert an appropriate gateway before '10:task:(Request Activation)' and move its multiple incoming flows through that gateway.",
+      "involvedNodes": [
+        {
+          "key": "10:task:(Request Activation)",
+          "label": "Request Activation",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "6:exclusivegateway",
+          "target": "10:task",
+          "condition": "Not Registered"
+        },
+        {
+          "source": "8:exclusivegateway",
+          "target": "10:task",
+          "condition": "Not Eligible"
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-02",
+      "errorName": "Implicit Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Non-gateway node '12:task:(Log into Account)' has 3 incoming flows (implicit join).",
+      "suggestion": "Any non-gateway node shouldn't have more than one incoming sequence flows. Insert an appropriate gateway before '12:task:(Log into Account)' and move its multiple incoming flows through that gateway.",
+      "involvedNodes": [
+        {
+          "key": "12:task:(Log into Account)",
+          "label": "Log into Account",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "4:exclusivegateway",
+          "target": "12:task",
+          "condition": "Account Exists"
+        },
+        {
+          "source": "9:task",
+          "target": "12:task",
+          "condition": null
+        },
+        {
+          "source": "11:task",
+          "target": "12:task",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-02",
+      "errorName": "Implicit Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Non-gateway node '17:endevent:(((End)))' has 2 incoming flows (implicit join).",
+      "suggestion": "Any non-gateway node shouldn't have more than one incoming sequence flows. Insert an appropriate gateway before '17:endevent:(((End)))' and move its multiple incoming flows through that gateway.",
+      "involvedNodes": [
+        {
+          "key": "17:endevent:(((End)))",
+          "label": "End",
+          "type": "endevent",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "2:exclusivegateway",
+          "target": "17:endevent",
+          "condition": "No Slots"
+        },
+        {
+          "source": "16:task",
+          "target": "17:endevent",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-04",
+      "errorName": "Gateway Nesting Violation",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Merge Node '10:task:(Request Activation)' joins 2 split gateways: ['6:exclusivegateway:{x}', '8:exclusivegateway:{x}'], there exist violated nesting issues.",
+      "suggestion": "Restructure the blocks that violated the single-enter single-exit. Join node '10:task:(Request Activation)' should not merge more than one split gateway. Also, it cannot merge only part of branches while the other branches do not stop at OTHER end event than current branches'. Involved split nodes are: ['6:exclusivegateway:{x}', '8:exclusivegateway:{x}']. Try to close inner block before merging outer blocks. All branches that terminate at the same end event should converge at one and only one common merge node. Many splits merge at one join gateway is also not recommended, even if all branches are correctly merged.",
+      "involvedNodes": [
+        {
+          "key": "10:task:(Request Activation)",
+          "label": "Request Activation",
+          "type": "task",
+          "subprocess": null
+        },
+        {
+          "key": "6:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        },
+        {
+          "key": "8:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "6:exclusivegateway",
+          "target": "10:task",
+          "condition": "Not Registered"
+        },
+        {
+          "source": "8:exclusivegateway",
+          "target": "10:task",
+          "condition": "Not Eligible"
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-04",
+      "errorName": "Gateway Nesting Violation",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Merge Node '12:task:(Log into Account)' joins 3 split gateways: ['4:exclusivegateway:{x}', '8:exclusivegateway:{x}', '6:exclusivegateway:{x}'], there exist violated nesting issues.",
+      "suggestion": "Restructure the blocks that violated the single-enter single-exit. Join node '12:task:(Log into Account)' should not merge more than one split gateway. Also, it cannot merge only part of branches while the other branches do not stop at OTHER end event than current branches'. Involved split nodes are: ['4:exclusivegateway:{x}', '8:exclusivegateway:{x}', '6:exclusivegateway:{x}']. Try to close inner block before merging outer blocks. All branches that terminate at the same end event should converge at one and only one common merge node. Many splits merge at one join gateway is also not recommended, even if all branches are correctly merged.",
+      "involvedNodes": [
+        {
+          "key": "12:task:(Log into Account)",
+          "label": "Log into Account",
+          "type": "task",
+          "subprocess": null
+        },
+        {
+          "key": "4:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        },
+        {
+          "key": "8:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        },
+        {
+          "key": "6:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "4:exclusivegateway",
+          "target": "12:task",
+          "condition": "Account Exists"
+        },
+        {
+          "source": "8:exclusivegateway",
+          "target": "9:task",
+          "condition": "Eligible"
+        },
+        {
+          "source": "9:task",
+          "target": "12:task",
+          "condition": null
+        },
+        {
+          "source": "6:exclusivegateway",
+          "target": "10:task",
+          "condition": "Not Registered"
+        },
+        {
+          "source": "10:task",
+          "target": "11:task",
+          "condition": null
+        },
+        {
+          "source": "11:task",
+          "target": "12:task",
+          "condition": null
+        },
+        {
+          "source": "8:exclusivegateway",
+          "target": "10:task",
+          "condition": "Not Eligible"
+        }
+      ]
+    }
+  ]
+}

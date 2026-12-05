@@ -1,0 +1,129 @@
+{
+  "meta": {
+    "file": "/Users/xuan/Documents/thesis/llm-generated-mermaid-models/gpt-4o/pet/2_2.txt",
+    "timestamp": "2026-09-14T09:13:50.804439+02:00[Europe/Berlin]",
+    "nodeCount": 27,
+    "edgeCount": 30,
+    "errorCount": 0,
+    "warningCount": 4,
+    "totalIssues": 4
+  },
+  "issues": [
+    {
+      "errorId": "GTW-02",
+      "errorName": "Implicit Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Non-gateway node '6:task:(Create New Customer Object)' has 2 incoming flows (implicit join).",
+      "suggestion": "Any non-gateway node shouldn't have more than one incoming sequence flows. Insert an appropriate gateway before '6:task:(Create New Customer Object)' and move its multiple incoming flows through that gateway.",
+      "involvedNodes": [
+        {
+          "key": "6:task:(Create New Customer Object)",
+          "label": "Create New Customer Object",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "4:exclusivegateway",
+          "target": "6:task",
+          "condition": "No Errors"
+        },
+        {
+          "source": "5:task",
+          "target": "6:task",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-02",
+      "errorName": "Implicit Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Non-gateway node '8:task:(Automated Check of Contract Documents)' has 2 incoming flows (implicit join).",
+      "suggestion": "Any non-gateway node shouldn't have more than one incoming sequence flows. Insert an appropriate gateway before '8:task:(Automated Check of Contract Documents)' and move its multiple incoming flows through that gateway.",
+      "involvedNodes": [
+        {
+          "key": "8:task:(Automated Check of Contract Documents)",
+          "label": "Automated Check of Contract Documents",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "7:task",
+          "target": "8:task",
+          "condition": null
+        },
+        {
+          "source": "11:task",
+          "target": "8:task",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-02",
+      "errorName": "Implicit Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Non-gateway node '18:task:(Create CIS Contract)' has 2 incoming flows (implicit join).",
+      "suggestion": "Any non-gateway node shouldn't have more than one incoming sequence flows. Insert an appropriate gateway before '18:task:(Create CIS Contract)' and move its multiple incoming flows through that gateway.",
+      "involvedNodes": [
+        {
+          "key": "18:task:(Create CIS Contract)",
+          "label": "Create CIS Contract",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "15:exclusivegateway",
+          "target": "18:task",
+          "condition": "No Concurrence"
+        },
+        {
+          "source": "17:task",
+          "target": "18:task",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-02",
+      "errorName": "Implicit Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Non-gateway node '26:endevent:(((End)))' has 2 incoming flows (implicit join).",
+      "suggestion": "Any non-gateway node shouldn't have more than one incoming sequence flows. Insert an appropriate gateway before '26:endevent:(((End)))' and move its multiple incoming flows through that gateway.",
+      "involvedNodes": [
+        {
+          "key": "26:endevent:(((End)))",
+          "label": "End",
+          "type": "endevent",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "21:task",
+          "target": "26:endevent",
+          "condition": null
+        },
+        {
+          "source": "25:task",
+          "target": "26:endevent",
+          "condition": null
+        }
+      ]
+    }
+  ]
+}

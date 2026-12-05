@@ -1,0 +1,132 @@
+{
+  "meta": {
+    "file": "/Users/xuan/Documents/thesis/Evaluation/Repair_Experiment/models/repair-gpt4o-output/general/mad150/loan_application_process_72.txt",
+    "timestamp": "2026-09-16T10:00:09.112396+02:00[Europe/Berlin]",
+    "nodeCount": 16,
+    "edgeCount": 18,
+    "errorCount": 2,
+    "warningCount": 1,
+    "totalIssues": 3
+  },
+  "issues": [
+    {
+      "errorId": "GTW-03",
+      "errorName": "Mismatched Gateway Types",
+      "category": "General Gateway Issues",
+      "severity": "error",
+      "scope": "main",
+      "message": "Merge parallelgateway '9:parallelgateway:{AND}' joins split gateways: ['7:exclusivegateway:{x}'], that have different type.",
+      "suggestion": "The type of the splits ('7:exclusivegateway:{x}') merging at the join gateway '9:parallelgateway:{AND}' should keep the same as the join.Please keep, any split gateway is only merged at the paired, same-type, single join gateway.",
+      "involvedNodes": [
+        {
+          "key": "9:parallelgateway:{AND}",
+          "label": "AND",
+          "type": "parallelgateway",
+          "subprocess": null
+        },
+        {
+          "key": "7:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "7:exclusivegateway",
+          "target": "9:parallelgateway",
+          "condition": "Complete"
+        },
+        {
+          "source": "7:exclusivegateway",
+          "target": "8:task",
+          "condition": "Incomplete"
+        },
+        {
+          "source": "8:task",
+          "target": "9:parallelgateway",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-05",
+      "errorName": "Gateway Used as Both Split and Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Gateway '9:parallelgateway:{AND}' is used as both split and join.",
+      "suggestion": "Gateway '9:parallelgateway:{AND}' played two roles (split and join). Try to add a split gateway after it and carry on the outgoing sequence flows of it. This current gateway keep the merging function, add a single sequence flow from current to the new generated split gateway.",
+      "involvedNodes": [
+        {
+          "key": "9:parallelgateway:{AND}",
+          "label": "AND",
+          "type": "parallelgateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "7:exclusivegateway",
+          "target": "9:parallelgateway",
+          "condition": "Complete"
+        },
+        {
+          "source": "8:task",
+          "target": "9:parallelgateway",
+          "condition": null
+        },
+        {
+          "source": "9:parallelgateway",
+          "target": "10:task",
+          "condition": null
+        },
+        {
+          "source": "9:parallelgateway",
+          "target": "11:task",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "AND-01",
+      "errorName": "AND Join Deadlock Risk",
+      "category": "Parallel Gateway (AND) Issues",
+      "severity": "error",
+      "scope": "main",
+      "message": "Parallel join-gateway '9:parallelgateway:{AND}' has risk not to be activated due to ancestor-non-parallel-split node: ['7:exclusivegateway:{x}'].",
+      "suggestion": "There exist risk at the merge parallel gateway '9:parallelgateway:{AND}', split nodes: ['7:exclusivegateway:{x}'] lead to the issue, there exist possibility that merge gateway could not be activated because of the endless waiting for incoming sequence flows that will never arrive.",
+      "involvedNodes": [
+        {
+          "key": "9:parallelgateway:{AND}",
+          "label": "AND",
+          "type": "parallelgateway",
+          "subprocess": null
+        },
+        {
+          "key": "7:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "7:exclusivegateway",
+          "target": "9:parallelgateway",
+          "condition": "Complete"
+        },
+        {
+          "source": "7:exclusivegateway",
+          "target": "8:task",
+          "condition": "Incomplete"
+        },
+        {
+          "source": "8:task",
+          "target": "9:parallelgateway",
+          "condition": null
+        }
+      ]
+    }
+  ]
+}

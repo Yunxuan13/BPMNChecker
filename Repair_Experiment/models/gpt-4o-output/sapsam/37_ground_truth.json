@@ -1,0 +1,86 @@
+{
+  "meta": {
+    "file": "/Users/xuan/Documents/thesis/llm-generated-mermaid-models/gpt-4o/sapsam/37_ground_truth.txt",
+    "timestamp": "2026-09-14T09:13:50.874495+02:00[Europe/Berlin]",
+    "nodeCount": 14,
+    "edgeCount": 16,
+    "errorCount": 0,
+    "warningCount": 2,
+    "totalIssues": 2
+  },
+  "issues": [
+    {
+      "errorId": "GTW-02",
+      "errorName": "Implicit Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Non-gateway node '13:endevent:(((endevent)))' has 2 incoming flows (implicit join).",
+      "suggestion": "Any non-gateway node shouldn't have more than one incoming sequence flows. Insert an appropriate gateway before '13:endevent:(((endevent)))' and move its multiple incoming flows through that gateway.",
+      "involvedNodes": [
+        {
+          "key": "13:endevent:(((endevent)))",
+          "label": "endevent",
+          "type": "endevent",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "11:task",
+          "target": "13:endevent",
+          "condition": null
+        },
+        {
+          "source": "12:task",
+          "target": "13:endevent",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-05",
+      "errorName": "Gateway Used as Both Split and Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Gateway '10:parallelgateway:{AND}' is used as both split and join.",
+      "suggestion": "Gateway '10:parallelgateway:{AND}' played two roles (split and join). Try to add a split gateway after it and carry on the outgoing sequence flows of it. This current gateway keep the merging function, add a single sequence flow from current to the new generated split gateway.",
+      "involvedNodes": [
+        {
+          "key": "10:parallelgateway:{AND}",
+          "label": "AND",
+          "type": "parallelgateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "5:task",
+          "target": "10:parallelgateway",
+          "condition": null
+        },
+        {
+          "source": "6:task",
+          "target": "10:parallelgateway",
+          "condition": null
+        },
+        {
+          "source": "9:task",
+          "target": "10:parallelgateway",
+          "condition": null
+        },
+        {
+          "source": "10:parallelgateway",
+          "target": "11:task",
+          "condition": null
+        },
+        {
+          "source": "10:parallelgateway",
+          "target": "12:task",
+          "condition": null
+        }
+      ]
+    }
+  ]
+}

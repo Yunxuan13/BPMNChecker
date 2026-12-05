@@ -1,0 +1,237 @@
+{
+  "meta": {
+    "file": "/Users/xuan/Documents/thesis/llm-generated-mermaid-models/gpt-4o/realset/V_k08.txt",
+    "timestamp": "2026-09-14T09:13:50.826021+02:00[Europe/Berlin]",
+    "nodeCount": 17,
+    "edgeCount": 20,
+    "errorCount": 2,
+    "warningCount": 3,
+    "totalIssues": 5
+  },
+  "issues": [
+    {
+      "errorId": "GTW-02",
+      "errorName": "Implicit Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Non-gateway node '3:task:(Select Products)' has 2 incoming flows (implicit join).",
+      "suggestion": "Any non-gateway node shouldn't have more than one incoming sequence flows. Insert an appropriate gateway before '3:task:(Select Products)' and move its multiple incoming flows through that gateway.",
+      "involvedNodes": [
+        {
+          "key": "3:task:(Select Products)",
+          "label": "Select Products",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "2:exclusivegateway",
+          "target": "3:task",
+          "condition": "Login Successful"
+        },
+        {
+          "source": "6:exclusivegateway",
+          "target": "3:task",
+          "condition": "More Products"
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-02",
+      "errorName": "Implicit Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Non-gateway node '16:endevent:(((End)))' has 2 incoming flows (implicit join).",
+      "suggestion": "Any non-gateway node shouldn't have more than one incoming sequence flows. Insert an appropriate gateway before '16:endevent:(((End)))' and move its multiple incoming flows through that gateway.",
+      "involvedNodes": [
+        {
+          "key": "16:endevent:(((End)))",
+          "label": "End",
+          "type": "endevent",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "2:exclusivegateway",
+          "target": "16:endevent",
+          "condition": "Login Failed"
+        },
+        {
+          "source": "15:parallelgateway",
+          "target": "16:endevent",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-03",
+      "errorName": "Mismatched Gateway Types",
+      "category": "General Gateway Issues",
+      "severity": "error",
+      "scope": "main",
+      "message": "Merge parallelgateway '15:parallelgateway:{AND}' joins split gateways: ['11:exclusivegateway:{x}'], that have different type.",
+      "suggestion": "The type of the splits ('11:exclusivegateway:{x}') merging at the join gateway '15:parallelgateway:{AND}' should keep the same as the join.Please keep, any split gateway is only merged at the paired, same-type, single join gateway.",
+      "involvedNodes": [
+        {
+          "key": "15:parallelgateway:{AND}",
+          "label": "AND",
+          "type": "parallelgateway",
+          "subprocess": null
+        },
+        {
+          "key": "11:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "11:exclusivegateway",
+          "target": "15:parallelgateway",
+          "condition": "Same as Shipping Address"
+        },
+        {
+          "source": "11:exclusivegateway",
+          "target": "12:task",
+          "condition": "Different Billing Address"
+        },
+        {
+          "source": "12:task",
+          "target": "15:parallelgateway",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-04",
+      "errorName": "Gateway Nesting Violation",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Merge Node '15:parallelgateway:{AND}' joins 2 split gateways: ['11:exclusivegateway:{x}', '8:parallelgateway:{AND}'], there exist violated nesting issues.",
+      "suggestion": "Restructure the blocks that violated the single-enter single-exit. Join node '15:parallelgateway:{AND}' should not merge more than one split gateway. Also, it cannot merge only part of branches while the other branches do not stop at OTHER end event than current branches'. Involved split nodes are: ['11:exclusivegateway:{x}', '8:parallelgateway:{AND}']. Try to close inner block before merging outer blocks. All branches that terminate at the same end event should converge at one and only one common merge node. Many splits merge at one join gateway is also not recommended, even if all branches are correctly merged.",
+      "involvedNodes": [
+        {
+          "key": "15:parallelgateway:{AND}",
+          "label": "AND",
+          "type": "parallelgateway",
+          "subprocess": null
+        },
+        {
+          "key": "11:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        },
+        {
+          "key": "8:parallelgateway:{AND}",
+          "label": "AND",
+          "type": "parallelgateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "11:exclusivegateway",
+          "target": "15:parallelgateway",
+          "condition": "Same as Shipping Address"
+        },
+        {
+          "source": "11:exclusivegateway",
+          "target": "12:task",
+          "condition": "Different Billing Address"
+        },
+        {
+          "source": "12:task",
+          "target": "15:parallelgateway",
+          "condition": null
+        },
+        {
+          "source": "8:parallelgateway",
+          "target": "9:task",
+          "condition": null
+        },
+        {
+          "source": "9:task",
+          "target": "13:task",
+          "condition": null
+        },
+        {
+          "source": "13:task",
+          "target": "14:task",
+          "condition": null
+        },
+        {
+          "source": "14:task",
+          "target": "15:parallelgateway",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "AND-01",
+      "errorName": "AND Join Deadlock Risk",
+      "category": "Parallel Gateway (AND) Issues",
+      "severity": "error",
+      "scope": "main",
+      "message": "Parallel join-gateway '15:parallelgateway:{AND}' has risk not to be activated due to ancestor-non-parallel-split node: ['11:exclusivegateway:{x}'].",
+      "suggestion": "There exist risk at the merge parallel gateway '15:parallelgateway:{AND}', split nodes: ['11:exclusivegateway:{x}'] lead to the issue, there exist possibility that merge gateway could not be activated because of the endless waiting for incoming sequence flows that will never arrive.",
+      "involvedNodes": [
+        {
+          "key": "15:parallelgateway:{AND}",
+          "label": "AND",
+          "type": "parallelgateway",
+          "subprocess": null
+        },
+        {
+          "key": "11:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "11:exclusivegateway",
+          "target": "15:parallelgateway",
+          "condition": "Same as Shipping Address"
+        },
+        {
+          "source": "11:exclusivegateway",
+          "target": "12:task",
+          "condition": "Different Billing Address"
+        },
+        {
+          "source": "12:task",
+          "target": "15:parallelgateway",
+          "condition": null
+        },
+        {
+          "source": "8:parallelgateway",
+          "target": "9:task",
+          "condition": null
+        },
+        {
+          "source": "9:task",
+          "target": "13:task",
+          "condition": null
+        },
+        {
+          "source": "13:task",
+          "target": "14:task",
+          "condition": null
+        },
+        {
+          "source": "14:task",
+          "target": "15:parallelgateway",
+          "condition": null
+        }
+      ]
+    }
+  ]
+}

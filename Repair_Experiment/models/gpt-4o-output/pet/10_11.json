@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "file": "/Users/xuan/Documents/thesis/llm-generated-mermaid-models/gpt-4o/pet/10_11.txt",
+    "timestamp": "2026-09-14T09:13:50.801655+02:00[Europe/Berlin]",
+    "nodeCount": 13,
+    "edgeCount": 14,
+    "errorCount": 0,
+    "warningCount": 1,
+    "totalIssues": 1
+  },
+  "issues": [
+    {
+      "errorId": "GTW-02",
+      "errorName": "Implicit Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Non-gateway node '12:endevent:(((End)))' has 3 incoming flows (implicit join).",
+      "suggestion": "Any non-gateway node shouldn't have more than one incoming sequence flows. Insert an appropriate gateway before '12:endevent:(((End)))' and move its multiple incoming flows through that gateway.",
+      "involvedNodes": [
+        {
+          "key": "12:endevent:(((End)))",
+          "label": "End",
+          "type": "endevent",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "4:task",
+          "target": "12:endevent",
+          "condition": null
+        },
+        {
+          "source": "7:task",
+          "target": "12:endevent",
+          "condition": null
+        },
+        {
+          "source": "11:task",
+          "target": "12:endevent",
+          "condition": null
+        }
+      ]
+    }
+  ]
+}

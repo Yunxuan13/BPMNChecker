@@ -1,0 +1,115 @@
+{
+  "meta": {
+    "file": "/Users/xuan/Documents/thesis/llm-generated-mermaid-models/gpt-4o/realset/G_j01.txt",
+    "timestamp": "2026-09-14T09:13:50.823559+02:00[Europe/Berlin]",
+    "nodeCount": 17,
+    "edgeCount": 21,
+    "errorCount": 1,
+    "warningCount": 2,
+    "totalIssues": 3
+  },
+  "issues": [
+    {
+      "errorId": "GTW-02",
+      "errorName": "Implicit Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Non-gateway node '16:endevent:(((End)))' has 2 incoming flows (implicit join).",
+      "suggestion": "Any non-gateway node shouldn't have more than one incoming sequence flows. Insert an appropriate gateway before '16:endevent:(((End)))' and move its multiple incoming flows through that gateway.",
+      "involvedNodes": [
+        {
+          "key": "16:endevent:(((End)))",
+          "label": "End",
+          "type": "endevent",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "14:task",
+          "target": "16:endevent",
+          "condition": null
+        },
+        {
+          "source": "15:task",
+          "target": "16:endevent",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-05",
+      "errorName": "Gateway Used as Both Split and Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Gateway '13:exclusivegateway:{x}' is used as both split and join.",
+      "suggestion": "Gateway '13:exclusivegateway:{x}' played two roles (split and join). Try to add a split gateway after it and carry on the outgoing sequence flows of it. This current gateway keep the merging function, add a single sequence flow from current to the new generated split gateway.",
+      "involvedNodes": [
+        {
+          "key": "13:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "10:task",
+          "target": "13:exclusivegateway",
+          "condition": null
+        },
+        {
+          "source": "11:task",
+          "target": "13:exclusivegateway",
+          "condition": null
+        },
+        {
+          "source": "12:task",
+          "target": "13:exclusivegateway",
+          "condition": null
+        },
+        {
+          "source": "13:exclusivegateway",
+          "target": "14:task",
+          "condition": null
+        },
+        {
+          "source": "13:exclusivegateway",
+          "target": "15:task",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "XOR-01",
+      "errorName": "Missing Condition on XOR Outgoing Flow",
+      "category": "Exclusive Gateway (XOR) Issues",
+      "severity": "error",
+      "scope": "main",
+      "message": "XOR gateway '13:exclusivegateway:{x}' has 2 outgoing flow(s) without a condition (at most one default flow is allowed).",
+      "suggestion": "Add a condition label to each unlabelled outgoing flow of XOR gateway '13:exclusivegateway:{x}' (syntax: '-->|condition|'); at most one flow may stay unlabelled as the default.",
+      "involvedNodes": [
+        {
+          "key": "13:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "13:exclusivegateway",
+          "target": "14:task",
+          "condition": null
+        },
+        {
+          "source": "13:exclusivegateway",
+          "target": "15:task",
+          "condition": null
+        }
+      ]
+    }
+  ]
+}

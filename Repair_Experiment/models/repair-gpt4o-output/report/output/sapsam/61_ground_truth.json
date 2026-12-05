@@ -1,0 +1,83 @@
+{
+  "meta": {
+    "file": "/Users/xuan/Documents/thesis/Evaluation/Repair_Experiment/models/repair-gpt4o-output/report/sapsam/61_ground_truth.txt",
+    "timestamp": "2026-09-15T21:41:41.326239+02:00[Europe/Berlin]",
+    "nodeCount": 24,
+    "edgeCount": 27,
+    "errorCount": 0,
+    "warningCount": 2,
+    "totalIssues": 2
+  },
+  "issues": [
+    {
+      "errorId": "GTW-04",
+      "errorName": "Gateway Nesting Violation",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Merge Node '23:exclusivegateway:{x}' joins only 2 branch(es) of split gateway '12:exclusivegateway:{x}', while the other branches could be merged with them afterward. There exist violated nesting issues.",
+      "suggestion": "Restructure the blocks that violated the single-enter single-exit. Join node '23:exclusivegateway:{x}' should not merge more than one split gateway. Also, it cannot merge only part of branches while the other branches do not stop at OTHER end event than current branches'. Involved split nodes are: ['12:exclusivegateway:{x}']. Try to close inner block before merging outer blocks. All branches that terminate at the same end event should converge at one and only one common merge node. Many splits merge at one join gateway is also not recommended, even if all branches are correctly merged.",
+      "involvedNodes": [
+        {
+          "key": "23:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        },
+        {
+          "key": "12:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "12:exclusivegateway",
+          "target": "23:exclusivegateway",
+          "condition": "EU Applicant"
+        },
+        {
+          "source": "12:exclusivegateway",
+          "target": "23:exclusivegateway",
+          "condition": "FH-SWF Student/Graduate"
+        }
+      ]
+    },
+    {
+      "errorId": "EDGE-01",
+      "errorName": "Duplicate Sequence Flow",
+      "category": "Edge Issues",
+      "severity": "warning",
+      "scope": "global",
+      "message": "2 sequence flows are between '12:exclusivegateway:{x}' and '23:exclusivegateway:{x}', which is redundant.",
+      "suggestion": "Remove the duplicate sequence flow between node with key (without label block) '12:exclusivegateway' and '23:exclusivegateway', keep only single flow with accurate condition if it is needed.",
+      "involvedNodes": [
+        {
+          "key": "12:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        },
+        {
+          "key": "23:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "12:exclusivegateway",
+          "target": "23:exclusivegateway",
+          "condition": "EU Applicant"
+        },
+        {
+          "source": "12:exclusivegateway",
+          "target": "23:exclusivegateway",
+          "condition": "FH-SWF Student/Graduate"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,202 @@
+{
+  "meta": {
+    "file": "/Users/xuan/Documents/thesis/llm-generated-mermaid-models/gpt-4o/domains/gdpr_1_data_breach.txt",
+    "timestamp": "2026-09-14T09:13:50.596943+02:00[Europe/Berlin]",
+    "nodeCount": 18,
+    "edgeCount": 21,
+    "errorCount": 0,
+    "warningCount": 5,
+    "totalIssues": 5
+  },
+  "issues": [
+    {
+      "errorId": "GTW-02",
+      "errorName": "Implicit Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Non-gateway node '14:task:(Send notification)' has 4 incoming flows (implicit join).",
+      "suggestion": "Any non-gateway node shouldn't have more than one incoming sequence flows. Insert an appropriate gateway before '14:task:(Send notification)' and move its multiple incoming flows through that gateway.",
+      "involvedNodes": [
+        {
+          "key": "14:task:(Send notification)",
+          "label": "Send notification",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "8:exclusivegateway",
+          "target": "14:task",
+          "condition": "No"
+        },
+        {
+          "source": "10:exclusivegateway",
+          "target": "14:task",
+          "condition": "No"
+        },
+        {
+          "source": "13:exclusivegateway",
+          "target": "14:task",
+          "condition": "Yes"
+        },
+        {
+          "source": "13:exclusivegateway",
+          "target": "14:task",
+          "condition": "No"
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-04",
+      "errorName": "Gateway Nesting Violation",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Merge Node '14:task:(Send notification)' joins 3 split gateways: ['8:exclusivegateway:{x}', '10:exclusivegateway:{x}', '13:exclusivegateway:{x}'], there exist violated nesting issues.",
+      "suggestion": "Restructure the blocks that violated the single-enter single-exit. Join node '14:task:(Send notification)' should not merge more than one split gateway. Also, it cannot merge only part of branches while the other branches do not stop at OTHER end event than current branches'. Involved split nodes are: ['8:exclusivegateway:{x}', '10:exclusivegateway:{x}', '13:exclusivegateway:{x}']. Try to close inner block before merging outer blocks. All branches that terminate at the same end event should converge at one and only one common merge node. Many splits merge at one join gateway is also not recommended, even if all branches are correctly merged.",
+      "involvedNodes": [
+        {
+          "key": "14:task:(Send notification)",
+          "label": "Send notification",
+          "type": "task",
+          "subprocess": null
+        },
+        {
+          "key": "8:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        },
+        {
+          "key": "10:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        },
+        {
+          "key": "13:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "8:exclusivegateway",
+          "target": "14:task",
+          "condition": "No"
+        },
+        {
+          "source": "10:exclusivegateway",
+          "target": "14:task",
+          "condition": "No"
+        },
+        {
+          "source": "13:exclusivegateway",
+          "target": "14:task",
+          "condition": "Yes"
+        },
+        {
+          "source": "13:exclusivegateway",
+          "target": "14:task",
+          "condition": "No"
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-06",
+      "errorName": "Redundant Gateway",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Gateway '15:exclusivegateway:{x}' has exactly one incoming and one outgoing flow and has no routing effect.",
+      "suggestion": "Remove gateway '15:exclusivegateway:{x}' and connect its incoming flow's source directly to its outgoing flow's target.",
+      "involvedNodes": [
+        {
+          "key": "15:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "14:task",
+          "target": "15:exclusivegateway",
+          "condition": null
+        },
+        {
+          "source": "15:exclusivegateway",
+          "target": "16:exclusivegateway",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-06",
+      "errorName": "Redundant Gateway",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Gateway '16:exclusivegateway:{x}' has exactly one incoming and one outgoing flow and has no routing effect.",
+      "suggestion": "Remove gateway '16:exclusivegateway:{x}' and connect its incoming flow's source directly to its outgoing flow's target.",
+      "involvedNodes": [
+        {
+          "key": "16:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "15:exclusivegateway",
+          "target": "16:exclusivegateway",
+          "condition": null
+        },
+        {
+          "source": "16:exclusivegateway",
+          "target": "17:endevent",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "EDGE-01",
+      "errorName": "Duplicate Sequence Flow",
+      "category": "Edge Issues",
+      "severity": "warning",
+      "scope": "global",
+      "message": "2 sequence flows are between '13:exclusivegateway:{x}' and '14:task:(Send notification)', which is redundant.",
+      "suggestion": "Remove the duplicate sequence flow between node with key (without label block) '13:exclusivegateway' and '14:task', keep only single flow with accurate condition if it is needed.",
+      "involvedNodes": [
+        {
+          "key": "13:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        },
+        {
+          "key": "14:task:(Send notification)",
+          "label": "Send notification",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "13:exclusivegateway",
+          "target": "14:task",
+          "condition": "Yes"
+        },
+        {
+          "source": "13:exclusivegateway",
+          "target": "14:task",
+          "condition": "No"
+        }
+      ]
+    }
+  ]
+}

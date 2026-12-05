@@ -116,28 +116,22 @@ The notebook reads `result.csv` files by fixed paths. The paths in the notebook 
 
 ## Repair Experiment
 
-| Path (under folder `/Repair_Experiment`) | Content                                                                  |
-| ---------------------------------------- | ------------------------------------------------------------------------ |
-| `CPEE_Repair_Single.py`                  | repairs one model                                                        |
-| `CPEE_Repair_Batch.py`                   | repairs all models in `models/gpt-4o/`                                   |
-| `Prompts/`                               | the 2 prompts, with placeholders for the lines of the original prompt    |
-| `models/`                                | place for the models, the reports of the checker and the repaired models |
-
-The folders in `models/` are empty. 
+| Path (under folder `/Repair_Experiment`)         | Content                                           |
+| ------------------------------------------------ | ------------------------------------------------- |
+| `CPEE_Repair_Single.py`                          | repair one model                                  |
+| `CPEE_Repair_Batch.py`                           | repair all models in `models/gpt-4o/`             |
+| `Prompts/`                                       | the 2 prompts (general and report-based)          |
+| `models/gpt-4o/<subset>/`                        | the 50 models of the experiment                   |
+| `models/gpt-4o/output/`                          | reports of the checker for these 50 models        |
+| `models/gpt-4o-output/`                          | reports of the checker for the dataset            |
+| `models/process_descriptions/`                   | the process descriptions                          |
+| `models/repair-gpt4o-output/general/`, `report/` | the repaired models and their reports (`output/`) |
 
 ### Requirements
 
 - Python 3.9 or newer
 - Package `requests`
 - access to the LLM endpoint (variable `url` in `CPEE_Repair_Single.py`)
-- the material of the dataset. It is not part of this repository:
-
-| Folder                                  | Put here                                                         |
-| --------------------------------------- | ---------------------------------------------------------------- |
-| `Prompts/`                              | the lines of the original prompt, in place with the placeholders |
-| `models/gpt-4o/<subset>/`               | the 50 models of the experiment                                  |
-| `models/gpt-4o-output/<subset>/`        | the reports of the checker for the dataset                       |
-| `models/process_descriptions/<subset>/` | the process descriptions                                         |
 
 ### Usage
 
@@ -172,6 +166,15 @@ Run these commands in the root folder of the repository to check the repaired mo
 ```
 
 Each command writes its reports to the folder `output/` inside the input folder. The notebook reads the three files `result.csv` from there. 
+
+## Data
+
+The original models and the process descriptions come from the repository `llm-generation-models` (https://github.com/com-pot-93/llm-generated-models). The prompts in `Repair_Experiment/Prompts/` are based on the file `prompt.txt` of that repository.
+
+All other data in this repository were generated in the experiments of this thesis: 
+- the reports of the checker
+- the repaired models and their reports
+- the table and figures
 
 ## GenAI declaration
 

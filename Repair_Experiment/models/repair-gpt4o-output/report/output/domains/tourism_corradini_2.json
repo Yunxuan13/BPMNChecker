@@ -1,0 +1,74 @@
+{
+  "meta": {
+    "file": "/Users/xuan/Documents/thesis/Evaluation/Repair_Experiment/models/repair-gpt4o-output/report/domains/tourism_corradini_2.txt",
+    "timestamp": "2026-09-15T21:41:41.243187+02:00[Europe/Berlin]",
+    "nodeCount": 17,
+    "edgeCount": 19,
+    "errorCount": 0,
+    "warningCount": 1,
+    "totalIssues": 1
+  },
+  "issues": [
+    {
+      "errorId": "GTW-04",
+      "errorName": "Gateway Nesting Violation",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Merge Node '16:exclusivegateway:{x}' joins 2 split gateways: ['15:exclusivegateway:{x}', '10:exclusivegateway:{x}'], there exist violated nesting issues.",
+      "suggestion": "Restructure the blocks that violated the single-enter single-exit. Join node '16:exclusivegateway:{x}' should not merge more than one split gateway. Also, it cannot merge only part of branches while the other branches do not stop at OTHER end event than current branches'. Involved split nodes are: ['15:exclusivegateway:{x}', '10:exclusivegateway:{x}']. Try to close inner block before merging outer blocks. All branches that terminate at the same end event should converge at one and only one common merge node. Many splits merge at one join gateway is also not recommended, even if all branches are correctly merged.",
+      "involvedNodes": [
+        {
+          "key": "16:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        },
+        {
+          "key": "15:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        },
+        {
+          "key": "10:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "15:exclusivegateway",
+          "target": "16:exclusivegateway",
+          "condition": "No Booking Request"
+        },
+        {
+          "source": "10:exclusivegateway",
+          "target": "11:task",
+          "condition": "Contact Customer"
+        },
+        {
+          "source": "11:task",
+          "target": "16:exclusivegateway",
+          "condition": null
+        },
+        {
+          "source": "10:exclusivegateway",
+          "target": "12:task",
+          "condition": "Book Travel"
+        },
+        {
+          "source": "12:task",
+          "target": "13:task",
+          "condition": null
+        },
+        {
+          "source": "13:task",
+          "target": "16:exclusivegateway",
+          "condition": null
+        }
+      ]
+    }
+  ]
+}

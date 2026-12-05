@@ -1,0 +1,233 @@
+{
+  "meta": {
+    "file": "/Users/xuan/Documents/thesis/Evaluation/Repair_Experiment/models/repair-gpt4o-output/general/realset/G_g03.txt",
+    "timestamp": "2026-09-16T10:00:09.149108+02:00[Europe/Berlin]",
+    "nodeCount": 23,
+    "edgeCount": 24,
+    "errorCount": 6,
+    "warningCount": 2,
+    "totalIssues": 8
+  },
+  "issues": [
+    {
+      "errorId": "CON-01",
+      "errorName": "Isolated Node",
+      "category": "Connectivity and Reachability",
+      "severity": "error",
+      "scope": "main",
+      "message": "Node '5:task:(Check Battle.net Account)' is an isolated node, which has no incoming and no outgoing sequence flows.",
+      "suggestion": "Connect '5:task:(Check Battle.net Account)' to the process, either according to the process description, add an incoming sequence flow to a end-event, from a preceding element add an outgoing flow to a following one for a start-event, add appropriate incoming and outgoing edge(s) to the node if it is neither start nor end, or remove the node if it is not needed.",
+      "involvedNodes": [
+        {
+          "key": "5:task:(Check Battle.net Account)",
+          "label": "Check Battle.net Account",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": []
+    },
+    {
+      "errorId": "CON-01",
+      "errorName": "Isolated Node",
+      "category": "Connectivity and Reachability",
+      "severity": "error",
+      "scope": "main",
+      "message": "Node '6:exclusivegateway:{x}' is an isolated node, which has no incoming and no outgoing sequence flows.",
+      "suggestion": "Connect '6:exclusivegateway:{x}' to the process, either according to the process description, add an incoming sequence flow to a end-event, from a preceding element add an outgoing flow to a following one for a start-event, add appropriate incoming and outgoing edge(s) to the node if it is neither start nor end, or remove the node if it is not needed.",
+      "involvedNodes": [
+        {
+          "key": "6:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": []
+    },
+    {
+      "errorId": "CON-04",
+      "errorName": "Unreachable Node",
+      "category": "Connectivity and Reachability",
+      "severity": "error",
+      "scope": "main",
+      "message": "Node '5:task:(Check Battle.net Account)' is not reachable from any start event in its scope.",
+      "suggestion": "Try connect '5:task:(Check Battle.net Account)' to the flow so it becomes reachable from start, or remove it if it is not needed.",
+      "involvedNodes": [
+        {
+          "key": "5:task:(Check Battle.net Account)",
+          "label": "Check Battle.net Account",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": []
+    },
+    {
+      "errorId": "CON-04",
+      "errorName": "Unreachable Node",
+      "category": "Connectivity and Reachability",
+      "severity": "error",
+      "scope": "main",
+      "message": "Node '6:exclusivegateway:{x}' is not reachable from any start event in its scope.",
+      "suggestion": "Try connect '6:exclusivegateway:{x}' to the flow so it becomes reachable from start, or remove it if it is not needed.",
+      "involvedNodes": [
+        {
+          "key": "6:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": []
+    },
+    {
+      "errorId": "GTW-02",
+      "errorName": "Implicit Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Non-gateway node '9:task:(Check WoW Subscription)' has 2 incoming flows (implicit join).",
+      "suggestion": "Any non-gateway node shouldn't have more than one incoming sequence flows. Insert an appropriate gateway before '9:task:(Check WoW Subscription)' and move its multiple incoming flows through that gateway.",
+      "involvedNodes": [
+        {
+          "key": "9:task:(Check WoW Subscription)",
+          "label": "Check WoW Subscription",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "4:exclusivegateway",
+          "target": "9:task",
+          "condition": "Has Battle.net Account"
+        },
+        {
+          "source": "8:task",
+          "target": "9:task",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-02",
+      "errorName": "Implicit Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Non-gateway node '15:task:(Log into Game)' has 2 incoming flows (implicit join).",
+      "suggestion": "Any non-gateway node shouldn't have more than one incoming sequence flows. Insert an appropriate gateway before '15:task:(Log into Game)' and move its multiple incoming flows through that gateway.",
+      "involvedNodes": [
+        {
+          "key": "15:task:(Log into Game)",
+          "label": "Log into Game",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "10:exclusivegateway",
+          "target": "15:task",
+          "condition": "Has Subscription"
+        },
+        {
+          "source": "21:parallelgateway",
+          "target": "15:task",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-03",
+      "errorName": "Mismatched Gateway Types",
+      "category": "General Gateway Issues",
+      "severity": "error",
+      "scope": "main",
+      "message": "Merge parallelgateway '21:parallelgateway:{AND}' joins split gateways: ['12:exclusivegateway:{x}'], that have different type.",
+      "suggestion": "The type of the splits ('12:exclusivegateway:{x}') merging at the join gateway '21:parallelgateway:{AND}' should keep the same as the join.Please keep, any split gateway is only merged at the paired, same-type, single join gateway.",
+      "involvedNodes": [
+        {
+          "key": "21:parallelgateway:{AND}",
+          "label": "AND",
+          "type": "parallelgateway",
+          "subprocess": null
+        },
+        {
+          "key": "12:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "12:exclusivegateway",
+          "target": "13:task",
+          "condition": "Credit Card"
+        },
+        {
+          "source": "13:task",
+          "target": "21:parallelgateway",
+          "condition": null
+        },
+        {
+          "source": "12:exclusivegateway",
+          "target": "14:task",
+          "condition": "Bank Account"
+        },
+        {
+          "source": "14:task",
+          "target": "21:parallelgateway",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "AND-01",
+      "errorName": "AND Join Deadlock Risk",
+      "category": "Parallel Gateway (AND) Issues",
+      "severity": "error",
+      "scope": "main",
+      "message": "Parallel join-gateway '21:parallelgateway:{AND}' has risk not to be activated due to ancestor-non-parallel-split node: ['12:exclusivegateway:{x}'].",
+      "suggestion": "There exist risk at the merge parallel gateway '21:parallelgateway:{AND}', split nodes: ['12:exclusivegateway:{x}'] lead to the issue, there exist possibility that merge gateway could not be activated because of the endless waiting for incoming sequence flows that will never arrive.",
+      "involvedNodes": [
+        {
+          "key": "21:parallelgateway:{AND}",
+          "label": "AND",
+          "type": "parallelgateway",
+          "subprocess": null
+        },
+        {
+          "key": "12:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "12:exclusivegateway",
+          "target": "13:task",
+          "condition": "Credit Card"
+        },
+        {
+          "source": "13:task",
+          "target": "21:parallelgateway",
+          "condition": null
+        },
+        {
+          "source": "12:exclusivegateway",
+          "target": "14:task",
+          "condition": "Bank Account"
+        },
+        {
+          "source": "14:task",
+          "target": "21:parallelgateway",
+          "condition": null
+        }
+      ]
+    }
+  ]
+}

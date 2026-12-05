@@ -1,0 +1,39 @@
+graph LR
+  0:startevent:((Start))
+  1:task:(Create Booking System)
+  2:task:(Start Booking System)
+  3:task:(Read Payment)
+  4:task:(Initiate Payment Automation)
+  5:exclusivegateway:{x}
+  16:exclusivegateway:{x}
+  6:task:(Book Payment)
+  7:endevent:(((Payment Confirmed)))
+  8:task:(Send Reminder)
+  9:exclusivegateway:{x}
+  17:exclusivegateway:{x}
+  10:task:(Initiate Dunning Procedure)
+  11:task:(Review Reminder Notice)
+  12:exclusivegateway:{x}
+  13:task:(Send Reminder Notice)
+  14:endevent:(((Reminder Notice Sent)))
+  15:task:(Correct Reminder Notice)
+
+  0:startevent:((Start)) --> 1:task:(Create Booking System)
+  1:task:(Create Booking System) --> 2:task:(Start Booking System)
+  2:task:(Start Booking System) --> 3:task:(Read Payment)
+  3:task:(Read Payment) --> 4:task:(Initiate Payment Automation)
+  4:task:(Initiate Payment Automation) --> 5:exclusivegateway:{x}
+  5:exclusivegateway:{x} --> |Payment Made| 16:exclusivegateway:{x}
+  5:exclusivegateway:{x} --> |Payment Not Made| 8:task:(Send Reminder)
+  16:exclusivegateway:{x} --> 6:task:(Book Payment)
+  6:task:(Book Payment) --> 7:endevent:(((Payment Confirmed)))
+  8:task:(Send Reminder) --> 9:exclusivegateway:{x}
+  9:exclusivegateway:{x} --> |Payment Made After Reminder| 17:exclusivegateway:{x}
+  9:exclusivegateway:{x} --> |Payment Not Made After Reminder| 10:task:(Initiate Dunning Procedure)
+  17:exclusivegateway:{x} --> 6:task:(Book Payment)
+  10:task:(Initiate Dunning Procedure) --> 11:task:(Review Reminder Notice)
+  11:task:(Review Reminder Notice) --> 12:exclusivegateway:{x}
+  12:exclusivegateway:{x} --> |Review Successful| 13:task:(Send Reminder Notice)
+  12:exclusivegateway:{x} --> |Review Not Successful| 15:task:(Correct Reminder Notice)
+  13:task:(Send Reminder Notice) --> 14:endevent:(((Reminder Notice Sent)))
+  15:task:(Correct Reminder Notice) --> 11:task:(Review Reminder Notice)

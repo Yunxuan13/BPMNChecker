@@ -1,0 +1,172 @@
+{
+  "meta": {
+    "file": "/Users/xuan/Documents/thesis/llm-generated-mermaid-models/gpt-4o/mad150/client_onboarding_process_for_a_marketing_agency_173.txt",
+    "timestamp": "2026-09-14T09:13:50.752027+02:00[Europe/Berlin]",
+    "nodeCount": 17,
+    "edgeCount": 21,
+    "errorCount": 0,
+    "warningCount": 3,
+    "totalIssues": 3
+  },
+  "issues": [
+    {
+      "errorId": "GTW-04",
+      "errorName": "Gateway Nesting Violation",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Merge Node '9:parallelgateway:{AND}' joins 2 split gateways: ['6:parallelgateway:{AND}', '2:parallelgateway:{AND}'], there exist violated nesting issues.",
+      "suggestion": "Restructure the blocks that violated the single-enter single-exit. Join node '9:parallelgateway:{AND}' should not merge more than one split gateway. Also, it cannot merge only part of branches while the other branches do not stop at OTHER end event than current branches'. Involved split nodes are: ['6:parallelgateway:{AND}', '2:parallelgateway:{AND}']. Try to close inner block before merging outer blocks. All branches that terminate at the same end event should converge at one and only one common merge node. Many splits merge at one join gateway is also not recommended, even if all branches are correctly merged.",
+      "involvedNodes": [
+        {
+          "key": "9:parallelgateway:{AND}",
+          "label": "AND",
+          "type": "parallelgateway",
+          "subprocess": null
+        },
+        {
+          "key": "6:parallelgateway:{AND}",
+          "label": "AND",
+          "type": "parallelgateway",
+          "subprocess": null
+        },
+        {
+          "key": "2:parallelgateway:{AND}",
+          "label": "AND",
+          "type": "parallelgateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "6:parallelgateway",
+          "target": "7:task",
+          "condition": null
+        },
+        {
+          "source": "7:task",
+          "target": "9:parallelgateway",
+          "condition": null
+        },
+        {
+          "source": "6:parallelgateway",
+          "target": "8:task",
+          "condition": null
+        },
+        {
+          "source": "8:task",
+          "target": "9:parallelgateway",
+          "condition": null
+        },
+        {
+          "source": "2:parallelgateway",
+          "target": "3:task",
+          "condition": null
+        },
+        {
+          "source": "3:task",
+          "target": "9:parallelgateway",
+          "condition": null
+        },
+        {
+          "source": "2:parallelgateway",
+          "target": "4:task",
+          "condition": null
+        },
+        {
+          "source": "4:task",
+          "target": "9:parallelgateway",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-05",
+      "errorName": "Gateway Used as Both Split and Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Gateway '9:parallelgateway:{AND}' is used as both split and join.",
+      "suggestion": "Gateway '9:parallelgateway:{AND}' played two roles (split and join). Try to add a split gateway after it and carry on the outgoing sequence flows of it. This current gateway keep the merging function, add a single sequence flow from current to the new generated split gateway.",
+      "involvedNodes": [
+        {
+          "key": "9:parallelgateway:{AND}",
+          "label": "AND",
+          "type": "parallelgateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "7:task",
+          "target": "9:parallelgateway",
+          "condition": null
+        },
+        {
+          "source": "8:task",
+          "target": "9:parallelgateway",
+          "condition": null
+        },
+        {
+          "source": "3:task",
+          "target": "9:parallelgateway",
+          "condition": null
+        },
+        {
+          "source": "4:task",
+          "target": "9:parallelgateway",
+          "condition": null
+        },
+        {
+          "source": "9:parallelgateway",
+          "target": "10:task",
+          "condition": null
+        },
+        {
+          "source": "9:parallelgateway",
+          "target": "11:task",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-05",
+      "errorName": "Gateway Used as Both Split and Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Gateway '12:parallelgateway:{AND}' is used as both split and join.",
+      "suggestion": "Gateway '12:parallelgateway:{AND}' played two roles (split and join). Try to add a split gateway after it and carry on the outgoing sequence flows of it. This current gateway keep the merging function, add a single sequence flow from current to the new generated split gateway.",
+      "involvedNodes": [
+        {
+          "key": "12:parallelgateway:{AND}",
+          "label": "AND",
+          "type": "parallelgateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "10:task",
+          "target": "12:parallelgateway",
+          "condition": null
+        },
+        {
+          "source": "11:task",
+          "target": "12:parallelgateway",
+          "condition": null
+        },
+        {
+          "source": "12:parallelgateway",
+          "target": "13:task",
+          "condition": null
+        },
+        {
+          "source": "12:parallelgateway",
+          "target": "14:task",
+          "condition": null
+        }
+      ]
+    }
+  ]
+}

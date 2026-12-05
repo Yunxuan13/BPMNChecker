@@ -1,0 +1,7 @@
+dataset,clean,faulty,unsupported,total,analysed
+domains,9,15,1,25,24
+mad150,30,105,15,150,135
+pet,6,28,1,35,34
+realset,2,20,1,23,22
+sapsam,13,54,2,69,67
+total,60,222,20,302,282

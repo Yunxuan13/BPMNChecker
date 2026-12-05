@@ -1,0 +1,65 @@
+graph LR
+  0:startevent:((Start))
+  1:task:(Learn to Identify Future Failures)
+  2:inclusivegateway:{O}
+  3:task:(Specify Product Market Share)
+  4:task:(Make Plans for Future Products)
+  5:inclusivegateway:{O}
+  6:task:(Review Number of Employees)
+  7:task:(Review Business Plan)
+  8:parallelgateway:{AND}
+  9:task:(Review Enthusiasm)
+  10:task:(Review Team Chemistry)
+  11:task:(Review Expertise)
+  12:parallelgateway:{AND}
+  13:task:(Review Employee Salary and Benefits)
+  14:task:(Review Company Mission and Direction)
+  15:task:(Review Ability as a Team Leader)
+  16:parallelgateway:{AND}
+  17:task:(Review Relationship to Founder)
+  18:task:(Review Trustworthiness)
+  19:parallelgateway:{AND}
+  20:task:(Check Cash Flow)
+  21:task:(Check Exit Strategy)
+  22:task:(Check Current Debt)
+  23:task:(Check Income Statements)
+  24:parallelgateway:{AND}
+  25:task:(Analyze Reputation of Competition)
+  26:task:(Check Insurance)
+  27:endevent:(((End)))
+
+  0:startevent:((Start)) --> 1:task:(Learn to Identify Future Failures)
+  1:task:(Learn to Identify Future Failures) --> 2:inclusivegateway:{O}
+  2:inclusivegateway:{O} --> |Specify Market Share| 3:task:(Specify Product Market Share)
+  2:inclusivegateway:{O} --> |Make Plans| 4:task:(Make Plans for Future Products)
+  3:task:(Specify Product Market Share) --> 5:inclusivegateway:{O}
+  4:task:(Make Plans for Future Products) --> 5:inclusivegateway:{O}
+  5:inclusivegateway:{O} --> 6:task:(Review Number of Employees)
+  5:inclusivegateway:{O} --> 7:task:(Review Business Plan)
+  6:task:(Review Number of Employees) --> 8:parallelgateway:{AND}
+  7:task:(Review Business Plan) --> 8:parallelgateway:{AND}
+  8:parallelgateway:{AND} --> 9:task:(Review Enthusiasm)
+  8:parallelgateway:{AND} --> 10:task:(Review Team Chemistry)
+  8:parallelgateway:{AND} --> 11:task:(Review Expertise)
+  9:task:(Review Enthusiasm) --> 12:parallelgateway:{AND}
+  10:task:(Review Team Chemistry) --> 12:parallelgateway:{AND}
+  11:task:(Review Expertise) --> 12:parallelgateway:{AND}
+  12:parallelgateway:{AND} --> 13:task:(Review Employee Salary and Benefits)
+  12:parallelgateway:{AND} --> 14:task:(Review Company Mission and Direction)
+  12:parallelgateway:{AND} --> 15:task:(Review Ability as a Team Leader)
+  13:task:(Review Employee Salary and Benefits) --> 16:parallelgateway:{AND}
+  14:task:(Review Company Mission and Direction) --> 16:parallelgateway:{AND}
+  15:task:(Review Ability as a Team Leader) --> 16:parallelgateway:{AND}
+  16:parallelgateway:{AND} --> 17:task:(Review Relationship to Founder)
+  16:parallelgateway:{AND} --> 18:task:(Review Trustworthiness)
+  17:task:(Review Relationship to Founder) --> 19:parallelgateway:{AND}
+  18:task:(Review Trustworthiness) --> 19:parallelgateway:{AND}
+  19:parallelgateway:{AND} --> 20:task:(Check Cash Flow)
+  19:parallelgateway:{AND} --> 21:task:(Check Exit Strategy)
+  20:task:(Check Cash Flow) --> 22:task:(Check Current Debt)
+  21:task:(Check Exit Strategy) --> 23:task:(Check Income Statements)
+  22:task:(Check Current Debt) --> 24:parallelgateway:{AND}
+  23:task:(Check Income Statements) --> 24:parallelgateway:{AND}
+  24:parallelgateway:{AND} --> 25:task:(Analyze Reputation of Competition)
+  25:task:(Analyze Reputation of Competition) --> 26:task:(Check Insurance)
+  26:task:(Check Insurance) --> 27:endevent:(((End)))

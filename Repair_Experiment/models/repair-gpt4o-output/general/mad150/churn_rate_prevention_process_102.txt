@@ -1,0 +1,45 @@
+graph LR
+  0:startevent:((Start))
+  1:task:(Record Basic Details)
+  2:task:(Quantify Impact of Cancellation)
+  3:inclusivegateway:{O}
+  4:task:(Send Email)
+  5:task:(Confirm Call Date and Time)
+  6:task:(Give Call)
+  7:inclusivegateway:{O}
+  8:task:(Record Email Response)
+  9:task:(Record Willingness to Talk)
+  10:task:(Summarize Reasons for Leaving)
+  11:inclusivegateway:{O}
+  12:task:(Describe Ideas to Increase Value)
+  13:task:(Inform Key Metrics Demonstrating Value)
+  14:inclusivegateway:{O}
+  15:task:(Thank for Time and Feedback)
+  16:task:(Record Customer Decision)
+  17:inclusivegateway:{O}
+  18:task:(Ask for Other Concerns)
+  19:task:(Note Important Learnings)
+  20:endevent:(((End)))
+
+  0:startevent:((Start)) --> 1:task:(Record Basic Details)
+  1:task:(Record Basic Details) --> 2:task:(Quantify Impact of Cancellation)
+  2:task:(Quantify Impact of Cancellation) --> 3:inclusivegateway:{O}
+  3:inclusivegateway:{O} --> 4:task:(Send Email)
+  3:inclusivegateway:{O} --> 5:task:(Confirm Call Date and Time)
+  3:inclusivegateway:{O} --> 6:task:(Give Call)
+  4:task:(Send Email) --> 8:task:(Record Email Response)
+  6:task:(Give Call) --> 9:task:(Record Willingness to Talk)
+  8:task:(Record Email Response) --> 10:task:(Summarize Reasons for Leaving)
+  9:task:(Record Willingness to Talk) --> 10:task:(Summarize Reasons for Leaving)
+  10:task:(Summarize Reasons for Leaving) --> 11:inclusivegateway:{O}
+  11:inclusivegateway:{O} --> 12:task:(Describe Ideas to Increase Value)
+  11:inclusivegateway:{O} --> 13:task:(Inform Key Metrics Demonstrating Value)
+  12:task:(Describe Ideas to Increase Value) --> 14:inclusivegateway:{O}
+  13:task:(Inform Key Metrics Demonstrating Value) --> 14:inclusivegateway:{O}
+  14:inclusivegateway:{O} --> 15:task:(Thank for Time and Feedback)
+  14:inclusivegateway:{O} --> 16:task:(Record Customer Decision)
+  15:task:(Thank for Time and Feedback) --> 17:inclusivegateway:{O}
+  16:task:(Record Customer Decision) --> 17:inclusivegateway:{O}
+  17:inclusivegateway:{O} --> 18:task:(Ask for Other Concerns)
+  18:task:(Ask for Other Concerns) --> 19:task:(Note Important Learnings)
+  19:task:(Note Important Learnings) --> 20:endevent:(((End)))

@@ -1,0 +1,85 @@
+{
+  "meta": {
+    "file": "/Users/xuan/Documents/thesis/Evaluation/Repair_Experiment/models/gpt-4o/mad150/final_grades_submission_process_81.txt",
+    "timestamp": "2026-09-16T10:01:39.864771+02:00[Europe/Berlin]",
+    "nodeCount": 17,
+    "edgeCount": 16,
+    "errorCount": 4,
+    "warningCount": 0,
+    "totalIssues": 4
+  },
+  "issues": [
+    {
+      "errorId": "CON-03",
+      "errorName": "Missing Outgoing Sequence Flow",
+      "category": "Connectivity and Reachability",
+      "severity": "error",
+      "scope": "main",
+      "message": "Node '4:task:(Select Exam Assignment)' which is not an end event has no outgoing sequence flow.",
+      "suggestion": "Try to add an outgoing sequence flow from '4:task:(Select Exam Assignment)' to a following element. Keep the original meaning in process description.",
+      "involvedNodes": [
+        {
+          "key": "4:task:(Select Exam Assignment)",
+          "label": "Select Exam Assignment",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": []
+    },
+    {
+      "errorId": "CON-03",
+      "errorName": "Missing Outgoing Sequence Flow",
+      "category": "Connectivity and Reachability",
+      "severity": "error",
+      "scope": "main",
+      "message": "Node '5:task:(Apply Special Grades to Individuals)' which is not an end event has no outgoing sequence flow.",
+      "suggestion": "Try to add an outgoing sequence flow from '5:task:(Apply Special Grades to Individuals)' to a following element. Keep the original meaning in process description.",
+      "involvedNodes": [
+        {
+          "key": "5:task:(Apply Special Grades to Individuals)",
+          "label": "Apply Special Grades to Individuals",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": []
+    },
+    {
+      "errorId": "CON-03",
+      "errorName": "Missing Outgoing Sequence Flow",
+      "category": "Connectivity and Reachability",
+      "severity": "error",
+      "scope": "main",
+      "message": "Node '10:task:(Export Final Grades)' which is not an end event has no outgoing sequence flow.",
+      "suggestion": "Try to add an outgoing sequence flow from '10:task:(Export Final Grades)' to a following element. Keep the original meaning in process description.",
+      "involvedNodes": [
+        {
+          "key": "10:task:(Export Final Grades)",
+          "label": "Export Final Grades",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": []
+    },
+    {
+      "errorId": "CON-03",
+      "errorName": "Missing Outgoing Sequence Flow",
+      "category": "Connectivity and Reachability",
+      "severity": "error",
+      "scope": "main",
+      "message": "Node '13:task:(Get Approval Signatures by Course Director)' which is not an end event has no outgoing sequence flow.",
+      "suggestion": "Try to add an outgoing sequence flow from '13:task:(Get Approval Signatures by Course Director)' to a following element. Keep the original meaning in process description.",
+      "involvedNodes": [
+        {
+          "key": "13:task:(Get Approval Signatures by Course Director)",
+          "label": "Get Approval Signatures by Course Director",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": []
+    }
+  ]
+}

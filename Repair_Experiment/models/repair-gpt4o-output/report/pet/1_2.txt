@@ -1,0 +1,35 @@
+graph LR
+  0:startevent:((Start))
+  1:task:(Receive Defective Computer)
+  2:task:(Check Defect)
+  3:task:(Calculate Repair Cost)
+  4:exclusivegateway:{x}
+  5:task:(Return Unrepaired Computer)
+  6:parallelgateway:{AND}
+  7:task:(Check and Repair Hardware)
+  8:task:(Check and Configure Software)
+  9:task:(Test System Functionality)
+  10:exclusivegateway:{x}
+  11:task:(Perform Additional Repair)
+  12:endevent:(((End)))
+  13:parallelgateway:{AND}
+  14:parallelgateway:{AND}
+  15:exclusivegateway:{x}
+
+  0:startevent:((Start)) --> 1:task:(Receive Defective Computer)
+  1:task:(Receive Defective Computer) --> 2:task:(Check Defect)
+  2:task:(Check Defect) --> 3:task:(Calculate Repair Cost)
+  3:task:(Calculate Repair Cost) --> 4:exclusivegateway:{x}
+  4:exclusivegateway:{x} --> |Costs Acceptable| 6:parallelgateway:{AND}
+  4:exclusivegateway:{x} --> |Costs Unacceptable| 5:task:(Return Unrepaired Computer)
+  5:task:(Return Unrepaired Computer) --> 15:exclusivegateway:{x}
+  6:parallelgateway:{AND} --> 7:task:(Check and Repair Hardware)
+  6:parallelgateway:{AND} --> 8:task:(Check and Configure Software)
+  7:task:(Check and Repair Hardware) --> 14:parallelgateway:{AND}
+  8:task:(Check and Configure Software) --> 14:parallelgateway:{AND}
+  11:task:(Perform Additional Repair) --> 14:parallelgateway:{AND}
+  14:parallelgateway:{AND} --> 9:task:(Test System Functionality)
+  9:task:(Test System Functionality) --> 10:exclusivegateway:{x}
+  10:exclusivegateway:{x} --> |Error Detected| 11:task:(Perform Additional Repair)
+  10:exclusivegateway:{x} --> |No Error| 15:exclusivegateway:{x}
+  15:exclusivegateway:{x} --> 12:endevent:(((End)))

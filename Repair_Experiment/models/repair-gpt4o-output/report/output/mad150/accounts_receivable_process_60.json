@@ -1,0 +1,12 @@
+{
+  "meta": {
+    "file": "/Users/xuan/Documents/thesis/Evaluation/Repair_Experiment/models/repair-gpt4o-output/report/mad150/accounts_receivable_process_60.txt",
+    "timestamp": "2026-09-15T21:41:41.269561+02:00[Europe/Berlin]",
+    "nodeCount": 16,
+    "edgeCount": 17,
+    "errorCount": 0,
+    "warningCount": 0,
+    "totalIssues": 0
+  },
+  "issues": []
+}

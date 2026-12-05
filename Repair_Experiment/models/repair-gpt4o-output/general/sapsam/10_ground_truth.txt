@@ -1,0 +1,35 @@
+graph LR
+  0:startevent:((startevent))
+  1:task:(Verify Request)
+  2:task:(Send for Request Handling)
+  3:task:(Receive by 1st Level Support)
+  4:task:(Log and Categorize Request)
+  5:exclusivegateway:{x}
+  6:task:(Request Monitoring and Escalation)
+  7:task:(Model Execution Request)
+  8:parallelgateway:{AND}
+  15:parallelgateway:{AND}
+  9:task:(Closure and Evaluation Request)
+  10:exclusivegateway:{x}
+  11:task:(Request Fulfillment Support)
+  12:endevent:(((Successful End)))
+  13:task:(Contact Incident Manager)
+  14:endevent:(((Problem End)))
+
+  0:startevent:((startevent)) --> 1:task:(Verify Request)
+  1:task:(Verify Request) --> 2:task:(Send for Request Handling)
+  2:task:(Send for Request Handling) --> 3:task:(Receive by 1st Level Support)
+  3:task:(Receive by 1st Level Support) --> 4:task:(Log and Categorize Request)
+  4:task:(Log and Categorize Request) --> 5:exclusivegateway:{x}
+  5:exclusivegateway:{x} --> |Not Authorized| 1:task:(Verify Request)
+  5:exclusivegateway:{x} --> |Authorized| 6:task:(Request Monitoring and Escalation)
+  5:exclusivegateway:{x} --> |Authorized| 7:task:(Model Execution Request)
+  6:task:(Request Monitoring and Escalation) --> 15:parallelgateway:{AND}
+  7:task:(Model Execution Request) --> 15:parallelgateway:{AND}
+  15:parallelgateway:{AND} --> 8:parallelgateway:{AND}
+  8:parallelgateway:{AND} --> 9:task:(Closure and Evaluation Request)
+  9:task:(Closure and Evaluation Request) --> 10:exclusivegateway:{x}
+  10:exclusivegateway:{x} --> |No Problem| 11:task:(Request Fulfillment Support)
+  10:exclusivegateway:{x} --> |Problem| 13:task:(Contact Incident Manager)
+  11:task:(Request Fulfillment Support) --> 12:endevent:(((Successful End)))
+  13:task:(Contact Incident Manager) --> 14:endevent:(((Problem End)))

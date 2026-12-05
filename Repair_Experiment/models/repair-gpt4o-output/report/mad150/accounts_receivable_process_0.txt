@@ -1,0 +1,46 @@
+graph LR
+  0:startevent:((Start))
+  1:task:(Record Buyer's Details)
+  2:inclusivegateway:{O}
+  3:task:(Get Approval for Post-Credit Check Review)
+  4:task:(Send Credit Application Form to Buyer)
+  5:task:(Send Terms of Sale to Buyer)
+  6:parallelgateway:{AND}
+  7:task:(Check Customer Payment Terms)
+  8:task:(Send Invoice in Accounting Software)
+  9:parallelgateway:{AND}
+  10:inclusivegateway:{O}
+  11:task:(Record Activity Digitally)
+  12:task:(Establish Monthly Contact with Client)
+  13:task:(Make Second Physical Copy)
+  14:inclusivegateway:{O}
+  19:inclusivegateway:{O}
+  15:task:(Record Sales on Credit of Services)
+  16:task:(Record Sales on Credit of Goods)
+  17:inclusivegateway:{O}
+  18:endevent:(((End)))
+
+  0:startevent:((Start)) --> 1:task:(Record Buyer's Details)
+  1:task:(Record Buyer's Details) --> 2:inclusivegateway:{O}
+  2:inclusivegateway:{O} --> |Post-Credit Check Review Approved| 3:task:(Get Approval for Post-Credit Check Review)
+  2:inclusivegateway:{O} --> |Send Credit Application| 4:task:(Send Credit Application Form to Buyer)
+  3:task:(Get Approval for Post-Credit Check Review) --> 5:task:(Send Terms of Sale to Buyer)
+  4:task:(Send Credit Application Form to Buyer) --> 5:task:(Send Terms of Sale to Buyer)
+  5:task:(Send Terms of Sale to Buyer) --> 6:parallelgateway:{AND}
+  6:parallelgateway:{AND} --> 7:task:(Check Customer Payment Terms)
+  6:parallelgateway:{AND} --> 8:task:(Send Invoice in Accounting Software)
+  7:task:(Check Customer Payment Terms) --> 9:parallelgateway:{AND}
+  8:task:(Send Invoice in Accounting Software) --> 9:parallelgateway:{AND}
+  9:parallelgateway:{AND} --> 10:inclusivegateway:{O}
+  10:inclusivegateway:{O} --> |Record Digitally| 11:task:(Record Activity Digitally)
+  10:inclusivegateway:{O} --> |Establish Contact| 12:task:(Establish Monthly Contact with Client)
+  10:inclusivegateway:{O} --> |Make Physical Copy| 13:task:(Make Second Physical Copy)
+  11:task:(Record Activity Digitally) --> 14:inclusivegateway:{O}
+  12:task:(Establish Monthly Contact with Client) --> 14:inclusivegateway:{O}
+  13:task:(Make Second Physical Copy) --> 14:inclusivegateway:{O}
+  14:inclusivegateway:{O} --> 19:inclusivegateway:{O}
+  19:inclusivegateway:{O} --> |Record Services| 15:task:(Record Sales on Credit of Services)
+  19:inclusivegateway:{O} --> |Record Goods| 16:task:(Record Sales on Credit of Goods)
+  15:task:(Record Sales on Credit of Services) --> 17:inclusivegateway:{O}
+  16:task:(Record Sales on Credit of Goods) --> 17:inclusivegateway:{O}
+  17:inclusivegateway:{O} --> 18:endevent:(((End)))

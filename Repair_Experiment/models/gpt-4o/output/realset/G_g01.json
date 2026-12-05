@@ -1,0 +1,100 @@
+{
+  "meta": {
+    "file": "/Users/xuan/Documents/thesis/Evaluation/Repair_Experiment/models/gpt-4o/realset/G_g01.txt",
+    "timestamp": "2026-09-16T10:01:39.894853+02:00[Europe/Berlin]",
+    "nodeCount": 13,
+    "edgeCount": 14,
+    "errorCount": 1,
+    "warningCount": 2,
+    "totalIssues": 3
+  },
+  "issues": [
+    {
+      "errorId": "GTW-02",
+      "errorName": "Implicit Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Non-gateway node '3:task:(Appoint Date)' has 2 incoming flows (implicit join).",
+      "suggestion": "Any non-gateway node shouldn't have more than one incoming sequence flows. Insert an appropriate gateway before '3:task:(Appoint Date)' and move its multiple incoming flows through that gateway.",
+      "involvedNodes": [
+        {
+          "key": "3:task:(Appoint Date)",
+          "label": "Appoint Date",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "2:task",
+          "target": "3:task",
+          "condition": null
+        },
+        {
+          "source": "4:exclusivegateway",
+          "target": "3:task",
+          "condition": "Less than 8 agree"
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-02",
+      "errorName": "Implicit Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Non-gateway node '9:task:(Estimate Beer Requirement)' has 2 incoming flows (implicit join).",
+      "suggestion": "Any non-gateway node shouldn't have more than one incoming sequence flows. Insert an appropriate gateway before '9:task:(Estimate Beer Requirement)' and move its multiple incoming flows through that gateway.",
+      "involvedNodes": [
+        {
+          "key": "9:task:(Estimate Beer Requirement)",
+          "label": "Estimate Beer Requirement",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "6:exclusivegateway",
+          "target": "9:task",
+          "condition": null
+        },
+        {
+          "source": "8:task",
+          "target": "9:task",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "XOR-01",
+      "errorName": "Missing Condition on XOR Outgoing Flow",
+      "category": "Exclusive Gateway (XOR) Issues",
+      "severity": "error",
+      "scope": "main",
+      "message": "XOR gateway '6:exclusivegateway:{x}' has 2 outgoing flow(s) without a condition (at most one default flow is allowed).",
+      "suggestion": "Add a condition label to each unlabelled outgoing flow of XOR gateway '6:exclusivegateway:{x}' (syntax: '-->|condition|'); at most one flow may stay unlabelled as the default.",
+      "involvedNodes": [
+        {
+          "key": "6:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "6:exclusivegateway",
+          "target": "7:task",
+          "condition": null
+        },
+        {
+          "source": "6:exclusivegateway",
+          "target": "9:task",
+          "condition": null
+        }
+      ]
+    }
+  ]
+}

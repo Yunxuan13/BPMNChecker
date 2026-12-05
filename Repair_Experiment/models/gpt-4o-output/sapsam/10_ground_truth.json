@@ -1,0 +1,78 @@
+{
+  "meta": {
+    "file": "/Users/xuan/Documents/thesis/llm-generated-mermaid-models/gpt-4o/sapsam/10_ground_truth.txt",
+    "timestamp": "2026-09-14T09:13:50.837899+02:00[Europe/Berlin]",
+    "nodeCount": 15,
+    "edgeCount": 15,
+    "errorCount": 2,
+    "warningCount": 1,
+    "totalIssues": 3
+  },
+  "issues": [
+    {
+      "errorId": "CON-02",
+      "errorName": "Missing Incoming Sequence Flow",
+      "category": "Connectivity and Reachability",
+      "severity": "error",
+      "scope": "main",
+      "message": "Node '7:task:(Model Execution Request)' which is not a start event has no incoming sequence flow.",
+      "suggestion": "Try to add an incoming sequence flow to '7:task:(Model Execution Request)' from a preceding element. Keep the original meaning in process description.",
+      "involvedNodes": [
+        {
+          "key": "7:task:(Model Execution Request)",
+          "label": "Model Execution Request",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": []
+    },
+    {
+      "errorId": "CON-04",
+      "errorName": "Unreachable Node",
+      "category": "Connectivity and Reachability",
+      "severity": "error",
+      "scope": "main",
+      "message": "Node '7:task:(Model Execution Request)' is not reachable from any start event in its scope.",
+      "suggestion": "Try connect '7:task:(Model Execution Request)' to the flow so it becomes reachable from start, or remove it if it is not needed.",
+      "involvedNodes": [
+        {
+          "key": "7:task:(Model Execution Request)",
+          "label": "Model Execution Request",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": []
+    },
+    {
+      "errorId": "GTW-02",
+      "errorName": "Implicit Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Non-gateway node '1:task:(Verify Request)' has 2 incoming flows (implicit join).",
+      "suggestion": "Any non-gateway node shouldn't have more than one incoming sequence flows. Insert an appropriate gateway before '1:task:(Verify Request)' and move its multiple incoming flows through that gateway.",
+      "involvedNodes": [
+        {
+          "key": "1:task:(Verify Request)",
+          "label": "Verify Request",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "0:startevent",
+          "target": "1:task",
+          "condition": null
+        },
+        {
+          "source": "5:exclusivegateway",
+          "target": "1:task",
+          "condition": "Not Authorized"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+graph LR
+  0:startevent:((Start))
+  1:task:(Receive Invoice)
+  2:task:(Forward to Accounting)
+  3:task:(Identify Supplier and Create Invoice Instance)
+  4:task:(Check Invoice Items)
+  5:task:(Send to First Cost Center Manager)
+  6:exclusivegateway:{x}
+  7:task:(Review Invoice)
+  8:exclusivegateway:{x}
+  9:task:(Mark as Accurate)
+  10:task:(Return to Accounting)
+  11:task:(Resolve Inconsistencies)
+  12:task:(Send to Next Cost Center Manager)
+  13:task:(Forward to Commercial Manager)
+  14:task:(Commercial Audit)
+  15:exclusivegateway:{x}
+  16:task:(Board Review)
+  17:task:(Resolve Complaints)
+  18:task:(Issue Payment Instructions)
+  19:task:(Close Invoice Instance)
+  20:endevent:(((End)))
+  21:exclusivegateway:{x}
+  22:exclusivegateway:{x}
+
+  0:startevent:((Start)) --> 1:task:(Receive Invoice)
+  1:task:(Receive Invoice) --> 2:task:(Forward to Accounting)
+  2:task:(Forward to Accounting) --> 3:task:(Identify Supplier and Create Invoice Instance)
+  3:task:(Identify Supplier and Create Invoice Instance) --> 4:task:(Check Invoice Items)
+  4:task:(Check Invoice Items) --> 5:task:(Send to First Cost Center Manager)
+  5:task:(Send to First Cost Center Manager) --> 6:exclusivegateway:{x}
+  6:exclusivegateway:{x} -->|Accurate| 9:task:(Mark as Accurate)
+  6:exclusivegateway:{x} -->|Inconsistent| 10:task:(Return to Accounting)
+  9:task:(Mark as Accurate) --> 12:task:(Send to Next Cost Center Manager)
+  12:task:(Send to Next Cost Center Manager) --> 8:exclusivegateway:{x}
+  8:exclusivegateway:{x} -->|All Accurate| 13:task:(Forward to Commercial Manager)
+  8:exclusivegateway:{x} -->|Not All Accurate| 5:task:(Send to First Cost Center Manager)
+  10:task:(Return to Accounting) --> 11:task:(Resolve Inconsistencies)
+  11:task:(Resolve Inconsistencies) --> 5:task:(Send to First Cost Center Manager)
+  13:task:(Forward to Commercial Manager) --> 14:task:(Commercial Audit)
+  14:task:(Commercial Audit) --> 15:exclusivegateway:{x}
+  15:exclusivegateway:{x} -->|Amount > EUR 20| 16:task:(Board Review)
+  15:exclusivegateway:{x} -->|Amount <= EUR 20| 21:exclusivegateway:{x}
+  16:task:(Board Review) --> 21:exclusivegateway:{x}
+  14:task:(Commercial Audit) -->|Complaint| 17:task:(Resolve Complaints)
+  17:task:(Resolve Complaints) --> 22:exclusivegateway:{x}
+  21:exclusivegateway:{x} --> 18:task:(Issue Payment Instructions)
+  22:exclusivegateway:{x} --> 18:task:(Issue Payment Instructions)
+  18:task:(Issue Payment Instructions) --> 19:task:(Close Invoice Instance)
+  19:task:(Close Invoice Instance) --> 20:endevent:(((End)))

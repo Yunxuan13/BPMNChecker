@@ -1,0 +1,29 @@
+graph LR
+  0:startevent:((Start))
+  1:task:(Send Invitations)
+  2:task:(Collect Game Preferences)
+  3:task:(Appoint Date)
+  4:exclusivegateway:{x}
+  5:task:(Check Date Availability)
+  6:exclusivegateway:{x}
+  7:task:(Check Game Collection)
+  8:task:(Download Missing Games)
+  9:task:(Estimate Beer Requirement)
+  10:task:(Buy Missing Beer)
+  11:task:(Enjoy LAN Party)
+  12:endevent:(((End)))
+
+  0:startevent:((Start)) --> 1:task:(Send Invitations)
+  1:task:(Send Invitations) --> 2:task:(Collect Game Preferences)
+  2:task:(Collect Game Preferences) --> 3:task:(Appoint Date)
+  3:task:(Appoint Date) --> 4:exclusivegateway:{x}
+  4:exclusivegateway:{x} --> |8 or more agree| 5:task:(Check Date Availability)
+  4:exclusivegateway:{x} --> |Less than 8 agree| 3:task:(Appoint Date)
+  5:task:(Check Date Availability) --> 6:exclusivegateway:{x}
+  6:exclusivegateway:{x} --> 7:task:(Check Game Collection)
+  6:exclusivegateway:{x} --> 9:task:(Estimate Beer Requirement)
+  7:task:(Check Game Collection) --> 8:task:(Download Missing Games)
+  8:task:(Download Missing Games) --> 9:task:(Estimate Beer Requirement)
+  9:task:(Estimate Beer Requirement) --> 10:task:(Buy Missing Beer)
+  10:task:(Buy Missing Beer) --> 11:task:(Enjoy LAN Party)
+  11:task:(Enjoy LAN Party) --> 12:endevent:(((End)))

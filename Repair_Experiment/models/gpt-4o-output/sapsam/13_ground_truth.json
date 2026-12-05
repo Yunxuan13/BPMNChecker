@@ -1,0 +1,81 @@
+{
+  "meta": {
+    "file": "/Users/xuan/Documents/thesis/llm-generated-mermaid-models/gpt-4o/sapsam/13_ground_truth.txt",
+    "timestamp": "2026-09-14T09:13:50.875897+02:00[Europe/Berlin]",
+    "nodeCount": 18,
+    "edgeCount": 21,
+    "errorCount": 0,
+    "warningCount": 2,
+    "totalIssues": 2
+  },
+  "issues": [
+    {
+      "errorId": "GTW-02",
+      "errorName": "Implicit Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Non-gateway node '5:task:(Await Delivery)' has 4 incoming flows (implicit join).",
+      "suggestion": "Any non-gateway node shouldn't have more than one incoming sequence flows. Insert an appropriate gateway before '5:task:(Await Delivery)' and move its multiple incoming flows through that gateway.",
+      "involvedNodes": [
+        {
+          "key": "5:task:(Await Delivery)",
+          "label": "Await Delivery",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "3:exclusivegateway",
+          "target": "5:task",
+          "condition": "No Inquiry"
+        },
+        {
+          "source": "4:task",
+          "target": "5:task",
+          "condition": null
+        },
+        {
+          "source": "8:exclusivegateway",
+          "target": "5:task",
+          "condition": "Immediate Shipping Possible"
+        },
+        {
+          "source": "12:task",
+          "target": "5:task",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-02",
+      "errorName": "Implicit Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Non-gateway node '17:endevent:(((endevent)))' has 2 incoming flows (implicit join).",
+      "suggestion": "Any non-gateway node shouldn't have more than one incoming sequence flows. Insert an appropriate gateway before '17:endevent:(((endevent)))' and move its multiple incoming flows through that gateway.",
+      "involvedNodes": [
+        {
+          "key": "17:endevent:(((endevent)))",
+          "label": "endevent",
+          "type": "endevent",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "9:task",
+          "target": "17:endevent",
+          "condition": null
+        },
+        {
+          "source": "16:task",
+          "target": "17:endevent",
+          "condition": null
+        }
+      ]
+    }
+  ]
+}

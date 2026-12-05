@@ -1,0 +1,38 @@
+graph LR
+  0:startevent:((startevent))
+  1:task:(Prepare Content Summary)
+  2:inclusivegateway:{O}
+  3:task:(Email Subscribers)
+  4:task:(Post on Forums and Groups)
+  5:inclusivegateway:{O}
+  6:inclusivegateway:{O}
+  7:task:(Comment on Blog Posts)
+  8:task:(Deep-link from Older Posts)
+  9:inclusivegateway:{O}
+  10:inclusivegateway:{O}
+  11:task:(Post on Q&A Sites)
+  12:task:(Submit to Link Roundups)
+  13:task:(Reverse Engineer Competition)
+  14:inclusivegateway:{O}
+  15:endevent:(((endevent)))
+
+  0:startevent:((startevent)) --> 1:task:(Prepare Content Summary)
+  1:task:(Prepare Content Summary) --> 2:inclusivegateway:{O}
+  2:inclusivegateway:{O} --> 3:task:(Email Subscribers)
+  2:inclusivegateway:{O} --> 4:task:(Post on Forums and Groups)
+  3:task:(Email Subscribers) --> 5:inclusivegateway:{O}
+  5:inclusivegateway:{O} --> 6:inclusivegateway:{O}
+  5:inclusivegateway:{O} --> 8:task:(Deep-link from Older Posts)
+  6:inclusivegateway:{O} --> 7:task:(Comment on Blog Posts)
+  7:task:(Comment on Blog Posts) --> 9:inclusivegateway:{O}
+  9:inclusivegateway:{O} --> 10:inclusivegateway:{O}
+  9:inclusivegateway:{O} --> 12:task:(Submit to Link Roundups)
+  9:inclusivegateway:{O} --> 13:task:(Reverse Engineer Competition)
+  10:inclusivegateway:{O} --> 11:task:(Post on Q&A Sites)
+  10:inclusivegateway:{O} --> 14:inclusivegateway:{O}
+  11:task:(Post on Q&A Sites) --> 14:inclusivegateway:{O}
+  12:task:(Submit to Link Roundups) --> 14:inclusivegateway:{O}
+  13:task:(Reverse Engineer Competition) --> 14:inclusivegateway:{O}
+  14:inclusivegateway:{O} --> 15:endevent:(((endevent)))
+  4:task:(Post on Forums and Groups) --> 15:endevent:(((endevent)))
+  8:task:(Deep-link from Older Posts) --> 15:endevent:(((endevent)))

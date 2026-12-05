@@ -1,0 +1,169 @@
+{
+  "meta": {
+    "file": "/Users/xuan/Documents/thesis/Evaluation/Repair_Experiment/models/repair-gpt4o-output/report/mad150/employee_onboarding_process_43.txt",
+    "timestamp": "2026-09-15T21:41:41.258289+02:00[Europe/Berlin]",
+    "nodeCount": 22,
+    "edgeCount": 25,
+    "errorCount": 2,
+    "warningCount": 2,
+    "totalIssues": 4
+  },
+  "issues": [
+    {
+      "errorId": "CON-01",
+      "errorName": "Isolated Node",
+      "category": "Connectivity and Reachability",
+      "severity": "error",
+      "scope": "main",
+      "message": "Node '10:parallelgateway:{AND}' is an isolated node, which has no incoming and no outgoing sequence flows.",
+      "suggestion": "Connect '10:parallelgateway:{AND}' to the process, either according to the process description, add an incoming sequence flow to a end-event, from a preceding element add an outgoing flow to a following one for a start-event, add appropriate incoming and outgoing edge(s) to the node if it is neither start nor end, or remove the node if it is not needed.",
+      "involvedNodes": [
+        {
+          "key": "10:parallelgateway:{AND}",
+          "label": "AND",
+          "type": "parallelgateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": []
+    },
+    {
+      "errorId": "CON-04",
+      "errorName": "Unreachable Node",
+      "category": "Connectivity and Reachability",
+      "severity": "error",
+      "scope": "main",
+      "message": "Node '10:parallelgateway:{AND}' is not reachable from any start event in its scope.",
+      "suggestion": "Try connect '10:parallelgateway:{AND}' to the flow so it becomes reachable from start, or remove it if it is not needed.",
+      "involvedNodes": [
+        {
+          "key": "10:parallelgateway:{AND}",
+          "label": "AND",
+          "type": "parallelgateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": []
+    },
+    {
+      "errorId": "GTW-02",
+      "errorName": "Implicit Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Non-gateway node '13:task:(Assign First Project)' has 4 incoming flows (implicit join).",
+      "suggestion": "Any non-gateway node shouldn't have more than one incoming sequence flows. Insert an appropriate gateway before '13:task:(Assign First Project)' and move its multiple incoming flows through that gateway.",
+      "involvedNodes": [
+        {
+          "key": "13:task:(Assign First Project)",
+          "label": "Assign First Project",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "11:task",
+          "target": "13:task",
+          "condition": null
+        },
+        {
+          "source": "12:task",
+          "target": "13:task",
+          "condition": null
+        },
+        {
+          "source": "9:task",
+          "target": "13:task",
+          "condition": null
+        },
+        {
+          "source": "4:task",
+          "target": "13:task",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-04",
+      "errorName": "Gateway Nesting Violation",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Merge Node '13:task:(Assign First Project)' joins 2 split gateways: ['6:parallelgateway:{AND}', '3:parallelgateway:{AND}'], there exist violated nesting issues.",
+      "suggestion": "Restructure the blocks that violated the single-enter single-exit. Join node '13:task:(Assign First Project)' should not merge more than one split gateway. Also, it cannot merge only part of branches while the other branches do not stop at OTHER end event than current branches'. Involved split nodes are: ['6:parallelgateway:{AND}', '3:parallelgateway:{AND}']. Try to close inner block before merging outer blocks. All branches that terminate at the same end event should converge at one and only one common merge node. Many splits merge at one join gateway is also not recommended, even if all branches are correctly merged.",
+      "involvedNodes": [
+        {
+          "key": "13:task:(Assign First Project)",
+          "label": "Assign First Project",
+          "type": "task",
+          "subprocess": null
+        },
+        {
+          "key": "6:parallelgateway:{AND}",
+          "label": "AND",
+          "type": "parallelgateway",
+          "subprocess": null
+        },
+        {
+          "key": "3:parallelgateway:{AND}",
+          "label": "AND",
+          "type": "parallelgateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "6:parallelgateway",
+          "target": "7:task",
+          "condition": null
+        },
+        {
+          "source": "7:task",
+          "target": "11:task",
+          "condition": null
+        },
+        {
+          "source": "11:task",
+          "target": "13:task",
+          "condition": null
+        },
+        {
+          "source": "6:parallelgateway",
+          "target": "8:task",
+          "condition": null
+        },
+        {
+          "source": "8:task",
+          "target": "12:task",
+          "condition": null
+        },
+        {
+          "source": "12:task",
+          "target": "13:task",
+          "condition": null
+        },
+        {
+          "source": "6:parallelgateway",
+          "target": "9:task",
+          "condition": null
+        },
+        {
+          "source": "9:task",
+          "target": "13:task",
+          "condition": null
+        },
+        {
+          "source": "3:parallelgateway",
+          "target": "4:task",
+          "condition": null
+        },
+        {
+          "source": "4:task",
+          "target": "13:task",
+          "condition": null
+        }
+      ]
+    }
+  ]
+}

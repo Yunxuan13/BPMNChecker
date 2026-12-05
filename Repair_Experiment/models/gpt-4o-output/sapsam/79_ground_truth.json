@@ -1,0 +1,100 @@
+{
+  "meta": {
+    "file": "/Users/xuan/Documents/thesis/llm-generated-mermaid-models/gpt-4o/sapsam/79_ground_truth.txt",
+    "timestamp": "2026-09-14T09:13:50.888366+02:00[Europe/Berlin]",
+    "nodeCount": 24,
+    "edgeCount": 26,
+    "errorCount": 0,
+    "warningCount": 3,
+    "totalIssues": 3
+  },
+  "issues": [
+    {
+      "errorId": "GTW-02",
+      "errorName": "Implicit Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Non-gateway node '11:task:(Prepare Pizza)' has 2 incoming flows (implicit join).",
+      "suggestion": "Any non-gateway node shouldn't have more than one incoming sequence flows. Insert an appropriate gateway before '11:task:(Prepare Pizza)' and move its multiple incoming flows through that gateway.",
+      "involvedNodes": [
+        {
+          "key": "11:task:(Prepare Pizza)",
+          "label": "Prepare Pizza",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "10:task",
+          "target": "11:task",
+          "condition": null
+        },
+        {
+          "source": "7:task",
+          "target": "11:task",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-02",
+      "errorName": "Implicit Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Non-gateway node '21:task:(Mix Noodles and Sauce)' has 2 incoming flows (implicit join).",
+      "suggestion": "Any non-gateway node shouldn't have more than one incoming sequence flows. Insert an appropriate gateway before '21:task:(Mix Noodles and Sauce)' and move its multiple incoming flows through that gateway.",
+      "involvedNodes": [
+        {
+          "key": "21:task:(Mix Noodles and Sauce)",
+          "label": "Mix Noodles and Sauce",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "19:task",
+          "target": "21:task",
+          "condition": null
+        },
+        {
+          "source": "20:task",
+          "target": "21:task",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-02",
+      "errorName": "Implicit Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Non-gateway node '23:endevent:(((End Lunch Break)))' has 2 incoming flows (implicit join).",
+      "suggestion": "Any non-gateway node shouldn't have more than one incoming sequence flows. Insert an appropriate gateway before '23:endevent:(((End Lunch Break)))' and move its multiple incoming flows through that gateway.",
+      "involvedNodes": [
+        {
+          "key": "23:endevent:(((End Lunch Break)))",
+          "label": "End Lunch Break",
+          "type": "endevent",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "15:task",
+          "target": "23:endevent",
+          "condition": null
+        },
+        {
+          "source": "22:task",
+          "target": "23:endevent",
+          "condition": null
+        }
+      ]
+    }
+  ]
+}

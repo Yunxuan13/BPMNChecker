@@ -1,0 +1,39 @@
+graph LR
+  0:startevent:((Start))
+  1:task:(Enter Results in Canvas Gradebook)
+  2:parallelgateway:{AND}
+  3:task:(Import Gradebook)
+  4:task:(Select Exam Assignment)
+  5:task:(Apply Special Grades to Individuals)
+  6:task:(Calculate Grades)
+  7:task:(Review Grades Summary)
+  8:parallelgateway:{AND}
+  9:task:(Export Course Summary)
+  10:task:(Export Final Grades)
+  11:task:(Recalculate Grades)
+  12:parallelgateway:{AND}
+  13:task:(Get Approval Signatures by Course Director)
+  14:task:(Submit Results to SSO)
+  15:task:(Send Examiners Grade Approval Sheet)
+  16:endevent:(((End)))
+
+  0:startevent:((Start)) --> 1:task:(Enter Results in Canvas Gradebook)
+  1:task:(Enter Results in Canvas Gradebook) --> 2:parallelgateway:{AND}
+  2:parallelgateway:{AND} --> 3:task:(Import Gradebook)
+  2:parallelgateway:{AND} --> 4:task:(Select Exam Assignment)
+  2:parallelgateway:{AND} --> 5:task:(Apply Special Grades to Individuals)
+  3:task:(Import Gradebook) --> 6:task:(Calculate Grades)
+  6:task:(Calculate Grades) --> 7:task:(Review Grades Summary)
+  7:task:(Review Grades Summary) --> 8:parallelgateway:{AND}
+  8:parallelgateway:{AND} --> 9:task:(Export Course Summary)
+  8:parallelgateway:{AND} --> 10:task:(Export Final Grades)
+  9:task:(Export Course Summary) --> 11:task:(Recalculate Grades)
+  10:task:(Export Final Grades) --> 12:parallelgateway:{AND}
+  11:task:(Recalculate Grades) --> 12:parallelgateway:{AND}
+  12:parallelgateway:{AND} --> 13:task:(Get Approval Signatures by Course Director)
+  12:parallelgateway:{AND} --> 14:task:(Submit Results to SSO)
+  13:task:(Get Approval Signatures by Course Director) --> 15:task:(Send Examiners Grade Approval Sheet)
+  14:task:(Submit Results to SSO) --> 15:task:(Send Examiners Grade Approval Sheet)
+  15:task:(Send Examiners Grade Approval Sheet) --> 16:endevent:(((End)))
+  4:task:(Select Exam Assignment) --> 7:task:(Review Grades Summary)
+  5:task:(Apply Special Grades to Individuals) --> 7:task:(Review Grades Summary)

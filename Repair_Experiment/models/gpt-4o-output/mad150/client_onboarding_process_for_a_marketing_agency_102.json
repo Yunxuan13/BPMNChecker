@@ -1,0 +1,96 @@
+{
+  "meta": {
+    "file": "/Users/xuan/Documents/thesis/llm-generated-mermaid-models/gpt-4o/mad150/client_onboarding_process_for_a_marketing_agency_102.txt",
+    "timestamp": "2026-09-14T09:13:50.768853+02:00[Europe/Berlin]",
+    "nodeCount": 19,
+    "edgeCount": 20,
+    "errorCount": 4,
+    "warningCount": 0,
+    "totalIssues": 4
+  },
+  "issues": [
+    {
+      "errorId": "CON-03",
+      "errorName": "Missing Outgoing Sequence Flow",
+      "category": "Connectivity and Reachability",
+      "severity": "error",
+      "scope": "main",
+      "message": "Node '3:task:(Get Approval for First Draft)' which is not an end event has no outgoing sequence flow.",
+      "suggestion": "Try to add an outgoing sequence flow from '3:task:(Get Approval for First Draft)' to a following element. Keep the original meaning in process description.",
+      "involvedNodes": [
+        {
+          "key": "3:task:(Get Approval for First Draft)",
+          "label": "Get Approval for First Draft",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": []
+    },
+    {
+      "errorId": "CON-03",
+      "errorName": "Missing Outgoing Sequence Flow",
+      "category": "Connectivity and Reachability",
+      "severity": "error",
+      "scope": "main",
+      "message": "Node '6:task:(Confirm Questionnaire Complete)' which is not an end event has no outgoing sequence flow.",
+      "suggestion": "Try to add an outgoing sequence flow from '6:task:(Confirm Questionnaire Complete)' to a following element. Keep the original meaning in process description.",
+      "involvedNodes": [
+        {
+          "key": "6:task:(Confirm Questionnaire Complete)",
+          "label": "Confirm Questionnaire Complete",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": []
+    },
+    {
+      "errorId": "CON-03",
+      "errorName": "Missing Outgoing Sequence Flow",
+      "category": "Connectivity and Reachability",
+      "severity": "error",
+      "scope": "main",
+      "message": "Node '8:task:(Update Client's CRM)' which is not an end event has no outgoing sequence flow.",
+      "suggestion": "Try to add an outgoing sequence flow from '8:task:(Update Client's CRM)' to a following element. Keep the original meaning in process description.",
+      "involvedNodes": [
+        {
+          "key": "8:task:(Update Client's CRM)",
+          "label": "Update Client's CRM",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": []
+    },
+    {
+      "errorId": "OR-01",
+      "errorName": "Missing Condition on OR Outgoing Flow",
+      "category": "Inclusive Gateway (OR) Issues",
+      "severity": "error",
+      "scope": "main",
+      "message": "OR gateway '13:inclusivegateway:{O}' has 2 outgoing flow(s) without a condition (at most one default flow is allowed).",
+      "suggestion": "Add a condition label to each unlabelled outgoing flow of OR gateway '13:inclusivegateway:{O}' (syntax: '-->|condition|'); at most one flow may stay unlabelled as the default.",
+      "involvedNodes": [
+        {
+          "key": "13:inclusivegateway:{O}",
+          "label": "O",
+          "type": "inclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "13:inclusivegateway",
+          "target": "14:task",
+          "condition": null
+        },
+        {
+          "source": "13:inclusivegateway",
+          "target": "15:task",
+          "condition": null
+        }
+      ]
+    }
+  ]
+}

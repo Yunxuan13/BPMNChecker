@@ -1,0 +1,38 @@
+graph LR
+  0:startevent:((Start))
+  1:task:(Submit ID Proof)
+  2:parallelgateway:{AND}
+  3:task:(Complete Loan Application)
+  4:task:(Receive Application by Credit Department)
+  5:parallelgateway:{AND}
+  6:task:(Check Completeness)
+  7:exclusivegateway:{x}
+  8:task:(Give Written Notice)
+  16:exclusivegateway:{x}
+  9:parallelgateway:{AND}
+  10:task:(Begin Underwriting Process)
+  11:task:(Check Credit and Risk Score)
+  12:parallelgateway:{AND}
+  13:task:(Approve Loan Application)
+  14:task:(Receive Loan Funds)
+  15:endevent:(((End)))
+
+  0:startevent:((Start)) --> 1:task:(Submit ID Proof)
+  1:task:(Submit ID Proof) --> 2:parallelgateway:{AND}
+  2:parallelgateway:{AND} --> 3:task:(Complete Loan Application)
+  2:parallelgateway:{AND} --> 4:task:(Receive Application by Credit Department)
+  3:task:(Complete Loan Application) --> 5:parallelgateway:{AND}
+  4:task:(Receive Application by Credit Department) --> 5:parallelgateway:{AND}
+  5:parallelgateway:{AND} --> 6:task:(Check Completeness)
+  6:task:(Check Completeness) --> 7:exclusivegateway:{x}
+  7:exclusivegateway:{x} --> |Complete| 16:exclusivegateway:{x}
+  7:exclusivegateway:{x} --> |Incomplete| 8:task:(Give Written Notice)
+  8:task:(Give Written Notice) --> 16:exclusivegateway:{x}
+  16:exclusivegateway:{x} --> 9:parallelgateway:{AND}
+  9:parallelgateway:{AND} --> 10:task:(Begin Underwriting Process)
+  9:parallelgateway:{AND} --> 11:task:(Check Credit and Risk Score)
+  10:task:(Begin Underwriting Process) --> 12:parallelgateway:{AND}
+  11:task:(Check Credit and Risk Score) --> 12:parallelgateway:{AND}
+  12:parallelgateway:{AND} --> 13:task:(Approve Loan Application)
+  13:task:(Approve Loan Application) --> 14:task:(Receive Loan Funds)
+  14:task:(Receive Loan Funds) --> 15:endevent:(((End)))

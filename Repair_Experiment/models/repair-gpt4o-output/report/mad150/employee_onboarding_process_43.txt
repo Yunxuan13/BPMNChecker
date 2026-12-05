@@ -1,0 +1,49 @@
+graph LR
+  0:startevent:((Start))
+  1:task:(Make Introduction)
+  2:task:(Discuss Role, Goals, and Projects with Supervisor)
+  3:parallelgateway:{AND}
+  4:task:(Assign Training Material)
+  5:task:(Take Out to Lunch)
+  6:parallelgateway:{AND}
+  7:task:(Hold Welcoming Ceremony)
+  8:task:(Explain Expectations)
+  9:task:(Tour the Office)
+  10:parallelgateway:{AND}
+  11:task:(Assign Mentor)
+  12:task:(Induct into Company Culture)
+  13:task:(Assign First Project)
+  14:parallelgateway:{AND}
+  15:task:(Plan Check-in Meetings)
+  16:task:(Explain Long-term Goals)
+  17:task:(Provide Reading Material for Personal Growth)
+  18:task:(Encourage Social Interaction with Team)
+  19:task:(Review Onboarding Process Over 60 Days)
+  20:parallelgateway:{AND}
+  21:endevent:(((End)))
+
+  0:startevent:((Start)) --> 1:task:(Make Introduction)
+  1:task:(Make Introduction) --> 2:task:(Discuss Role, Goals, and Projects with Supervisor)
+  2:task:(Discuss Role, Goals, and Projects with Supervisor) --> 3:parallelgateway:{AND}
+  3:parallelgateway:{AND} --> 4:task:(Assign Training Material)
+  3:parallelgateway:{AND} --> 5:task:(Take Out to Lunch)
+  5:task:(Take Out to Lunch) --> 6:parallelgateway:{AND}
+  6:parallelgateway:{AND} --> 7:task:(Hold Welcoming Ceremony)
+  6:parallelgateway:{AND} --> 8:task:(Explain Expectations)
+  6:parallelgateway:{AND} --> 9:task:(Tour the Office)
+  7:task:(Hold Welcoming Ceremony) --> 11:task:(Assign Mentor)
+  8:task:(Explain Expectations) --> 12:task:(Induct into Company Culture)
+  11:task:(Assign Mentor) --> 13:task:(Assign First Project)
+  12:task:(Induct into Company Culture) --> 13:task:(Assign First Project)
+  9:task:(Tour the Office) --> 13:task:(Assign First Project)
+  4:task:(Assign Training Material) --> 13:task:(Assign First Project)
+  13:task:(Assign First Project) --> 14:parallelgateway:{AND}
+  14:parallelgateway:{AND} --> 15:task:(Plan Check-in Meetings)
+  14:parallelgateway:{AND} --> 16:task:(Explain Long-term Goals)
+  14:parallelgateway:{AND} --> 17:task:(Provide Reading Material for Personal Growth)
+  15:task:(Plan Check-in Meetings) --> 18:task:(Encourage Social Interaction with Team)
+  17:task:(Provide Reading Material for Personal Growth) --> 19:task:(Review Onboarding Process Over 60 Days)
+  18:task:(Encourage Social Interaction with Team) --> 20:parallelgateway:{AND}
+  16:task:(Explain Long-term Goals) --> 20:parallelgateway:{AND}
+  19:task:(Review Onboarding Process Over 60 Days) --> 20:parallelgateway:{AND}
+  20:parallelgateway:{AND} --> 21:endevent:(((End)))

@@ -1,0 +1,170 @@
+{
+  "meta": {
+    "file": "/Users/xuan/Documents/thesis/Evaluation/Repair_Experiment/models/repair-gpt4o-output/general/pet/6_1.txt",
+    "timestamp": "2026-09-16T10:00:09.142644+02:00[Europe/Berlin]",
+    "nodeCount": 23,
+    "edgeCount": 25,
+    "errorCount": 2,
+    "warningCount": 4,
+    "totalIssues": 6
+  },
+  "issues": [
+    {
+      "errorId": "CON-01",
+      "errorName": "Isolated Node",
+      "category": "Connectivity and Reachability",
+      "severity": "error",
+      "scope": "main",
+      "message": "Node '7:task:(Review Invoice)' is an isolated node, which has no incoming and no outgoing sequence flows.",
+      "suggestion": "Connect '7:task:(Review Invoice)' to the process, either according to the process description, add an incoming sequence flow to a end-event, from a preceding element add an outgoing flow to a following one for a start-event, add appropriate incoming and outgoing edge(s) to the node if it is neither start nor end, or remove the node if it is not needed.",
+      "involvedNodes": [
+        {
+          "key": "7:task:(Review Invoice)",
+          "label": "Review Invoice",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": []
+    },
+    {
+      "errorId": "CON-04",
+      "errorName": "Unreachable Node",
+      "category": "Connectivity and Reachability",
+      "severity": "error",
+      "scope": "main",
+      "message": "Node '7:task:(Review Invoice)' is not reachable from any start event in its scope.",
+      "suggestion": "Try connect '7:task:(Review Invoice)' to the flow so it becomes reachable from start, or remove it if it is not needed.",
+      "involvedNodes": [
+        {
+          "key": "7:task:(Review Invoice)",
+          "label": "Review Invoice",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": []
+    },
+    {
+      "errorId": "GTW-01",
+      "errorName": "Implicit Split",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Non-gateway node '14:task:(Commercial Audit)' has 2 outgoing flows (implicit split).",
+      "suggestion": "Any non-gateway node shouldn't have more than one outgoing sequence flows. Insert an appropriate gateway after '14:task:(Commercial Audit)' and move its multiple outgoing flows onto that gateway.",
+      "involvedNodes": [
+        {
+          "key": "14:task:(Commercial Audit)",
+          "label": "Commercial Audit",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "14:task",
+          "target": "15:exclusivegateway",
+          "condition": null
+        },
+        {
+          "source": "14:task",
+          "target": "17:task",
+          "condition": "Complaint"
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-02",
+      "errorName": "Implicit Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Non-gateway node '5:task:(Send to First Cost Center Manager)' has 3 incoming flows (implicit join).",
+      "suggestion": "Any non-gateway node shouldn't have more than one incoming sequence flows. Insert an appropriate gateway before '5:task:(Send to First Cost Center Manager)' and move its multiple incoming flows through that gateway.",
+      "involvedNodes": [
+        {
+          "key": "5:task:(Send to First Cost Center Manager)",
+          "label": "Send to First Cost Center Manager",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "4:task",
+          "target": "5:task",
+          "condition": null
+        },
+        {
+          "source": "8:exclusivegateway",
+          "target": "5:task",
+          "condition": "Not All Accurate"
+        },
+        {
+          "source": "11:task",
+          "target": "5:task",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-02",
+      "errorName": "Implicit Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Non-gateway node '18:task:(Issue Payment Instructions)' has 2 incoming flows (implicit join).",
+      "suggestion": "Any non-gateway node shouldn't have more than one incoming sequence flows. Insert an appropriate gateway before '18:task:(Issue Payment Instructions)' and move its multiple incoming flows through that gateway.",
+      "involvedNodes": [
+        {
+          "key": "18:task:(Issue Payment Instructions)",
+          "label": "Issue Payment Instructions",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "21:exclusivegateway",
+          "target": "18:task",
+          "condition": null
+        },
+        {
+          "source": "22:exclusivegateway",
+          "target": "18:task",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-06",
+      "errorName": "Redundant Gateway",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Gateway '22:exclusivegateway:{x}' has exactly one incoming and one outgoing flow and has no routing effect.",
+      "suggestion": "Remove gateway '22:exclusivegateway:{x}' and connect its incoming flow's source directly to its outgoing flow's target.",
+      "involvedNodes": [
+        {
+          "key": "22:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "17:task",
+          "target": "22:exclusivegateway",
+          "condition": null
+        },
+        {
+          "source": "22:exclusivegateway",
+          "target": "18:task",
+          "condition": null
+        }
+      ]
+    }
+  ]
+}

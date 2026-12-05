@@ -1,0 +1,144 @@
+{
+  "meta": {
+    "file": "/Users/xuan/Documents/thesis/llm-generated-mermaid-models/gpt-4o/sapsam/40_ground_truth.txt",
+    "timestamp": "2026-09-14T09:13:50.834800+02:00[Europe/Berlin]",
+    "nodeCount": 20,
+    "edgeCount": 24,
+    "errorCount": 0,
+    "warningCount": 4,
+    "totalIssues": 4
+  },
+  "issues": [
+    {
+      "errorId": "GTW-02",
+      "errorName": "Implicit Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Non-gateway node '8:task:(Communicate Personal Interview Appointment)' has 2 incoming flows (implicit join).",
+      "suggestion": "Any non-gateway node shouldn't have more than one incoming sequence flows. Insert an appropriate gateway before '8:task:(Communicate Personal Interview Appointment)' and move its multiple incoming flows through that gateway.",
+      "involvedNodes": [
+        {
+          "key": "8:task:(Communicate Personal Interview Appointment)",
+          "label": "Communicate Personal Interview Appointment",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "6:exclusivegateway",
+          "target": "8:task",
+          "condition": "Not Key Position"
+        },
+        {
+          "source": "7:task",
+          "target": "8:task",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-02",
+      "errorName": "Implicit Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Non-gateway node '15:task:(Conduct Assessment Center)' has 2 incoming flows (implicit join).",
+      "suggestion": "Any non-gateway node shouldn't have more than one incoming sequence flows. Insert an appropriate gateway before '15:task:(Conduct Assessment Center)' and move its multiple incoming flows through that gateway.",
+      "involvedNodes": [
+        {
+          "key": "15:task:(Conduct Assessment Center)",
+          "label": "Conduct Assessment Center",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "12:task",
+          "target": "15:task",
+          "condition": null
+        },
+        {
+          "source": "13:task",
+          "target": "15:task",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-02",
+      "errorName": "Implicit Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Non-gateway node '19:endevent:(((End)))' has 3 incoming flows (implicit join).",
+      "suggestion": "Any non-gateway node shouldn't have more than one incoming sequence flows. Insert an appropriate gateway before '19:endevent:(((End)))' and move its multiple incoming flows through that gateway.",
+      "involvedNodes": [
+        {
+          "key": "19:endevent:(((End)))",
+          "label": "End",
+          "type": "endevent",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "4:task",
+          "target": "19:endevent",
+          "condition": null
+        },
+        {
+          "source": "17:task",
+          "target": "19:endevent",
+          "condition": null
+        },
+        {
+          "source": "18:task",
+          "target": "19:endevent",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-05",
+      "errorName": "Gateway Used as Both Split and Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Gateway '16:exclusivegateway:{x}' is used as both split and join.",
+      "suggestion": "Gateway '16:exclusivegateway:{x}' played two roles (split and join). Try to add a split gateway after it and carry on the outgoing sequence flows of it. This current gateway keep the merging function, add a single sequence flow from current to the new generated split gateway.",
+      "involvedNodes": [
+        {
+          "key": "16:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "11:exclusivegateway",
+          "target": "16:exclusivegateway",
+          "condition": "Not Suitable"
+        },
+        {
+          "source": "15:task",
+          "target": "16:exclusivegateway",
+          "condition": null
+        },
+        {
+          "source": "16:exclusivegateway",
+          "target": "17:task",
+          "condition": "Accepted"
+        },
+        {
+          "source": "16:exclusivegateway",
+          "target": "18:task",
+          "condition": "Rejected"
+        }
+      ]
+    }
+  ]
+}

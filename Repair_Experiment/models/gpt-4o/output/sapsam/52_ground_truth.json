@@ -1,0 +1,141 @@
+{
+  "meta": {
+    "file": "/Users/xuan/Documents/thesis/Evaluation/Repair_Experiment/models/gpt-4o/sapsam/52_ground_truth.txt",
+    "timestamp": "2026-09-16T10:01:39.911921+02:00[Europe/Berlin]",
+    "nodeCount": 12,
+    "edgeCount": 13,
+    "errorCount": 0,
+    "warningCount": 4,
+    "totalIssues": 4
+  },
+  "issues": [
+    {
+      "errorId": "GTW-02",
+      "errorName": "Implicit Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Non-gateway node '3:task:(Create and Forward Co-signature Note)' has 2 incoming flows (implicit join).",
+      "suggestion": "Any non-gateway node shouldn't have more than one incoming sequence flows. Insert an appropriate gateway before '3:task:(Create and Forward Co-signature Note)' and move its multiple incoming flows through that gateway.",
+      "involvedNodes": [
+        {
+          "key": "3:task:(Create and Forward Co-signature Note)",
+          "label": "Create and Forward Co-signature Note",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "2:task",
+          "target": "3:task",
+          "condition": null
+        },
+        {
+          "source": "7:task",
+          "target": "3:task",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-02",
+      "errorName": "Implicit Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Non-gateway node '7:task:(Create New Co-signature Note)' has 2 incoming flows (implicit join).",
+      "suggestion": "Any non-gateway node shouldn't have more than one incoming sequence flows. Insert an appropriate gateway before '7:task:(Create New Co-signature Note)' and move its multiple incoming flows through that gateway.",
+      "involvedNodes": [
+        {
+          "key": "7:task:(Create New Co-signature Note)",
+          "label": "Create New Co-signature Note",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "6:exclusivegateway",
+          "target": "7:task",
+          "condition": "Comments"
+        },
+        {
+          "source": "10:exclusivegateway",
+          "target": "7:task",
+          "condition": "Comments"
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-04",
+      "errorName": "Gateway Nesting Violation",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Merge Node '7:task:(Create New Co-signature Note)' joins 2 split gateways: ['6:exclusivegateway:{x}', '10:exclusivegateway:{x}'], there exist violated nesting issues.",
+      "suggestion": "Restructure the blocks that violated the single-enter single-exit. Join node '7:task:(Create New Co-signature Note)' should not merge more than one split gateway. Also, it cannot merge only part of branches while the other branches do not stop at OTHER end event than current branches'. Involved split nodes are: ['6:exclusivegateway:{x}', '10:exclusivegateway:{x}']. Try to close inner block before merging outer blocks. All branches that terminate at the same end event should converge at one and only one common merge node. Many splits merge at one join gateway is also not recommended, even if all branches are correctly merged.",
+      "involvedNodes": [
+        {
+          "key": "7:task:(Create New Co-signature Note)",
+          "label": "Create New Co-signature Note",
+          "type": "task",
+          "subprocess": null
+        },
+        {
+          "key": "6:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        },
+        {
+          "key": "10:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "6:exclusivegateway",
+          "target": "7:task",
+          "condition": "Comments"
+        },
+        {
+          "source": "10:exclusivegateway",
+          "target": "7:task",
+          "condition": "Comments"
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-06",
+      "errorName": "Redundant Gateway",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Gateway '4:exclusivegateway:{x}' has exactly one incoming and one outgoing flow and has no routing effect.",
+      "suggestion": "Remove gateway '4:exclusivegateway:{x}' and connect its incoming flow's source directly to its outgoing flow's target.",
+      "involvedNodes": [
+        {
+          "key": "4:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "3:task",
+          "target": "4:exclusivegateway",
+          "condition": null
+        },
+        {
+          "source": "4:exclusivegateway",
+          "target": "5:task",
+          "condition": null
+        }
+      ]
+    }
+  ]
+}

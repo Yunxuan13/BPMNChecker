@@ -1,0 +1,103 @@
+{
+  "meta": {
+    "file": "/Users/xuan/Documents/thesis/llm-generated-mermaid-models/gpt-4o/realset/M_g01.txt",
+    "timestamp": "2026-09-14T09:13:50.820355+02:00[Europe/Berlin]",
+    "nodeCount": 14,
+    "edgeCount": 15,
+    "errorCount": 0,
+    "warningCount": 2,
+    "totalIssues": 2
+  },
+  "issues": [
+    {
+      "errorId": "GTW-02",
+      "errorName": "Implicit Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Non-gateway node '10:task:(Prepare Printer)' has 3 incoming flows (implicit join).",
+      "suggestion": "Any non-gateway node shouldn't have more than one incoming sequence flows. Insert an appropriate gateway before '10:task:(Prepare Printer)' and move its multiple incoming flows through that gateway.",
+      "involvedNodes": [
+        {
+          "key": "10:task:(Prepare Printer)",
+          "label": "Prepare Printer",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "7:exclusivegateway",
+          "target": "10:task",
+          "condition": "Sufficient Stock"
+        },
+        {
+          "source": "8:task",
+          "target": "10:task",
+          "condition": null
+        },
+        {
+          "source": "9:task",
+          "target": "10:task",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-04",
+      "errorName": "Gateway Nesting Violation",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Merge Node '10:task:(Prepare Printer)' joins 2 split gateways: ['7:exclusivegateway:{x}', '5:exclusivegateway:{x}'], there exist violated nesting issues.",
+      "suggestion": "Restructure the blocks that violated the single-enter single-exit. Join node '10:task:(Prepare Printer)' should not merge more than one split gateway. Also, it cannot merge only part of branches while the other branches do not stop at OTHER end event than current branches'. Involved split nodes are: ['7:exclusivegateway:{x}', '5:exclusivegateway:{x}']. Try to close inner block before merging outer blocks. All branches that terminate at the same end event should converge at one and only one common merge node. Many splits merge at one join gateway is also not recommended, even if all branches are correctly merged.",
+      "involvedNodes": [
+        {
+          "key": "10:task:(Prepare Printer)",
+          "label": "Prepare Printer",
+          "type": "task",
+          "subprocess": null
+        },
+        {
+          "key": "7:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        },
+        {
+          "key": "5:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "7:exclusivegateway",
+          "target": "10:task",
+          "condition": "Sufficient Stock"
+        },
+        {
+          "source": "7:exclusivegateway",
+          "target": "8:task",
+          "condition": "Under 100g"
+        },
+        {
+          "source": "8:task",
+          "target": "10:task",
+          "condition": null
+        },
+        {
+          "source": "5:exclusivegateway",
+          "target": "9:task",
+          "condition": "Color Not In Stock"
+        },
+        {
+          "source": "9:task",
+          "target": "10:task",
+          "condition": null
+        }
+      ]
+    }
+  ]
+}

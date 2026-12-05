@@ -1,0 +1,52 @@
+{
+  "meta": {
+    "file": "/Users/xuan/Documents/thesis/llm-generated-mermaid-models/gpt-4o/sapsam/65_ground_truth.txt",
+    "timestamp": "2026-09-14T09:13:50.842524+02:00[Europe/Berlin]",
+    "nodeCount": 13,
+    "edgeCount": 15,
+    "errorCount": 0,
+    "warningCount": 1,
+    "totalIssues": 1
+  },
+  "issues": [
+    {
+      "errorId": "GTW-02",
+      "errorName": "Implicit Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Non-gateway node '3:task:(Design New Element)' has 4 incoming flows (implicit join).",
+      "suggestion": "Any non-gateway node shouldn't have more than one incoming sequence flows. Insert an appropriate gateway before '3:task:(Design New Element)' and move its multiple incoming flows through that gateway.",
+      "involvedNodes": [
+        {
+          "key": "3:task:(Design New Element)",
+          "label": "Design New Element",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "2:task",
+          "target": "3:task",
+          "condition": null
+        },
+        {
+          "source": "5:exclusivegateway",
+          "target": "3:task",
+          "condition": "Not Satisfactory"
+        },
+        {
+          "source": "8:exclusivegateway",
+          "target": "3:task",
+          "condition": "Not Satisfactory"
+        },
+        {
+          "source": "10:exclusivegateway",
+          "target": "3:task",
+          "condition": "Not Satisfactory"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,378 @@
+{
+  "meta": {
+    "file": "/Users/xuan/Documents/thesis/Evaluation/Repair_Experiment/models/repair-gpt4o-output/report/sapsam/57_ground_truth.txt",
+    "timestamp": "2026-09-15T21:41:41.340630+02:00[Europe/Berlin]",
+    "nodeCount": 26,
+    "edgeCount": 30,
+    "errorCount": 0,
+    "warningCount": 5,
+    "totalIssues": 5
+  },
+  "issues": [
+    {
+      "errorId": "GTW-02",
+      "errorName": "Implicit Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Non-gateway node '5:task:(Reject Applicant)' has 2 incoming flows (implicit join).",
+      "suggestion": "Any non-gateway node shouldn't have more than one incoming sequence flows. Insert an appropriate gateway before '5:task:(Reject Applicant)' and move its multiple incoming flows through that gateway.",
+      "involvedNodes": [
+        {
+          "key": "5:task:(Reject Applicant)",
+          "label": "Reject Applicant",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "4:exclusivegateway",
+          "target": "5:task",
+          "condition": "Not in Order"
+        },
+        {
+          "source": "23:exclusivegateway",
+          "target": "5:task",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-04",
+      "errorName": "Gateway Nesting Violation",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Merge Node '5:task:(Reject Applicant)' joins 4 split gateways: ['4:exclusivegateway:{x}', '8:exclusivegateway:{x}', '11:exclusivegateway:{x}', '16:exclusivegateway:{x}'], there exist violated nesting issues.",
+      "suggestion": "Restructure the blocks that violated the single-enter single-exit. Join node '5:task:(Reject Applicant)' should not merge more than one split gateway. Also, it cannot merge only part of branches while the other branches do not stop at OTHER end event than current branches'. Involved split nodes are: ['4:exclusivegateway:{x}', '8:exclusivegateway:{x}', '11:exclusivegateway:{x}', '16:exclusivegateway:{x}']. Try to close inner block before merging outer blocks. All branches that terminate at the same end event should converge at one and only one common merge node. Many splits merge at one join gateway is also not recommended, even if all branches are correctly merged.",
+      "involvedNodes": [
+        {
+          "key": "5:task:(Reject Applicant)",
+          "label": "Reject Applicant",
+          "type": "task",
+          "subprocess": null
+        },
+        {
+          "key": "4:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        },
+        {
+          "key": "8:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        },
+        {
+          "key": "11:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        },
+        {
+          "key": "16:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "4:exclusivegateway",
+          "target": "5:task",
+          "condition": "Not in Order"
+        },
+        {
+          "source": "8:exclusivegateway",
+          "target": "23:exclusivegateway",
+          "condition": "Not Suitable"
+        },
+        {
+          "source": "23:exclusivegateway",
+          "target": "5:task",
+          "condition": null
+        },
+        {
+          "source": "11:exclusivegateway",
+          "target": "23:exclusivegateway",
+          "condition": "Not Good Applicant"
+        },
+        {
+          "source": "16:exclusivegateway",
+          "target": "23:exclusivegateway",
+          "condition": "Approval Not Granted"
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-04",
+      "errorName": "Gateway Nesting Violation",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Merge Node '23:exclusivegateway:{x}' joins 3 split gateways: ['8:exclusivegateway:{x}', '11:exclusivegateway:{x}', '16:exclusivegateway:{x}'], there exist violated nesting issues.",
+      "suggestion": "Restructure the blocks that violated the single-enter single-exit. Join node '23:exclusivegateway:{x}' should not merge more than one split gateway. Also, it cannot merge only part of branches while the other branches do not stop at OTHER end event than current branches'. Involved split nodes are: ['8:exclusivegateway:{x}', '11:exclusivegateway:{x}', '16:exclusivegateway:{x}']. Try to close inner block before merging outer blocks. All branches that terminate at the same end event should converge at one and only one common merge node. Many splits merge at one join gateway is also not recommended, even if all branches are correctly merged.",
+      "involvedNodes": [
+        {
+          "key": "23:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        },
+        {
+          "key": "8:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        },
+        {
+          "key": "11:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        },
+        {
+          "key": "16:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "8:exclusivegateway",
+          "target": "23:exclusivegateway",
+          "condition": "Not Suitable"
+        },
+        {
+          "source": "11:exclusivegateway",
+          "target": "23:exclusivegateway",
+          "condition": "Not Good Applicant"
+        },
+        {
+          "source": "16:exclusivegateway",
+          "target": "23:exclusivegateway",
+          "condition": "Approval Not Granted"
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-04",
+      "errorName": "Gateway Nesting Violation",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Merge Node '24:exclusivegateway:{x}' joins 4 split gateways: ['11:exclusivegateway:{x}', '4:exclusivegateway:{x}', '8:exclusivegateway:{x}', '16:exclusivegateway:{x}'], there exist violated nesting issues.",
+      "suggestion": "Restructure the blocks that violated the single-enter single-exit. Join node '24:exclusivegateway:{x}' should not merge more than one split gateway. Also, it cannot merge only part of branches while the other branches do not stop at OTHER end event than current branches'. Involved split nodes are: ['11:exclusivegateway:{x}', '4:exclusivegateway:{x}', '8:exclusivegateway:{x}', '16:exclusivegateway:{x}']. Try to close inner block before merging outer blocks. All branches that terminate at the same end event should converge at one and only one common merge node. Many splits merge at one join gateway is also not recommended, even if all branches are correctly merged.",
+      "involvedNodes": [
+        {
+          "key": "24:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        },
+        {
+          "key": "11:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        },
+        {
+          "key": "4:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        },
+        {
+          "key": "8:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        },
+        {
+          "key": "16:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "11:exclusivegateway",
+          "target": "12:task",
+          "condition": "Declines Invitation"
+        },
+        {
+          "source": "12:task",
+          "target": "24:exclusivegateway",
+          "condition": null
+        },
+        {
+          "source": "4:exclusivegateway",
+          "target": "5:task",
+          "condition": "Not in Order"
+        },
+        {
+          "source": "5:task",
+          "target": "6:task",
+          "condition": null
+        },
+        {
+          "source": "6:task",
+          "target": "24:exclusivegateway",
+          "condition": null
+        },
+        {
+          "source": "8:exclusivegateway",
+          "target": "23:exclusivegateway",
+          "condition": "Not Suitable"
+        },
+        {
+          "source": "23:exclusivegateway",
+          "target": "5:task",
+          "condition": null
+        },
+        {
+          "source": "11:exclusivegateway",
+          "target": "23:exclusivegateway",
+          "condition": "Not Good Applicant"
+        },
+        {
+          "source": "16:exclusivegateway",
+          "target": "23:exclusivegateway",
+          "condition": "Approval Not Granted"
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-04",
+      "errorName": "Gateway Nesting Violation",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Merge Node '25:exclusivegateway:{x}' joins 4 split gateways: ['16:exclusivegateway:{x}', '11:exclusivegateway:{x}', '4:exclusivegateway:{x}', '8:exclusivegateway:{x}'], there exist violated nesting issues.",
+      "suggestion": "Restructure the blocks that violated the single-enter single-exit. Join node '25:exclusivegateway:{x}' should not merge more than one split gateway. Also, it cannot merge only part of branches while the other branches do not stop at OTHER end event than current branches'. Involved split nodes are: ['16:exclusivegateway:{x}', '11:exclusivegateway:{x}', '4:exclusivegateway:{x}', '8:exclusivegateway:{x}']. Try to close inner block before merging outer blocks. All branches that terminate at the same end event should converge at one and only one common merge node. Many splits merge at one join gateway is also not recommended, even if all branches are correctly merged.",
+      "involvedNodes": [
+        {
+          "key": "25:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        },
+        {
+          "key": "16:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        },
+        {
+          "key": "11:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        },
+        {
+          "key": "4:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        },
+        {
+          "key": "8:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "16:exclusivegateway",
+          "target": "17:task",
+          "condition": "Approval Granted"
+        },
+        {
+          "source": "17:task",
+          "target": "18:task",
+          "condition": null
+        },
+        {
+          "source": "18:task",
+          "target": "19:task",
+          "condition": null
+        },
+        {
+          "source": "19:task",
+          "target": "20:task",
+          "condition": null
+        },
+        {
+          "source": "20:task",
+          "target": "21:task",
+          "condition": null
+        },
+        {
+          "source": "21:task",
+          "target": "25:exclusivegateway",
+          "condition": null
+        },
+        {
+          "source": "11:exclusivegateway",
+          "target": "12:task",
+          "condition": "Declines Invitation"
+        },
+        {
+          "source": "12:task",
+          "target": "24:exclusivegateway",
+          "condition": null
+        },
+        {
+          "source": "24:exclusivegateway",
+          "target": "13:task",
+          "condition": null
+        },
+        {
+          "source": "13:task",
+          "target": "25:exclusivegateway",
+          "condition": null
+        },
+        {
+          "source": "4:exclusivegateway",
+          "target": "5:task",
+          "condition": "Not in Order"
+        },
+        {
+          "source": "5:task",
+          "target": "6:task",
+          "condition": null
+        },
+        {
+          "source": "6:task",
+          "target": "24:exclusivegateway",
+          "condition": null
+        },
+        {
+          "source": "8:exclusivegateway",
+          "target": "23:exclusivegateway",
+          "condition": "Not Suitable"
+        },
+        {
+          "source": "23:exclusivegateway",
+          "target": "5:task",
+          "condition": null
+        },
+        {
+          "source": "11:exclusivegateway",
+          "target": "23:exclusivegateway",
+          "condition": "Not Good Applicant"
+        },
+        {
+          "source": "16:exclusivegateway",
+          "target": "23:exclusivegateway",
+          "condition": "Approval Not Granted"
+        }
+      ]
+    }
+  ]
+}

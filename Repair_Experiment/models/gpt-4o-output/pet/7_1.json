@@ -1,0 +1,42 @@
+{
+  "meta": {
+    "file": "/Users/xuan/Documents/thesis/llm-generated-mermaid-models/gpt-4o/pet/7_1.txt",
+    "timestamp": "2026-09-14T09:13:50.815226+02:00[Europe/Berlin]",
+    "nodeCount": 10,
+    "edgeCount": 10,
+    "errorCount": 0,
+    "warningCount": 1,
+    "totalIssues": 1
+  },
+  "issues": [
+    {
+      "errorId": "GTW-02",
+      "errorName": "Implicit Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Non-gateway node '4:task:(Call Contact Person)' has 2 incoming flows (implicit join).",
+      "suggestion": "Any non-gateway node shouldn't have more than one incoming sequence flows. Insert an appropriate gateway before '4:task:(Call Contact Person)' and move its multiple incoming flows through that gateway.",
+      "involvedNodes": [
+        {
+          "key": "4:task:(Call Contact Person)",
+          "label": "Call Contact Person",
+          "type": "task",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "3:task",
+          "target": "4:task",
+          "condition": null
+        },
+        {
+          "source": "8:task",
+          "target": "4:task",
+          "condition": null
+        }
+      ]
+    }
+  ]
+}

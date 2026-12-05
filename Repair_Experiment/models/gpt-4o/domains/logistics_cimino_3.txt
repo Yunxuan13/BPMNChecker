@@ -1,0 +1,43 @@
+
+graph LR
+  0:startevent:((startevent))
+  1:task:(Receive shipment request)
+  2:parallelgateway:{AND}
+  3:task:(Package goods)
+  4:task:(Select kind of shipment)
+  5:exclusivegateway:{x}
+  6:task:(Request quotes from carriers)
+  7:task:(Assign a carrier)
+  8:task:(Prepare paperwork)
+  9:task:(Fill in a post label)
+  10:task:(Check insurance)
+  11:exclusivegateway:{x}
+  12:task:(Take out extra insurance)
+  13:exclusivegateway:{x}
+  14:exclusivegateway:{x}
+  15:parallelgateway:{AND}
+  16:task:(Add paperwork)
+  17:task:(Move package to pickup area)
+  18:endevent:(((endevent)))
+
+  0:startevent:((startevent)) --> 1:task:(Receive shipment request)
+  1:task:(Receive shipment request) --> 2:parallelgateway:{AND}
+  2:parallelgateway:{AND} --> 3:task:(Package goods)
+  2:parallelgateway:{AND} --> 4:task:(Select kind of shipment)
+  4:task:(Select kind of shipment) --> 5:exclusivegateway:{x}
+  5:exclusivegateway:{x} --> 6:task:(Request quotes from carriers)
+  6:task:(Request quotes from carriers) --> 7:task:(Assign a carrier)
+  7:task:(Assign a carrier) --> 8:task:(Prepare paperwork)
+  5:exclusivegateway:{x} --> 9:task:(Fill in a post label)
+  9:task:(Fill in a post label) --> 10:task:(Check insurance)
+  10:task:(Check insurance) --> 11:exclusivegateway:{x}
+  11:exclusivegateway:{x} -->|No Extra Insurance| 13:exclusivegateway:{x}
+  11:exclusivegateway:{x} -->|Extra Insurance| 12:task:(Take out extra insurance)
+  12:task:(Take out extra insurance) --> 13:exclusivegateway:{x}
+  8:task:(Prepare paperwork) --> 14:exclusivegateway:{x}
+  13:exclusivegateway:{x} --> 14:exclusivegateway:{x}
+  3:task:(Package goods) --> 15:parallelgateway:{AND}
+  14:exclusivegateway:{x} --> 15:parallelgateway:{AND}
+  15:parallelgateway:{AND} --> 16:task:(Add paperwork)
+  16:task:(Add paperwork) --> 17:task:(Move package to pickup area)
+  17:task:(Move package to pickup area) --> 18:endevent:(((endevent)))

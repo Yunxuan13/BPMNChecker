@@ -1,0 +1,39 @@
+graph LR
+  0:startevent:((startevent))
+  1:task:(Receive shipment request)
+  2:task:(Check product availability)
+  3:exclusivegateway:{x}
+  4:task:(Check shipment address)
+  5:exclusivegateway:{x}
+  6:task:(Assemble inbound shipment)
+  7:task:(Send inbound shipment)
+  8:task:(Receive inbound shipment)
+  9:task:(Check inbound shipment)
+  10:task:(Prepare products for shipment to particular service station)
+  11:task:(Prepare products for regional shipment)
+  12:exclusivegateway:{x}
+  13:exclusivegateway:{x}
+  14:endevent:(((endevent)))
+  15:exclusivegateway:{x}
+  16:exclusivegateway:{x}
+
+  0:startevent:((startevent)) --> 1:task:(Receive shipment request)
+  1:task:(Receive shipment request) --> 2:task:(Check product availability)
+  2:task:(Check product availability) --> 3:exclusivegateway:{x}
+
+  3:exclusivegateway:{x} --> |Branch 1| 4:task:(Check shipment address)
+  4:task:(Check shipment address) --> 5:exclusivegateway:{x}
+  5:exclusivegateway:{x} --> |Branch 1| 6:task:(Assemble inbound shipment)
+  6:task:(Assemble inbound shipment) --> 7:task:(Send inbound shipment)
+  7:task:(Send inbound shipment) --> 8:task:(Receive inbound shipment)
+  8:task:(Receive inbound shipment) --> 9:task:(Check inbound shipment)
+  9:task:(Check inbound shipment) --> 15:exclusivegateway:{x}
+
+  5:exclusivegateway:{x} --> |Branch 2| 11:task:(Prepare products for regional shipment)
+  11:task:(Prepare products for regional shipment) --> 15:exclusivegateway:{x}
+
+  15:exclusivegateway:{x} --> 10:task:(Prepare products for shipment to particular service station)
+  10:task:(Prepare products for shipment to particular service station) --> 16:exclusivegateway:{x}
+
+  3:exclusivegateway:{x} --> |Branch 2| 16:exclusivegateway:{x}
+  16:exclusivegateway:{x} --> 14:endevent:(((endevent)))

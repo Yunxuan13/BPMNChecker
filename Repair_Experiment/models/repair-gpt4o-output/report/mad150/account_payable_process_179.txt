@@ -1,0 +1,47 @@
+graph LR
+  0:startevent:((Start))
+  1:task:(Enter Purchase Order Details)
+  2:task:(Create Receiving Report)
+  3:inclusivegateway:{O}
+  4:task:(Report Errors to Team)
+  5:task:(Gather Receiving Report)
+  6:task:(Gather Vendor's Invoice)
+  7:inclusivegateway:{O}
+  8:task:(Double Check Three-Way Match)
+  9:task:(Confirm Documents Amended)
+  19:parallelgateway:{AND}
+  10:parallelgateway:{AND}
+  11:task:(Stamp All Documents)
+  12:task:(Store in Paid Invoice File)
+  13:task:(Check Dates for Penalty Charges)
+  14:task:(Create Voucher for Documents)
+  15:inclusivegateway:{O}
+  16:task:(Enter Invoice into Accounts Payable)
+  17:task:(Schedule Payment)
+  18:endevent:(((End)))
+
+  0:startevent:((Start)) --> 1:task:(Enter Purchase Order Details)
+  1:task:(Enter Purchase Order Details) --> 2:task:(Create Receiving Report)
+  2:task:(Create Receiving Report) --> 3:inclusivegateway:{O}
+  3:inclusivegateway:{O} --> |Report Errors| 4:task:(Report Errors to Team)
+  3:inclusivegateway:{O} --> |Gather Report| 5:task:(Gather Receiving Report)
+  3:inclusivegateway:{O} --> |Gather Invoice| 6:task:(Gather Vendor's Invoice)
+  4:task:(Report Errors to Team) --> 7:inclusivegateway:{O}
+  5:task:(Gather Receiving Report) --> 7:inclusivegateway:{O}
+  6:task:(Gather Vendor's Invoice) --> 7:inclusivegateway:{O}
+  7:inclusivegateway:{O} --> |Double Check| 8:task:(Double Check Three-Way Match)
+  7:inclusivegateway:{O} --> |Confirm Amendments| 9:task:(Confirm Documents Amended)
+  8:task:(Double Check Three-Way Match) --> 19:parallelgateway:{AND}
+  9:task:(Confirm Documents Amended) --> 19:parallelgateway:{AND}
+  19:parallelgateway:{AND} --> 10:parallelgateway:{AND}
+  10:parallelgateway:{AND} --> 11:task:(Stamp All Documents)
+  10:parallelgateway:{AND} --> 12:task:(Store in Paid Invoice File)
+  10:parallelgateway:{AND} --> 13:task:(Check Dates for Penalty Charges)
+  11:task:(Stamp All Documents) --> 14:task:(Create Voucher for Documents)
+  12:task:(Store in Paid Invoice File) --> 15:inclusivegateway:{O}
+  13:task:(Check Dates for Penalty Charges) --> 18:endevent:(((End)))
+  14:task:(Create Voucher for Documents) --> 18:endevent:(((End)))
+  15:inclusivegateway:{O} --> |Enter Invoice| 16:task:(Enter Invoice into Accounts Payable)
+  15:inclusivegateway:{O} --> |Schedule Payment| 17:task:(Schedule Payment)
+  16:task:(Enter Invoice into Accounts Payable) --> 18:endevent:(((End)))
+  17:task:(Schedule Payment) --> 18:endevent:(((End)))

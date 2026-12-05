@@ -1,0 +1,39 @@
+graph LR
+  0:startevent:((startevent))
+  1:task:(Check Ticket Type)
+  2:inclusivegateway:{O}
+  3:task:(Determine 'Marketing/PR Question')
+  4:task:(Determine 'Technical Issue')
+  5:inclusivegateway:{O}
+  6:task:(Determine 'Feature Request')
+  7:task:(Determine 'I'm not sure question')
+  8:parallelgateway:{AND}
+  9:task:(Determine 'App Question')
+  10:task:(Determine 'Mixed-type Question')
+  11:parallelgateway:{AND}
+  12:task:(Replicate Issue)
+  13:task:(Respond to Ticket Question)
+  14:task:(Test Technical Issues)
+  15:parallelgateway:{AND}
+  16:endevent:(((endevent)))
+
+  0:startevent:((startevent)) --> 1:task:(Check Ticket Type)
+  1:task:(Check Ticket Type) --> 2:inclusivegateway:{O}
+  2:inclusivegateway:{O} --> 3:task:(Determine 'Marketing/PR Question')
+  2:inclusivegateway:{O} --> 4:task:(Determine 'Technical Issue')
+  3:task:(Determine 'Marketing/PR Question') --> 5:inclusivegateway:{O}
+  5:inclusivegateway:{O} --> 6:task:(Determine 'Feature Request')
+  5:inclusivegateway:{O} --> 7:task:(Determine 'I'm not sure question')
+  7:task:(Determine 'I'm not sure question') --> 8:parallelgateway:{AND}
+  8:parallelgateway:{AND} --> 9:task:(Determine 'App Question')
+  8:parallelgateway:{AND} --> 10:task:(Determine 'Mixed-type Question')
+  9:task:(Determine 'App Question') --> 11:parallelgateway:{AND}
+  10:task:(Determine 'Mixed-type Question') --> 11:parallelgateway:{AND}
+  4:task:(Determine 'Technical Issue') --> 11:parallelgateway:{AND}
+  11:parallelgateway:{AND} --> 12:task:(Replicate Issue)
+  11:parallelgateway:{AND} --> 13:task:(Respond to Ticket Question)
+  11:parallelgateway:{AND} --> 14:task:(Test Technical Issues)
+  12:task:(Replicate Issue) --> 15:parallelgateway:{AND}
+  13:task:(Respond to Ticket Question) --> 15:parallelgateway:{AND}
+  14:task:(Test Technical Issues) --> 15:parallelgateway:{AND}
+  15:parallelgateway:{AND} --> 16:endevent:(((endevent)))

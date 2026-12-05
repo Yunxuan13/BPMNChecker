@@ -1,0 +1,121 @@
+{
+  "meta": {
+    "file": "/Users/xuan/Documents/thesis/llm-generated-mermaid-models/gpt-4o/realset/E_j03.txt",
+    "timestamp": "2026-09-14T09:13:50.830732+02:00[Europe/Berlin]",
+    "nodeCount": 14,
+    "edgeCount": 20,
+    "errorCount": 0,
+    "warningCount": 2,
+    "totalIssues": 2
+  },
+  "issues": [
+    {
+      "errorId": "GTW-02",
+      "errorName": "Implicit Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Non-gateway node '13:endevent:(((endevent)))' has 5 incoming flows (implicit join).",
+      "suggestion": "Any non-gateway node shouldn't have more than one incoming sequence flows. Insert an appropriate gateway before '13:endevent:(((endevent)))' and move its multiple incoming flows through that gateway.",
+      "involvedNodes": [
+        {
+          "key": "13:endevent:(((endevent)))",
+          "label": "endevent",
+          "type": "endevent",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "8:task",
+          "target": "13:endevent",
+          "condition": null
+        },
+        {
+          "source": "9:task",
+          "target": "13:endevent",
+          "condition": null
+        },
+        {
+          "source": "10:task",
+          "target": "13:endevent",
+          "condition": null
+        },
+        {
+          "source": "11:task",
+          "target": "13:endevent",
+          "condition": null
+        },
+        {
+          "source": "12:task",
+          "target": "13:endevent",
+          "condition": null
+        }
+      ]
+    },
+    {
+      "errorId": "GTW-05",
+      "errorName": "Gateway Used as Both Split and Join",
+      "category": "General Gateway Issues",
+      "severity": "warning",
+      "scope": "main",
+      "message": "Gateway '7:exclusivegateway:{x}' is used as both split and join.",
+      "suggestion": "Gateway '7:exclusivegateway:{x}' played two roles (split and join). Try to add a split gateway after it and carry on the outgoing sequence flows of it. This current gateway keep the merging function, add a single sequence flow from current to the new generated split gateway.",
+      "involvedNodes": [
+        {
+          "key": "7:exclusivegateway:{x}",
+          "label": "x",
+          "type": "exclusivegateway",
+          "subprocess": null
+        }
+      ],
+      "involvedEdges": [
+        {
+          "source": "3:task",
+          "target": "7:exclusivegateway",
+          "condition": null
+        },
+        {
+          "source": "4:task",
+          "target": "7:exclusivegateway",
+          "condition": null
+        },
+        {
+          "source": "5:task",
+          "target": "7:exclusivegateway",
+          "condition": null
+        },
+        {
+          "source": "6:task",
+          "target": "7:exclusivegateway",
+          "condition": null
+        },
+        {
+          "source": "7:exclusivegateway",
+          "target": "8:task",
+          "condition": "Inform Employer"
+        },
+        {
+          "source": "7:exclusivegateway",
+          "target": "9:task",
+          "condition": "Fatality/Serious Injury"
+        },
+        {
+          "source": "7:exclusivegateway",
+          "target": "10:task",
+          "condition": "Accident Insurance"
+        },
+        {
+          "source": "7:exclusivegateway",
+          "target": "11:task",
+          "condition": "Directorate"
+        },
+        {
+          "source": "7:exclusivegateway",
+          "target": "12:task",
+          "condition": "Private Insurance"
+        }
+      ]
+    }
+  ]
+}

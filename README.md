@@ -101,7 +101,7 @@ The notebook `distribution.ipynb` computes the numbers, produces tables and figu
 - Python 3.9 or newer
 - the packages in `requirements.txt`
 - the dataset in `src/Dataset/`
-- the reports (`result.csv` file) of the checker in `output/` 
+- the reports of the checker in `Repair_Experiment/models/` 
 
 ### Usage
 
@@ -112,12 +112,12 @@ source .venv/bin/activate
 pip3 install -r requirements.txt
 ```
 
-The notebook reads `result.csv` files by fixed paths. The paths in the notebook have to be changed before using. Open `distribution.ipynb` and run all cells. The tables (`.csv`) and figures (`.png`) are written to `distribution_result/`.
+The notebook reads all files by paths relative to `Distribution_Analysis/`
 
 ## Repair Experiment
 
 | Path (under folder `/Repair_Experiment`)         | Content                                           |
-| ------------------------------------------------ | ------------------------------------------------- |
+|--------------------------------------------------|---------------------------------------------------|
 | `CPEE_Repair_Single.py`                          | repair one model                                  |
 | `CPEE_Repair_Batch.py`                           | repair all models in `models/gpt-4o/`             |
 | `Prompts/`                                       | the 2 prompts (general and report-based)          |
